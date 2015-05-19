@@ -1,0 +1,587 @@
+<span style="font-size: small">
+<< prev 
+</span> <span style="font-size: medium"> | 
+[[Home|1]]
+[[Design_Decisions|2]] 
+[[reliabilityOverview|3]] 
+[[reliabilityAndDiagnostics|4]]
+[[FIF|5]] 
+[[TTEthernetConn|6]]   
+[[Container|7]] 
+[[Discovery_%26_Peering|8]] 
+['''9''']
+[[Peering|10]]
+[[Communication|11]]
+[[Data Representation Model|12]]
+[[Representation|13]]
+[[Serialization|14]]
+| </span> <span style="font-size: small"> 
+[[Peering|next >>]]</span>
+
+<p align="right">[{{fullurl:Print_Page|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
+
+
+<font size="6">Discovery and Peering: Discovery</font>
+
+== Blackbox description ==
+
+The role of the discovery is to:
+# discover the available AAL Spaces;
+# discover newly registered nodes and nodes that leave the AAL Space.
+The next section describes what an AAL Space is and the operations that are available. 
+
+=== The AAL Spaces ===
+
+'''TO ADD A NEW TOC''' '''TO ADD A NEW TOC''' '''TO ADD A NEW TOC'''
+
+The notion of AAL Space is actually formalized by the definition provided with D1.3-C. An AAL Space is defined as: "A smart environment centred on its human users in which a set of embedded networked artefacts, both hardware and software, collectively realize the paradigm of Ambient Intelligence, mainly by providing for context-awareness and personalization, adaptive reactivity, and anticipatory pro-activity. Smart homes and cars are examples of AAL Spaces."
+
+Thereby '''an AAL Space can be considered as a logical and autonomous ensamble of AAL aware nodes sharing some ''services'' in a seamless way'''. As introduced with the first paragraph the real intention of the Discovery & Peering is to let the AAL nodes be aware of each others inside one or more AAL Spaces and not to define how the nodes can discover and access the ''services'' exported by the nodes. In order to avoid misunderstandings, we will refer to the exported ''services'' as "high-level services". More precisely the discovery mechanisms will ensure that the AAL nodes will be able to refer each others, while the peering mechanisms will provide, to the AAL nodes, the chance to tune the inter-node communications.  
+Figure 1 sketches two AAL nodes that are aware of each others by exploiting the D&P technique, once they can refer it's possibile to share the high-level services like the Tourist Travel Service reported in figure.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/AAL_Node_and_Services.png|500px]]
+
+Figure 1: Discovery and Peering channels
+
+Implementing an AAL space requires at least to define some features affecting the AAL Space infrastructure:
+
+# '''The AAL Space topology can not coincide with the underlying network'''. The AAL Space is a logical aggregation of AAL nodes belonging to the same or to different networks. Figure 2 reports the topology of two different private networks on top of which two different AAL Spaces have been created. The Airport Checkin Space and the Airport Entertainment Space are made of nodes belonging to both of the networks. Moreover node 5 joins simultaneously both of the spaces. AAL spaces can be connected each other. It means that services can be shared and information exchanged among nodes belonging to different AAL spaces. The connectivity of AAL spaces requires the definition of concepts like "Federation of AAL spaces" with further investigation about the cooperative model that can be adopted for modelling the underlying interactions.
+#'''The AAL Space must be described in terms of meta-data''' that characterize the space itself. E.g.: space name, space unique id, space status, space type, space topic, space reference location. The meta-data can increase the user-experience, allowing the users to browse the available high-level services with a topic-oriented approach. Users could be only interested in travel assistance services inside the Airport Space or in health-care services and at the same time completely ignore entertainment services. 
+#'''AAL nodes act with specific roles'''. We identify at least the following logical roles, one single AAL node can play multiple roles at the same time:
+##AAL Space Coordinator: represents the space entry point. In particular:
+###creates the AAL space by generating the AAL Space meta-data
+###provides an entry point for AAL nodes joining the space
+###keeps trace of the AAL Space status.
+##AAL Space Gateway: manages the activities among the Space Federation (intra-AAL Space) or inside the same space (inter-AAL Space). The gateway provides functionalities in order to:
+###enable intra-space communications 
+###optimize the number of messages exchanged inside the federation 
+###authorize/deny operations issued form the AAL nodes
+###log the AAL Space activities.
+##AAL Space Registry: collects, shares and synchronizes essential meta-information that need to be spread inside the Space Federation. The registry solves all the issues related to how nodes become aware of each others even though they are spread to different spaces
+##AAL aware node: regular node providing high-level services or looking for existing ones.
+Please also refer to this [http://a1gforge.igd.fraunhofer.de/wiki/rinterop:Rinterop:Admin_Specification] link to look at some required extensions for space administrative issues.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/AAL_Space.png|600px]]
+
+Figure 2: AAL Spaces
+
+=== AAL Space architecture ===
+ 
+'''TO ADD NEW TOC''' '''TO ADD NEW TOC''' '''TO ADD NEW TOC'''
+
+The first concrete implementation of AAL Space relies on the adoption of specific technologies enabling essential feature in order to implement a distributed system. The middleware will be extended in order to provide a new set of APIs for managing the AAL space, in particular the discovery mechanism will be delegated to the OSGi Remote Service Admin Specification [http://www.osgi.org/Download/Release4V42]. Actually exist two main implementations for this specification:
+* Apache Distributed OSGi [http://cxf.apache.org/distributed-osgi.html] 
+* Eclipse ECF [http://www.eclipse.org/ecf/]
+The next table compares both of the implementations:
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
+ width=570 style='width:427.7pt;border-collapse:collapse;border:none;
+ margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
+ 
+ <tr style='border:3px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b>Implementation</b> </p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead> <b>Discovery mechanism</b> </p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Distribution mechanism</b></p>
+  </td>
+ <td width=75 valign=top style='width:56.45pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Target platform and requirements</b></p>
+  </td>
+ <td width=75 valign=top style='width:56.45pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Deployment layout</b></p>
+  </td>
+  </tr>
+  
+ 
+  <tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>ECF[http://wiki.eclipse.org/index.php/Eclipse_Communication_Framework_Project]</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>
+<UL>
+<LI>Apache Zookeeper</LI>
+<LI>Bonjour/Zeroconf</LI>
+<LI>Service Locator Protocol/SLP</LI>
+<LI>DNS-SD (DNS Service Discovery) </LI>
+</UL>
+  </p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image><UL>
+<LI>R-osgi</LI>
+<LI>ECF Generic</LI>
+<LI>REST-based protocols</LI>
+<LI>SOAP-based protocols</LI>
+<LI>JMS-based protocols</LI>
+<LI>XMPP</LI>
+<LI>JavaGroups</LI>
+</UL>
+</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image><UL><LI>Equinox</LI><LI>Felix</LI></UL></p>
+  </td>
+ <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>ECF requires some APIs in order to run the OSGi 4.2 Remote Service implementation. Here[http://wiki.eclipse.org/Image:Distributedosgi1.png] an overview for the ECF stack protocol</p>
+  </td>
+ </tr>
+
+<tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>CXF Distributed OSGi[http://cxf.apache.org/distributed-osgi.html]</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>
+<UL>
+<LI>Apache Zookeeper</LI>
+</UL>
+  </p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image><UL>
+<LI>REST-based protocols</LI>
+<LI>SOAP-based protocols</LI>
+</UL>
+</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image><UL><LI>Felix</LI></UL></p>
+  </td>
+ <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>CXF DOSGi comes with a self-contained bundle </p>
+  </td>
+ </tr>
+
+ </table>
+
+We have chose to adopt Apache CXF Distributed OSGi implementation (actually it's the reference implementation for Remote Admin Specification):
+*DOSGi does not require Equinox core and any ECF specific APIs
+*DOSGi  is self contained: one bundle with all the required libraries
+*DOSGi  runs on Felix platform
+
+Anyway there are different limitations in the Remote Admin Specification and its implementations. For example, at specification level Multicast communication are not considered and the memory footprint of all the available implementations is not neglegible.
+
+=== System and Service Discovery ===
+This section offers to the reader an overview of the discovery notion: firstly a more general definition of discovery systems is provided, then the focus is posed on service discovery notion by  summarizing a comprehensive taxonomy of service discovery implementation choices.
+
+==== Discovery Systems ====
+As described in "Discovery Systems in Ubiquitous Computing", discovery is: ''the process by which an entity on a network (a client) is spontaneously notified of the availability of desirable services or devices on the network (resources)'' [2]. More generally, discovery task can be characterized from several aspects:
+*'''Topology''': discovery systems can be designed in order to exploit one or more servers keeping trace of available resources. This architecture provides higher performance for large networks, and it is usually used in wide area networks (WAN). In a different way, discovery system can be designed with a peer to peer approach, no centralized structures support resource management activities or client searches. This solution is usually adopted in (Wireless) Local Area Networks (LAN) where peers make use of multicast messages.
+*'''Transport''': some systems rely on middleware designed for IP network and the clients discover/address IP-resources (e.g. DNS). Other systems rely on non-IP networks (e.g Bluetooth) while other ones adopt out-of-network mechanisms where the discovery tasks are performed by exploiting transport not designed for data communication (RFID, IR beacons).
+*'''Scope''': the resource scope represents “the set of resources that are discoverable by a given client” [2]. The scope affects the number of resources that a client can look for, the network topology and the network configuration can increase/decrease the addressable resources. For example discovery systems based on multicast announce messages have a scope bounded within the LAN where multicast messages are allowed.
+*'''Search''': the search task represents one of the pillars for discovery systems. Some systems provide searches only based on resource type or resource name, while other systems extend the search by introducing complex semantic queries for resource discovery. The search strategy impacts the computation that clients and resources need in order to process the client's query.
+*'''Security''': discovery systems can be designed without considering any security issue or by introducing security aspects like link-layer encryption, authentication and access control. The security may have a relevant impact on the user experience up to nullify the plug and play mechanism grounded on the service discovery capabilities.
+
+==== Service Discovery ====
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Discovery_choices.png|400px|thumb|right|Figure 1: Service Discovery features for discovery phase]]
+As previously introduced, the notion of resource comprises both devices and services. The service discovery can be considered as a specific case of discovery systems that “enables devices and services to properly discover, configure and communicate with each other” [1]. No explicit user interactions should be required in order to increase the dynamism and usability of available services. Nowadays exist different enterprise solutions for service discovery (e.g. UPnP, Jini, Bonjour) however such solutions are designed for service discovery in terms of network topology and location and not always feet Pervasive computing challenges. Pervasive computing poses some specific challenges that differ form enterprise solutions:
+
+*Dynamism: pervasive environments operate not only within a specific LAN but interact between heterogeneous networks
+*Integration with people: integration of computing device with people introduces new challenges like security, privacy, personal information sharing, context-data integration.
+Another distinguishing characteristic in our scenario is the middleware interest to search for other middleware instances (other similar peers), opposed to generic discovery systems where, usually, every kind of service are searched and the accessed. However, the selection of different peers, based on their static and dynamic attributes, still represents a suitable feature.
+Thus, the term ''resource'' used in the service discovery definition is used here to represent a middleware instance and it is the granularity level of our discussion.   
+
+The paper presented in [1] proposes a taxonomy of 10 possible design choices for the definition of service discovery protocols, in order to better organize the discussion and in accordance with the distinction introduced in the Blackbox section, it is convenient to associate a subset of the design choices with the discovery phase, while others with the peering one.
+Figure 1 reports a tabular representation of features characterizing service discovery systems, the black circled items are associated to the Discovery phase:
+#'''Service and attribute naming''': Clients can perform searches by adopting a template-based approach to format service names and attributes or clients can use a predefined set of common attributes and service names
+#'''Initial communication method''': Clients or services can adopt one of the common methods to perform searches or announce the service availability: unicast, multicast or broadcast
+#'''Discovery and registration''': Services can be discovered by announcing their presence to the whole network or by registering into a shared directory.
+#'''Service Discovery Infrastructure''': The directory-based architecture exploits servers that keep trace of available services and that processes client queries and announcements. With a nondirectory-based architecture the network only relies on network peers.
+#'''Service Information State''': With soft state protocols services announce once, as soon as a client requires for the specific service the client can poll the service again in order to confirm the service availability. With hard state protocols the service periodically announces their presence to the network.
+#'''Discovery Scope''': Network topology-based discovery assumes that clients and services are placed in the same administrative domain. User role protocols support administrative domains as discovery scope by enabling users to specify the set of domains where search for services. Discovery protocols can exploit context information in order to enrich the definition of discovery scope, by providing to clients more accurate criteria for service discovery.
+
+==== Discovery Protocols ====
+This section aims at providing a concise description of existing protocols (or protocol stacks) able to answer to the Discovering and Peering challenges. Actually only a subset of the existing discovery protocols has been analyzed:
+
+*[[Discovery & Peering:SLP|SLP - Bonjour]]
+*[[Discovery & Peering:SDP|SDP - Bluetooth]]
+*[[Discovery & Peering:SSDP|SSDP - UPnP]]
+*[[Discovery & Peering:WS-Discovery|WS - Discovery]]
+*[[Discovery & Peering:Salutation|Salutation]]
+
+Next table briefly compares the protocol features by exploiting the implementation choices reported in figure 1,2.
+
+{| border="1"
+|''Feature''
+|'''UPnP'''
+|'''Salutation'''
+|'''SLP'''
+|'''SDP'''
+|-
+|Service and Attribute naming
+|Template-based and predefined
+|Template-based and predefined
+|Template-based
+|Template-based and predefined
+|-
+|Initial communication method
+|Unicast and multicast
+|Unicast and multicast
+|Unicast, multicast and broadcast
+|Unicast and broadcast 
+|-
+|Discovery and registration
+|Query- and announcement-based
+|Query- and announcement-based
+|Query- and announcement-based
+|Query-based
+|-
+|Service discovery infrastructure
+|Nondirectory-based
+|Directory-based, flat
+|Nondirectory- or directory-based
+|Nondirectory-based
+|-
+|Service information state
+|Soft state
+|Hard state
+|Soft state
+|Soft state
+|-
+|Discovery scope
+|Network topology
+|Network topology
+|User role and network topology
+|Network topology
+|-
+|Service selection
+|Manual
+|Manual
+|Manual
+|Manual
+|-
+|Service invocation
+|Service location, communication mechanism, and application operations
+|Service location, communication mechanism, and application operations
+|Service location
+|Service location
+|-
+|Service usage
+|Explicitly released
+|Explicitly released
+|Explicitly released
+|Not available
+|-
+|Service status inquiry
+|Notification and polling
+|Notification
+|Not available
+|Not available
+|-
+|}
+
+== Design Decisions ==
+
+The SLP protocol will be used in order to discover existing AAL Spaces, it will be adopted jSLP-OSGi implementation "a pure Java implementation of SLP, the Service Location Protocol, as specified in RFC 2608  . The API is derived from RFC 2614  with some modifications . The  implementation runs on every Java2 VM, for instance, also on a J2ME CDC Profile. The footprint of less than 80 kBytes for the full version with SA, UA, and Daemon makes it very feasible for small and embedded devices." [http://jslp.sourceforge.net/].
+The MW will be extended with a connector layer where the SLP Discovery Connector will reside. The next figure shows a simplified version of the MW architecture. 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Discovery.JPG|700px]]
+
+Figure 3: Connector and Module Layers
+
+The connector layer can be composed of different discovery connectors and communication connectors. The discovery connector will provide a set of  discovery protocols for the discovery of AALSpaces. in our case only the SLP protocol discovery connector will be implemented, but further extension will not affect the overall architecture.
+The communication connector will provide an extended set of protocols in order to enable the communication among the nodes (refer to the [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=Communication] for a more detailed description of the middleware communication capabilities.
+
+== Implementation ==
+
+=== Artefact #1: Discovery and Module layers ===
+
+==== Blackblock Description ====
+The Discovery Connector and the AAL Space module (Figure 3) will provide a set of APIs for the discovery of the AAL Spaces and the discovery of the nodes joining or leaving the AAL Space.
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Connector API''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.connectors.api
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.connectors.api/1.0.0-SNAPSHOT/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| http://forge.universaal.org/svn/middleware/sandboxes/it.cnr.isti/mw.connectors.api/
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Release Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Snapshot Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| 
+|-
+|}
+
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''SLP Discovery Connector as OSGi bundle''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.connectors.discovery.slp
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.connectors.api/1.0.0-SNAPSHOT/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| http://forge.universaal.org/svn/middleware/sandboxes/it.cnr.isti/mw.connectors.discovery.slp/
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Release Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Snapshot Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| 
+|-
+|}
+
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''SLP Discovery Connector''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.connectors.discovery.slp.core
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.connectors.api/1.0.0-SNAPSHOT/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| http://forge.universaal.org/svn/middleware/sandboxes/it.cnr.isti/mw.connectors.discovery.slp.core/
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Release Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Snapshot Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| 
+|-
+|}
+
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Module APIs''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.modules.api
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.modules.api/1.0.0-SNAPSHOT/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| http://forge.universaal.org/svn/middleware/sandboxes/it.cnr.isti/mw.modules.api/
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Release Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Snapshot Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| 
+|-
+|}
+
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''AAL Space Module as OSGi bundle''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.modules.aalspacemodule/
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.modules.aalspacemodule//1.0.0-SNAPSHOT/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| http://forge.universaal.org/svn/middleware/sandboxes/it.cnr.isti/mw.modules.aalspacemodule/
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Release Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Snapshot Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| 
+|-
+|}
+
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''AAL Space Module''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.modules.aalspacemodule.core
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.modules.aalspacemodule.core/1.0.0-SNAPSHOT/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| http://forge.universaal.org/svn/middleware/sandboxes/it.cnr.isti/mw.modules.aalspacemodule.core/
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Release Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Nexus Snapshot Address
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| 
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| 
+|-
+|}
+
+
+==== Design Decisions====
+
+The artefact is composed by a number of OSGi bundles organized as:
+* Core bundle: containing non-OSGi code;
+* Non-core bundle:  containing OSGi-dependent code.
+
+==== Implementation ==== 
+
+Every AAL Space is described by a data structure named '''SpaceDescriptor''' wrapping essential information about an AAL Space. The list of fields contained in the descriptor are listed below:
+
+* Space name: name of the AAL Space
+* SpaceId: unique ID generated internally
+* Accessibility: private or public
+* Space Description: human readable  description 
+* Space Profile: AAL Space profile
+* Domain Attributes: profiles or everything
+* Channels: information about how to configure the channels for enabling the communication
+* Security Card(): keys, certificates and security policies adopted in the AAL Space
+
+The operations for '''create/destroy''' an ALLSpace are listed below:
+
+* SpaceDescriptor CreateSpace (); //to create a new AAL Space from scratch
+* CreateSpace (SpaceDescriptor);  //to create a new AAL Space starting from an existing description
+* UpdateSpace (SpaceDescriptor);  //to update the meta-information about an AAL Space
+* SpaceDescriptor getManagedSpace() //to fetch the list of AAL Space managed by the node
+* List<SpaceDescriptor> getJoinedSpaces() //to fetch the list of AAL Space to which the node is bound
+* DestroySpace ()
+
+The operation of '''creation''' of an AAL Space follows these rules:
+
+# A node can create just one AAL Space
+# Each space will be uniquely identified by the SpaceId automatically generated by the middleware
+# Each space will be characterised by a SpaceDescriptor
+## Before creating a space the coordinator looks for equivalent space. 
+## Equivalent apaces match the triple <name, topic and profile>  
+## If an equivalent space is found, the operation can be transformed in a join (if the default behaviour of the operation has been configured – different approaches)
+# The Space creation implies the propagation of its SpaceCard, a ''light'' representation of the SpaceDescriptor:   <SpaceId, name, topic, profile>
+# The coordinator of an AAL Space will manage the join operations
+# The creation will be notified to the upper layers of the Middleware (namely the the Manager/Application Layers)
+# Security aspect can be delegated to a trusted service 
+
+The operation of '''destroy''' of an AAL Space follows these rules:
+
+# Only the Space Coordinator can destroy its space
+# The intent of destroying the space is propagated to all the nodes belonging to the space
+## this event gives a chances to all the nodes to create a persistent state
+# Each node must invalidate the security keys exchanged in order to leave the AAL Space.
+# Before finalizing the destroy of an AAL Space, the nodes may enter in agreement stats to elect a new coordinator
+## Such a behavior can be configured during creation of the space by using specific properties of the SpaceDescriptor
+
+The operations for '''discover/join/leave''' an ALLSpace are listed below:
+
+* List<SpaceCard> lookupSpace(SpaceQuery); //look for a space according to the SpaceQuery
+* List<SpaceCard> getPublicSpaces(); //look for all the public AAL Spaces
+* boolean isEquivalentSpace(SpaceCard, SpaceCard); //check the equivalence between AAL Spaces 
+* JoinRequest(SpaceCard, NodeCard); //join to an AAL Space
+* LeaveRequest (SpaceCard, sessionId) //leave an AAL Space
+
+The operation for discovering new nodes or nodes that are going to leave the network are listed below:
+
+* newPeerAdded(); //to announce to the AAL Space a new node
+* peerLost(); //to announce a node is going to leave the AAL Space
+
+===== Initial Implementation from Selected Input Projects =====
+
+'''acl.interfaces''': defines P2PConnector as the interface provided by the abstract connection layer (ACL) as well as interfaces expected from the users of ACL (PeerDiscoveryListener, SodapopPeer). PERSONA ACL is supposed to hide the details of discovering instances of the PERSONA middleware and handle the low-levels messages exchanging among the peers; this artifact, however, is just exporting the mentioned interfaces and does not provide any implementation.
+
+'''acl.upnp''': an implementation of the P2PConnector interface (see acl.interfaces) for discovering peers (middleware instances) which run the same ACL realization (acl.upnp) and facilitating message exchanging among them. It uses Felix UPnP Base Driver to implement the P2PConnector interface and registers it to OSGi as a service.
+
+'''acl.bridge''': implements the PeerDiscoveryListener and registers to all implementations of P2PConnector in order to bridge among them so that all peers, no matter which ACL implementation they have, they can discover each other and communicate. By default, only middleware instances that share the same ACL implementation can discover each other and communicate, but an instance that uses two ACL implementations can make the peers from one technology visible to the others and vice versa if it also runs this bundle.
+
+===== Work Division =====
+CNR will develop this artifact
+
+===== Development Plan =====
+TO Be Added
+
+== Test Cases ==
+TO BE Added
+
+= Chapters =
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design_Decisions|General Design Decisions from Consolidation Process]]
+* [[reliabilityOverview|Reliability: Overview]]
+* [[reliabilityAndDiagnostics|Reliability:Diagnosis infrastructure in Middleware]]
+* [[FIF|Reliability:Test systems fault-tolerant by using Fault Injection Framework]]
+* [[TTEthernetConn|Reliability:Integrating Time Triggered Ethernet to universAAL]]
+* [[Container|The Container Building Block]]
+* [[Discovery & Peering|Discovery and Peering: Overview]]
+* [[Discovery|Discovery and Peering: Discovery]]
+* [[Peering|Discovery and Peering: Peering]]
+* [[Communication|The Communication Building Block]]
+* [[Data Representation Model|Data Representation: Overview]]
+* [[Representation|Data Representation: Representation]]
+* [[Serialization|Data Representation: Serialization]]

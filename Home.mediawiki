@@ -1,0 +1,102 @@
+<span style="font-size: small">
+<< prev 
+</span> <span style="font-size: medium"> | 
+['''1'''] 
+[[Design_Decisions_from_Consolidation|2]] 
+[[Container_Building_Block|3]] 
+[[Discovery_and_Peering|4]] 
+[[Communication_Building_Block|5]] 
+[[Data_Representation_Building_Block|6]]
+[[Reliability_Building_Block|7]]
+| </span> <span style="font-size: small"> 
+[[Design_Decisions|next >>]]</span>
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
+
+
+
+<font size="6">Introduction to the Middleware Expert Group</font>
+
+
+== ID Card ==
+
+{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Middleware''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.composite/x.y.0/composite
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
+| http://forge.universaal.org/gf/project/middleware/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
+| http://forge.universaal.org/svn/middleware/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
+| http://forge.universaal.org/wiki/Home
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
+| http://forge.universaal.org/gf/project/middleware/tracker/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
+| http://forge.universaal.org/gf/project/middleware/forum/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| http://depot.universaal.org/hudson/job/middleware/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| http://depot.universaal.org/hudson/job/middleware/site/mw.pom/apidocs/index.html
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/
+|}
+
+== Definition ==
+
+This group identifies the tasks related to the middleware as described in the context of the "Abstract Physical Architecture Model" in the universAAL deliverable D1.3-B. It is also responsible for examining possible solutions for such tasks. 
+
+D1.3 summarizes the notion of middleware in the following way:
+* From reference model: Software that ranks among the core of platforms for distributed systems and is responsible for (1) the integration of software components distributed on different nodes and (2) facilitating the communication among them. For this purpose, it must hide both the distribution of the system and any possible heterogeneity of its nodes.
+* From the layer model: Mediating software with a footprint on those nodes that host "AAL-aware" software components, which acts as an extension to the native system layer (NSL) of those nodes so that both AAL platform and application software can communicate with the rest of the system following similar principles, across all such nodes with possibly different hardware configurations and operating systems. Hence, it is the only layer with an interface on all AAL-aware nodes that relieves all other components from thinking about the distribution of outsourced functionality, no matter residing on which logical layer or physical node. All communication needs are hence to be resolved with the help of the middleware, i.e. a service request is just delegated to the middleware, which must find out where the component providing the service is residing.
+* From the building blocks model: The middleware is acting as a broker between the communicating parties. This brokerage must handle the exchange of messages in a way that the heterogeneity of technologies used by the communicating parties is absorbed by the middleware. [[Container|Container]] functionality for the integration of software artifacts. Its [[Discovery & Peering|Discovery & Peering]] building block provides support for seamless connectivity and its [[Communication|Communication]] building block introduces a high-level protocol for interoperability over all of the more specific protocols used to realize D&P at the device level. The Communication building block extends the scope of seamless connectivity to the level of end-to-end communication between software components. It is supposed to do a thorough analysis of the communication patterns in open distributed systems with the goal to cover all of the specific communication cases. As a minimum, this building block must identify possible communication modes (e.g., eventing versus request / response), possible involved roles (e.g., publisher, subscriber, requester, and responder), and the structure of the messages exchanged between such roles. A [[Data Representation Model|Data Representation Model]] back the whole communication mechanisms. Finally the last building block in this expert group is the [[Reliability Building Block|Reliability]] building block that uses the diagnosis to enhance the systems fault tolerance, this building block deals vertically with all layers in the Middleware.
+ 
+Middleware in the above sense is providing the communication system in an ensemble of networking-enabled nodes. In such an ensemble, nodes can be plugged in and out dynamically without affecting the interplay between the other nodes, just like people are nowadays used to plug in and out cameras, microphones, headphones, external disks, etc. to their computers.
+
+== Relationship to the Concrete Architecture ==
+
+This group covers several building blocks of the architecture. The following figure represents which building blocks are related to the middleware expert group (highlighted ones).
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/ArchMW.png|800px]]
+
+The following abstract building blocks from the System Decomposition Model in the universAAL deliverable D1.3 Part IV fall into the scope of the middleware expert group and are used to structure the following pages.
+    
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/ArchMWbb.png|700px]]
+
+# [[Container Building Block|Container]] functionality for the integration of software artifacts.
+# Node [[Discovery and Peering|Discovery & Peering]] 
+# brokerage mechanisms enabling technology-independent [[Communication Building Block|Communication]] 
+# Basic [[Data Representation Building Block|Data Representation Model]] underlying the communication
+# [[Reliability Building Block|Reliability]] uses the diagnosis to enhance the systems fault tolerance.
+
+== Requirements ==
+Each of the following Building Block of this Expert Group contains a detailed list of all requirements collected within that Building Block. The main requirement categories related to the Middleware Expert Group are the following: 
+* '''RC4:''' ''Service orientation'' is set of design principles that, if followed, ensure reusability and composability of services. 
+* '''RC5:''' ''Interoperability with Legacy and Remote Components and Systems''. In an open platform different applications and services need to interoperate. What kind of interoperability is needed and how it must be supported is a very important aspect for an extendible and open system where different stakeholders must contribute. 
+* '''RC6:''' ''Configuration, Personalisation and Maintainability''. Obviously, configuration and personalisation is key when one wants to support "Wide variety of fast changing needs". This concern can only be achieved by providing a configurable and personalised solution, where application and service can be implemented independently of configuration information. 
+* '''RC7:''' ''Execution Environment and Component and Application Container for Heterogenic Devices and Operating Systems''. Looking at the concern "Compliance with standards and interoperability" it is clear that existing technologies should be reused, also including hardware. 
+* '''RC8:''' ''Shared Communication Infrastructure.'' Different device architectures and operating systems must be integrated in a common and shared infrastructure; also the communication protocols and technologies that one can use to bridge the communication gap between distributed hardware might be heterogenic. 
+* '''RC9:''' ''Reliability and Safety.'' The platform must provide reliable emergency services so that they are able to provide reliable support. Thus, the platform should be able to evaluate, ensure and constrain certain properties of services, so that a certain level of reliability can be ensured by the platform itself.
+
+== Chapters ==
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
+* [[Container Building Block|Container]]
+* [[Discovery and Peering|Discovery and Peering]]
+* [[Communication Building Block|Communication]]
+* [[Data Representation Building Block|Data Representation]]
+* [[Reliability Building Block|Reliability]]
+<!--* [[MW2.0 Building Block|Middleware 2.0]]-->

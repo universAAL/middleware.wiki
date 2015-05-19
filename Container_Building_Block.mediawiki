@@ -1,0 +1,627 @@
+<span style="font-size: small">
+[[Design_Decisions_from_Consolidation|<< prev]] 
+</span> <span style="font-size: medium"> | 
+[[Home|1]] 
+[[Design_Decisions_from_Consolidation|2]] 
+['''3'''] 
+[[Discovery_and_Peering|4]] 
+[[Communication_Building_Block|5]] 
+[[Data_Representation_Building_Block|6]]
+[[Reliability_Building_Block|7]]
+| </span> <span style="font-size: small"> 
+[[Discovery_and_Peering|next >>]]</span>
+
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
+
+
+<font size="6">The Container Building Block</font>
+
+
+== Black-box description ==
+As suggested by the layer model, there must be a footprint of the middleware on those nodes that can host “AAL-aware” software components so that they are able to easily find and share the local representation of the middleware. From another point of view, the possibility of finding and sharing this local representation of the middleware can be understood as a kind of ''container'' functionality. This container functionality is similar to the functionality of other known ''containers'', such as  [http://en.wikipedia.org/wiki/Web_container Web Containers], [http://en.wikipedia.org/wiki/Servlet_container Servlet Containers] and [http://en.wikipedia.org/wiki/Portlet Portlet Containers]. 
+
+One of the major benefits of such container view is the enforcement of a shared working model, beyond the API of the middleware and beyond sharing its representation on each node. Containers provide normally facilities for modules to be installed and provide some life cycle management while resolving the dependencies between them; in this way, outsourced functionality can be found and shared (so, also the middleware). However, containers can do this in a technology-specific way, normally for interoperability within one node.
+
+The introduction of container concept aims at defining an execution environment that can be easily instrumented to locally and remotely install, upgrade, configure and monitor AAL applications. Such basic functionalities are considered to take into account business and use cases where Service Providers must simplify the management and deployment of heterogeneous AAL Spaces, that is a standard interface for managing remote resources deployed on different platforms. Thus, such separation of concerns is mainly needed for scalability reasons.
+
+== Requirements ==
+* '''RC2_R3''' ''Non-repudiation:'' It shall be possible to trace back every action on sensitive assets to the person or system component that performed it (e.g. to deal with misuse that could not be prevented with technical security mechanisms).
+* '''RC4_R2''' ''Easy development and deployment of services:'' The reference architecture shall define a framework that supports development, packaging and deployment of services.
+* '''RC6_R1''' ''Easy Integration of new Applications:'' The Reference Architecture shall define a way for new AAL applications to be easy integrated into the system.
+* '''RC6_R3''' ''Maintenance of the AAL System:'' If the AAL System is running for a long time, maintenance is needed. A service provider or user of the system should be able to maintain the system easily.
+* '''RC7_R2''' ''Easy deployment into container:'' The Reference Architecture shall define protocol and infrastructure for easy deployment of services into the container.
+* '''RC7_R3''' ''Fault Tolerance:'' Ability of container to discover errors and failing components (including crashing of the container itself) and perform corrective actions, e.g. restart failing or erroneous components
+* '''RC7_R5''' ''Quality of Service:'' Ability of container to allocate resources differently to different applications, according to their importance.
+
+* '''RC2_TR4''' ''Auditing:'' All actions on sensitive assets, including failed access attempts, shall be logged
+* '''RC2_TR5''' ''Non-repudiation of Origin:'' It shall be possible to trace back actions on sensitive assets to the human or system component that was responsible for this action
+* '''RC4_TR4''' ''Service Configuration:'' Service deployers, service providers, administrators shall have the possibility to access, configure and administer relevant parts or properties of deployed services
+* '''RC6_TR1''' ''Installation of AAL Services into the AAL Space:'' The system shall provide services and tools to support the installation of new software, hardware and service into the AAL Space and to install precompiled software-modules
+* '''RC6_TR4''' ''Configuration language:'' A configuration language shall be used to clearly specify how and what parts of an application can be configured
+* '''RC6_TR6''' ''Application and system management:'' The system shall provide update and delete function for applications and system components
+* '''RC7_TR1''' ''Components fault tolerance:'' Failure of one component that is installed in the container shall not propagate to other components
+* '''RC7_TR2''' ''Independence of the container functionality:'' The container functionality shall be independent of the underlying hardware or operating systems
+* '''RC7_TR3''' ''Resource management:'' The container shall allow for scalable allocation of resources, shall guarantee the allocation of resources during execution, and shall ensure that components do not exceed component-specific resource boundaries, if required by an application (also real-time requirements)
+* '''RC7_TR6''' ''Container testing mode:'' The container shall provide a testing mode where individual components can be provided with input messages in order to control it, and output messages can be observed, even in case the subsystem is already integrated
+* '''RC8_TR9''' ''Message logging for post-processing analysis:'' Inter-component communication infrastructure shall log all messages for later analysis.
+* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection:'' The user should have the possibility to add plug-and-play subsystems that are automatically detected and integrated in a dynamic way.
+* '''RC9_TR25''' ''Replication:'' Replicas and voting mechanisms (e.g., triple-modular redundancy) shall be provided for error detection and error masking.
+
+== Design decisions ==
+A specification that deals with the abstraction of management capabilities for embedded devices is the [http://upnp.org/specs/dm/dm1/ UPnP Device Management DCP]. It is a set of Device Protocol Specifications whose implementation can be realised for different execution platform technologies. In the appendix A of the  [http://upnp.org/specs/dm/UPnP-dm-SoftwareManagement-v1-Service.pdf Software Management Service] is provided a summary of the execution platforms considered during the design of first UPnP DM version. The table of such technologies is reported below. A distinction is made among deployment unit and execution units, in programming platforms like OSGi or .NET they are represented by bundles and assemblies, in OS platform like Linux by packages and scripts. The different actions associated to the diverse software lifecycle (install/stop, load/unload, PackageInstall/PackageUnistall) are conveniently mapped on the standard message of the UPnP Device Management specification.
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
+ width=570 style='width:427.7pt;border-collapse:collapse;border:none;
+ margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
+ <tr style='border:3px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b>Technology</b> </p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead> <b>Deployment Unit</b> </p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Execution Unit</b></p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Dependency</b></p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Actions</b></p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Events</b></p>
+  </td>
+ </tr>
+ <tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>OSGi</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Bundle</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Bundle</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Bundle, Package, Service</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Install, Start, Stop, Update, Uninstall</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Installed, Starting, Resolved, Active, Uninstalling</p>
+  </td>
+ </tr>
+ <tr style='height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Java MIDP</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Midlet Suite</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Midlet</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Library (MIDP3)</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>StartApp, DestroyApp</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>NA</p>
+  </td>
+ </tr>
+ <tr style='height:28.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>.NET</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Assembly</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Assembly</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Assembly</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Download, Load, Unload (AppDomain), Invoke</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>NA</p>
+  </td>
+ </tr>
+ <tr style='height:37.85pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Linux Debian</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Package</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>RC Script, possibly others</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Package</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>PackageInstall, PackageUninstall, ServiceStart ServiceStop</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Triggering Updates</p>
+  </td>
+ </tr>
+ <tr style='height:60.8pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>SCOMO</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Delivery Package</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Deployment Component</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>NA</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Download, DownloadInstall, DownloadInstallInactive, Install,
+  InstallInactive, Update, Remove, Activate, Deactivate</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Operational Results</p>
+  </td>
+ </tr>
+</table>
+<br>
+
+According to requirement RC7_TR2 (Independence of the container functionality) all container functionality was abstracted and separated from OSGi-specific methods. This way, it is possible to provide the same interface independent from a specific container, hardware, or operating system. This decision has led to the implementation of two software artefacts:
+* ''mw.container.xfaces:'' container-independent interfaces
+* ''mw.container.osgi:'' OSGi-specific implementation; depends on mw.container.xfaces
+In addition to the container-specific API, this building block defines a ''provisioning system'' to manage the set of modules installed on nodes of the AAL Space (e.g. installing a new artefact on a specific node) as well as extensions to existing container like OSGi.
+
+== Container XFaces ==
+
+=== Black box description ===
+A set of container-independent interfaces and basic functionalities of the container.
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container XFaces''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.container.xfaces {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.container.xfaces.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.container.xfaces.core ''<svn>''/middleware/trunk/middleware.core/mw.container.xfaces.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.core ''<ci-middleware>''/org.universAAL.middleware$mw.container.xfaces.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.container.xfaces.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.xfaces.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.container.xfaces.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.core/ ''<maven-release-middleware>''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.osgi/ ''<maven-release-middleware>''/mw.container.xfaces.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.core/ ''<maven-snapshots-middleware>''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.osgi/ ''<maven-snapshots-middleware>''/mw.container.xfaces.osgi]
+|}
+
+Please note that, although this module is independent of a specific container, there exists an OSGi version of it. The OSGi addition to the core, however, is empty and is only there to provide naming consistency with the other modules.
+
+=== Requirements ===
+''See building block requirements.''
+
+=== Features ===
+* Management of modules
+** definition of a module context to describe the context of a module
+** install/uninstall modules
+** start/stop modules
+* Management of shared objects
+** register/query a shared object
+** notification for new shared object
+* Configuration
+** registration of config file names
+** reading config files
+** notification for changes in config files
+* Logging
+** log a message
+** provide functionality to listen to logged messages
+
+=== Design decisions & specification ===
+The design of these interfaces is very much inspired by OSGi and PAX logging. Thus, we avoid repeating them here; a mapping between these functionalities and their OSGi counterpart can be found in the design decisions of the [http://forge.universaal.org/wiki/Container_Building_Block#Design_decisions_.26_specification_2 osgi container].
+
+=== Test cases ===
+Container XFaces mainly defines some basic classes and interfaces to be used by concrete container implementations. Therefore, there are only little tests available; there are some unit tests for handling property files that are used for configuration of bundles.
+
+== Container OSGi ==
+
+=== Black box description ===
+Implementation of container-specific functionalities of the interfaces provided by the Container XFaces for OSGi.
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container OSGi''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.container.osgi
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.container.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.container.osgi''<svn>''/middleware/trunk/middleware.osgi/mw.container.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.osgi''<ci-middleware>''/org.universAAL.middleware$mw.container.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.container.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.osgi/ ''<maven-release-middleware>''/mw.container.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.osgi/ ''<maven-snapshots-middleware>''/mw.container.osgi]
+|}
+
+Please note, that this module is an OSGi-specific implementation of the container, so there does not exist a ''core'' part of it (instead it implements the interfaces defined in container.xfaces).
+
+=== Requirements ===
+''See building block requirements.''
+
+=== Features ===
+''Implementation of the XFaces features for OSGi'', see the features of the XFaces component.
+
+=== Design decisions & specification ===
+Since the design of the XFaces artefact is very much inspired by OSGi, there a close mapping between these two:
+
+* ''Management of modules:'' a module corresponds to a bundle and the module context corresponds to a bundle context. The basic functionality to install/uninstall and to start/stop is directly provided by OSGi.
+* ''Management of shared objects:'' shared object correspond to service reference.
+* ''Configuration:'' configuration files can be specified as properties of a managed service of OSGi.
+
+The logging functionality is inspired by PAX OSGi logging. It provides methods to log messages. The forwarding of these messages to custom log listeners was implemented in universAAL.
+
+=== Test cases ===
+Unit tests are available for the abstraction of OSGi bundle management using the generic methods to share an object and to fetch a shared object.
+
+== Container JUnit ==
+
+=== Black box description ===
+Implementation of container-specific functionalities of the interfaces provided by the Container XFaces for Junit-POJO testing.
+
+=== Libraries ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container JUnit''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.container.junit
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.container.junit''<svn>''/middleware/trunk/middleware.core/mw.container.junit]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.junit''<ci-middleware>''/org.universAAL.middleware$mw.container.junit]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.junit/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.container.junit/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.junit/ ''<maven-release-middleware>''/mw.container.junit]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.junit/ ''<maven-snapshots-middleware>''/mw.container.junit]
+|}
+
+Note this is a library intended for testing, so dependencies to this component must be scoped as test, so it should only be used in testing environments or custom POJO applications.
+
+=== Requirements ===
+''See building block requirements.''
+Note by default the container does not offer other modules, these should be custom built when needed.
+
+=== Features ===
+''Implementation of the XFaces features for JUnit-POJO'', see the features of the XFaces component.
+
+=== Design decisions & specification ===
+The container and Module context implementations are the simplest POJO implementation of the interfaces.
+For logging it uses apache log4j, self configured to log on console.
+
+=== Test cases ===
+This container is precisely thought for testing. The most common case when it is needed is when there is a need for ontological registry, for which a ModuleContext is needed.
+
+The advantage of this container, compared with the itest framework, is that it can be directly used in JUnit testing for simple unit testing; without the need to load all the middleware nor the component to be tests (in the cases where the test and the normal module initialization are incompatible). 
+Since it implements the logging it can be used with components that use ModuleContext only for logging and cannot be tested otherwise.
+
+== AAL Service Provisioning System ==
+
+=== Black box description ===
+A general-purpose system for installing and un-installing AAL Services in the AAL Space. This box is composed by a set of bundles at different layers (Manager to Connector Layer) in order to install software artifacts in the AAL Space. 
+
+The next figure highlights the bundles that are required by MW2.0 in order to implement the provisioning system.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW-Provisioning.png|350px|center|provisioing]]
+
+The provisioning system flows across the following steps:
+# Developers upload AAL applications in the uStore. An AAL Application (uAAP) is packaged as a Zip file that contains several resources such as configuration file and a number of software parts. Every part can be installed in one ore more Peers of the AAL Space, according to the requirements defined in the configuration file.
+A uAAP is the building block of the AAL Services.
+# The Service Provider packages an AAL service (namely the USERV package) by combining the uAAP provided by the developers. An AAL service can be composed by software, hardware or human resources (see [http://universaal.org/images/stories/deliverables/D1.3-E.pdf] D1.3-E Chapter 2, for more information abut the AAL Service concept).
+The AAL Service is packaged as a ZIP file containing a number of uAAP and configuration files.
+# The end-users browses the uStore by means of the UCC application. The user can select an interesting AAL Service and he/she can download it.
+The UCEE interacts with  the MW2.0 in order to install all the uAAP  packaged inside the AAL Service.
+# The MW2.0 discovers the target Peers on which to install the different application parts, by means of the Deploy Manage.
+
+Figure below reports the flow for the service life-cycle.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Image001.png|500px|center|provisioing]]
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''mw.managers.deploy''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.managers.deploy {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.managers.deploy.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.managers.deploy.core ''<svn>''/middleware/trunk/middleware.core/mw.managers.deploy.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.core/''<ci-middleware>''/org.universAAL.middleware$mw.managers.deploy.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.osgi/ ''<ci-middleware>''/org.universAAL.middleware$mw.managers.deploy.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.deploy.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.managers.deploy.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.core/ ''<maven-release-middleware>''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.osgi/ ''<maven-release-middleware>''/mw.managers.deploy.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.core/ ''<maven-snapshots-middleware>''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.osgi/ ''<maven-snapshots-middleware>''/mw.managers.deploy.osgi]
+|}
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''mw.connectors.deploy.karaf.osgi''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.connectors.deploy.karaf.osgi
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.connectors.deploy.karaf.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi/''<ci-middleware>''/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''<maven-release-middleware>''/mw.connectors.deploy.karaf.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.deploy.karaf.osgi]
+|}
+
+=== Requirements ===
+See Requirements in the black-box description
+
+=== Features ===
+* Request the installation of the application part (uaap part) to the target peers
+* General purpose API for installing and un-installing application parts in the MW container
+* Install an application part in the Karaf Container
+
+=== Design decisions & Specification ===
+The AAL Service Provisioning is a general purpose mechanism for installing application part (uaap - part) in the container (e.g Apache Karaf). There are 2 key components that implement the provisioning system:
+* Deploy Manager
+* Deploy Connector
+
+''Deploy Manager''
+
+The Deploy Managers implements a set of APIs in order to install and un-install uAAP in the AAL Space. For example 
+* public InstallationResults requestToInstall(UAPPPackage app)
+* public InstallationResults requestToUninstall(String serviceId, String id)
+The requestToInstall interface allows to install a uAAP in the AAL Space. The Deploy Manager performs the following actions:
+# For every application part contained in the uAAP archive, selects the target peer to which to send the application part
+# Sends a message to the target peer containing the application part
+# Receives asynchronously a notification message from the target peer with the outcome of the installation
+
+''Deploy Connector''
+
+When a peer receives the installation  message from the Deploy Manager, the Deploy Connector will take care of that message. Currently the MW2.0 provides only the Karaf Deploy Connector. Such connector allows to install software artifact into a Karaf OSGi environment. In the future it will be possible to extend the number of Deploy Connectors by implementing a specific connector for every platform (e.g. Android Deploy Connector, Felix Deploy Connector, Linux Deploy Connector...).
+
+The Karaf Deploy Connector exploits the Karaf OSGi services in order to install the artefacts contained in the application part. It uses the provisioning mechanism described in the Apache Karaf official page [http://repo.maven.apache.org/maven2/org/apache/karaf/manual/2.3.1/manual-2.3.1.html].
+
+=== Implementation ===
+
+The Provisioning system is not part of the PERSONA architecture.
+The Provisioning system is developed by:
+* CNR for MW2.0
+* SINTEF and FZI for UCC
+* IBM and ProSyst for uStore
+
+=== Test cases ===
+The test plan checked the following use-cases
+* installation of an uAAP composed by 1 part: this use-cases checks that it is possible to install locally a uAAP
+* installation of an uAAP composed by 2 or more parts: this use-cases checks that it is possible to install locally and also remotely. In particular the uAAP is composed by 3 parts: part 1 installed locally, part 2 and 3 on two remote nodes in the same AAL Space
+
+== Apache Karaf Commands ==
+
+=== Black box description ===
+
+A set of universAAL shell commands in order to debug and check the status of the MW2.0 instances.
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''mw.karaf.shell.universAAL.osgi''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.karaf.shell.universAAL.osgi
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.karaf.shell.universAAL.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi''<svn>''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi/''<ci-middleware>''/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''<maven-release-middleware>''/mw.karaf.shell.universAAL.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''<maven-snapshots-middleware>''/mw.karaf.shell.universAAL.osgi]
+|}
+
+=== Requirements ===
+See Requirements in the black-box description
+
+=== Features ===
+* Browse the available AAL Spaces
+* Print the AAL Space to which the current instance is connected
+* List the peers that join to the same AAL Space
+* Install the MW2.0 by means of the Apache karaf provisioning mechanism
+
+=== Design decisions & Specification ===
+The universAAL commands have been designed for the Apache Karaf OSGi container. The commands can be invoked from the GoGo console available in all the Karaf distributions.
+The commands follow the standard Karaf convention that is 'type of command':'command', in particular
+* '''universaal:spaces''': list the AAL Space discovered from the MW2.0 instance. The character '*' marks the AAL Space to which the current instance belongs to
+* '''universaal:peers''': list the the Peers that join the same AAL Space. The character '*' marks the current MW instance
+
+
+=== Implementation ===
+The universAAL commands have been developed by CNR and are not part of the PERSONA architecture
+
+=== Test cases ===
+The tests checked the effectiveness of the shell-commands.
+
+== Development plan ==
+The expert group has identified a set of development tasks in order to cover all of the requirements. The tasks are summarized in the following table.
+
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Task
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Contributors
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M19
+| Separate OSGi
+| Making the container building explicit and separate OSGi-specific from non-OSGi-specific code to allow for different containers.
+| Fh-IGD
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| Fault containment for deployed bundles
+| A main goal is to isolate bundles that use too much CPU time or memory in order to increase the system reliability
+| USiegen, ProSyst
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+| OSGi reliability improvements
+| Improve handling of network, device, and application failures
+| ProSyst, USiegen
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27 (intermediate), M36 (final)
+| Diagnostics
+| Specify info needed for diagnosing the origin of problems and the mechanism to share this info as context, define appropriate diagnostic rules using this contextual info, and specify actions how to react in each case
+| USiegen, Fh-IGD, ProSyst
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24 and M36 (final)
+| Support for multipart-applications
+| An AAL Application might have different parts that should be deployed on different nodes; the container interface must be enhanced to allow for multipart-applications
+| Fh-IGD, ProSyst, CNR
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|}
+
+== Chapters ==
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
+* [[Container Building Block|Container]]
+* [[Discovery and Peering|Discovery and Peering]]
+* [[Communication Building Block|Communication]]
+* [[Data Representation Building Block|Data Representation]]
+* [[Reliability Building Block|Reliability]]

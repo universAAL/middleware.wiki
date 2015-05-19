@@ -1,0 +1,506 @@
+The contents of this page have now been integrated into the remaining MW pages and the
+[http://forge.universaal.org/wiki/support:Reference_Documentation Reference Documentation], i.e. the chapter about [http://forge.universaal.org/wiki/support:RD_Installation_Guide Installing and running in Karaf]
+<!--
+== Middleware 2.0 ==
+
+=== On going task.... ===
+*3-12-2012: We are integrating the Brokerage layer with MW2.0
+*26-11-2012: We have re-arranged the whole MW2.0 source code please update the SVN and compile MW2.0
+*from 1-01-2013 integration with new bus layer
+*4-03-2013 We have uploaded jslp-osgi in the it.cnr.isti sandbox.
+*05-03-2010 '''Changed the bundle version from 1.0.0 to 1.3.2. Clean all, checkout and recompile the MW2.0'''
+*14-03-2010 '''Refactoring of some bundle names. Update, clean and install again''
+
+This wiki page reports information about the next version of the universAAL Middleware (namely MW2.0). The MW2.0 is not yet part of the official universAAL trunk, hence this wiki page is only for developers involved in the realization. The MW1.0 (trunk version) is still the official universAAL MW.
+
+=== Architecture ===
+The MW2.0 architecture is reported in Figure 1.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW_2.0_Components_Overview.jpg|1000px]] 
+
+
+=== Requirements ===
+MW2.0 has been tested on Apache ''Karaf'' and ''Felix''.
+
+==== Apache Karaf ====
+The MW2.0 has been developed with Apache Karaf OSGi implemenation [http://karaf.apache.org/] in mind. Some of the features provided by MW2.0 are only available with Apache Karaf, while other ones are independent from the target platform.
+
+The following features '''are only available on Apache Karaf OSGi implementation''':
+* Provisioning mechanism (installation and uninstallation of uAAP into the AALSPace
+* UniversAAL OSGi commands
+
+The installation of Apache Karaf is easy
+
+* downloaded the installation archive from: [http://karaf.apache.org/index/community/download.html]
+* unzip the archive 
+* run the karaf.bat or .sh file in apache-karaf-2.2.x/bin
+
+The installation of Apache Karaf creates a number of directories. We suggest to have a look at the documentation available here: [http://karaf.apache.org/manual/latest-2.2.x/index.html].
+Some interesting folders are:
+
+*data/cache: OSGi cache directory
+*data/log : the log files produced by Karaf
+*etc: the configuration files
+
+In the etc directory you will find:
+*org.ops4j.pax.logging.cfg where to configure the log4j (the logger) 
+*org.ops4j.pax.url.mvn.cfg where to configure the maven remote repository from which Karaf will download the missing bundles. As described below, the MW2.0 has been developed by using the provisioning mechanism offered by Karaf. The MW2.0 is a Karaf feature itself [http://karaf.apache.org/manual/latest-2.2.x/users-guide/provisioning.html], the installation of it requires to download a set of bundles that Karaf will fetch from the repositories reported in this configuration file. Similarly to maven, Karaf will first look in your local maven repository (.m2) in order to find what is missing.
+*system.properties: set of properties for the JVM
+
+You can configure Karaf in order to be able to debug the code remotely: [http://karaf.apache.org/manual/latest-2.2.x/developers-guide/debugging.html]. From linux you can open a terminal a digit
+ export KARAF_DEBUG=true
+
+and run karaf with the shell sript
+ ./<KARAF_HOME>/bin/karaf
+
+==== MW2.0 Code ====
+
+Download the code of the MW2.0 by checking out:    [http://forge.universaal.org/svn/middleware/trunk]
+
+After that we should have:
+
+* middleware.config : configuration bundles
+* middleware.core: core bundles
+* middleware.osgi: osgi-dependent bundles
+* middleware.pom: parent pom bundle
+* middleware.resources: resouces such as XSD schemas
+
+
+The names of the bundles reflect the choice we adopted fro the official 
+
+* mw.xxx.osgi are bundles containing OSGi references (e.g. activator classes)
+* mw.xxx.core are core bundles without any reference to OSGi classes
+* mw.xxx.core.config are core bundles only containing configuration files for the mw.xxx.core bundle
+* mw.xxx.resources are bundles with resources such as XML, XSD files
+
+You can now compile the Middleware by using the Maven tool. Move to the '''pom''' directory and type:
+ mvn install
+
+NB: In case some tests fails, please do the following:
+* Identify the name of bundle whose tests fail
+* Locate the log file of the bundle whose test fail (locate it in the bundle name .osgi directory)
+* Send an email to the developers of the bundle whose test fail and attach the log file
+
+If you want to skip the tests you can also type the following:
+ mvn install -DskipTests
+
+
+
+After this, the MW2.0 have been installed in your local maven repository (look inside your .m2 dir).
+
+'''NOTE: Since MW2.0 is under development, some bundles have been not yet uploaded in the http://depot.universaal.org/maven-repo/ remote repositories.'''
+
+=== Installation steps ===
+
+==== Karaf configurations ====
+
+* Edit the org.ops4j.pax.logging.cfg by adding at the beginning of the file these loggers. You can modify the level of each of the logger in case too much logs are printed. 
+
+
+ #uAAL logger
+ log4j.logger.org.universAAL = ERROR, org.universAAL,stdout
+ log4j.appender.org.universAAL=org.apache.log4j.RollingFileAppender
+ log4j.appender.org.universAAL.layout=org.apache.log4j.PatternLayout
+ log4j.appender.org.universAAL.layout.ConversionPattern = %d{ISO8601} | %-5.5p | %-16.16t | %-32.32c{1} |  
+ %X{bundle.id} - %X{bundle.name} - %X{bundle.version} | %m%n
+ log4j.appender.org.universAAL.file=${karaf.data}/log/uAAL.log
+ log4j.appender.org.universAAL.append=true
+ log4j.appender.org.universAAL.maxFileSize=1MB
+ log4j.appender.org.universAAL.maxBackupIndex=10
+
+ #SLP
+ log4j.logger.ch.ethz.iks.slp = ERROR, org.universAAL,stdout
+
+ #jGroups logger
+ log4j.logger.org.jgroups = ERROR, jGroups,stdout
+ log4j.appender.jGroups=org.apache.log4j.RollingFileAppender
+ log4j.appender.jGroups.layout=org.apache.log4j.PatternLayout
+ log4j.appender.jGroups.layout.ConversionPattern = %d{ISO8601} | %-5.5p | %-16.16t | %-32.32c{1} |  
+ log4j.appender.jGroups.file=${karaf.data}/log/jGroups.log
+ log4j.appender.jGroups.append=true
+ log4j.appender.jGroups.maxFileSize=1MB
+ log4j.appender.jGroups.maxBackupIndex=10
+
+
+*Edit the system.properties file by appending the following properties:
+
+ net.slp.port=5555
+ java.net.preferIPv4Stack=true
+ net.slp.multicastTimeouts=500,750
+ bundles.configuration.location=etc/
+
+where:
+ net.slp.port = a custom SLP port (>1024: if you are not the admin of your machine). If you omit this property SLP will use the default SLP port 427.
+
+==== MW2.0 Configurations ====
+
+We use the Config Admin Specification for the configuration stuff of MW2.0. The configuration files of the middleware are regular OSGi bundles with the name convention mw.XXX.core.config.
+You can read the following sections in order to know which configuration you can edit, or simply skip it
+
+===== AAL Space Manager =====
+ mw.managers.aalspacemanager.core.config
+
+* aalSpaceConfigurationPath: relative path used in order to fetch the AAL Space configuration file.
+ default: etc 
+
+*spaceExtension: file extension of the AAL Space configuration files.
+ default: space
+
+*aalSpaceSchemaURL: relative path used to fetch the XSD schema of the AAL Space configuration file.
+ default: etc
+
+*aalSpaceSchemaName: name of the XSD schema used in order to validate the AAL Space configuration file.
+ default: aalspace.xsd
+
+*aalSpaceValidation: flag to enable/disable the validation of the AAL Space configuration file.
+ default: false
+
+*peerRole: Role assigned to the current instance of the MW.
+ default: COORDINATOR
+ accepted roles: COORDINATOR, PEER
+In the same file, you can choose the role of the MW2.0 instance editing the property peerRole with
+ COORDINATOR or PEER
+
+In every AAL Space it is required to have one COORDINATOR in order to create the AAL Space and to announce the properties. In the same AAL Space you can also have a number of peers with role set to PEER.
+(In this phase, we suggest to you to leave peerRole=COORDINATOR in order to create a MW2.0 instance playing the role of coordinator).
+
+==== Run MW2.0@Apache Karaf ====
+===== Quick bootstrap guide =====
+If you want to execute the complete universAAL platform as is easily without knowing the details of the container, you could skip this guide and follow the [http://forge.universaal.org/wiki/support:RD_Installation_Guide#A_new_universAAL_Middleware_.28MW2.0.29 Developer Handbook]
+
+===== Run MW2.0@Apache Karaf 3.X (Unsupported) =====
+Karaf 3.x is not the default target platform even if we know that most of parts of the system runs correctly on it
+
+ NOTE: This is an important note for the brave one willing to run the MW on Karaf 3.X. 
+ In fact, you will have compile from the trunk all the MW with the property karaf.version set to 3.0.0RC1 
+ or the version your target version
+
+So for Karaf 3.X the steps to follows are:
+svn co http://forge.universaal.org/svn/middleware/trunk trunk
+cd trunk
+mvn -Dkaraf.version=3.0.0RC1 clean install
+
+===== Run MW2.0@Apache Karaf 2.2.X - Official target platform =====
+
+On Linux, before running Karaf export the following variable.
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=XXX'
+
+where:
+ -Dnet.slp.port=XXX is the SLP port number.
+
+
+*Start OSGI Karaf by running karaf.sh or karaf.bat (Windows or Linux):
+After that you should have a GoGo OSGi console, you can type these commands:
+ 
+ osgi-list: list of OSGi bundles installed by the user
+ features:list : list of features installed in the container. 
+
+In order to install the MW2.0 it is required to install the universAAL Feature in the karaf container. 
+A 'Karaf features' is simply a collection of bundles, references to other features and configuration files. We have created a feature for universAAL MW2.0 by adopting the standard mechanism provided by Karaf: all the dependencies will be fetched by Karaf it-self (from your .m2 local dir or from the list of repositories configured previously in org.ops4j.pax.url.mvn.cfg). 
+
+Note that in the universAAL MW2.0 feature we have also added the configuration file required by the MW. This helps you not to manually add the configuration files that MW2.0 requires.
+
+After the installing of the MW2.0 feature (see below) all the bundles will be installed in the cache folder of Karaf, while all the configuration files will be installed in the /etc folder. You recognize the MW2.0 configuration file from the name, for example:
+ mw.connectors.communication.jgroups.core.cfg
+ mw.connectors.discovery.slp.core.cfg
+ mw.managers.aalspacemanager.core.cfg
+ mw.managers.deploymanager.core.cfg
+ mw.modules.aalspacemodule.core.cfg
+
+and a special one:
+ Home.space
+ 
+The universAAL MW2.0 features can be found in:
+http://forge.universaal.org/svn/support/trunk/samples/karaf/mw.karaf.feature/src/features/mw.xml
+
+In order to install it and run, type these commands from the Karaf console (if Karaf version is lesser then 3.0.0):
+ features:addUrl mvn:org.universAAL.middleware/mw.karaf.feature/1.3.2-SNAPSHOT/xml/features
+otherwise on Karaf 3.0.0 or more recent us the command
+ features:repo-add mvn:org.universAAL.middleware/mw.karaf.feature/1.3.2-SNAPSHOT/xml/features
+
+Check that you have added a new repository by typing:
+ features:list | grep uAAL
+on Karaf 3.X you have to use the command
+ feature:list | grep uAAL
+
+You should see a list of features, look at uAAL-MW:
+
+ State         Version           Name                          Repository             Description
+  ...........................
+ '''[uninstalled] [1.3.2-SNAPSHOT ] uAAL-MW                       universAAL-1.3.2-S     The universAAL runtime based on the Middleware 2.0'''
+[uninstalled] [1.3.2-SNAPSHOT ] uAAL-UI                       universAAL-1.3.2-S     The UI FW based on the Middleware 2.0
+[uninstalled] [1.3.2-SNAPSHOT ] uAAL-LDDI                     universAAL-1.3.2-S     The LDDI FW based on the uAAL-MW
+
+
+In case that not all the features are shown please check that your Karaf enviroment has the the features URL configured as expected. For checking the features URL please type the command
+ karaf@uAAL>feature:list-url | grep universAAL
+as result you should get the following three lines of output
+  true    mvn:org.universAAL.middleware/mw.karaf.feature/1.3.2-SNAPSHOT/xml/features
+  true    mvn:org.universAAL.lddi/lddi.karaf.feature/1.3.2-SNAPSHOT/xml/features
+  true    mvn:org.universAAL.ui/ui.karaf.feature/1.3.2-SNAPSHOT/xml/features
+if some line is missing it means that you have to manually add the feature with the command ''feature:add-url'' command, while if you get true on some of the lines it means that either the feature got corrupt
+or your internet connection is not stable, so please delete all the cache and try again. If the error does not disappear please contact someone from the MW2.0 developer task force.
+
+At this point you can install the the MW by typing the command on Karaf 2.X console:
+ features:install uAAL-MW
+while if you running Karaf 3.X you have to type the command
+ feature:install uAAL-MW
+
+After that you should see the creation of 4 different communication channels:
+ karaf@root> features:install uAAL-MW  
+
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.aalspacemodule.osgi, physical address=X.X.X.X:46566
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.brokers.control.osgi, physical address=X.X.X.X:53846
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.context.osgi, physical address=X.X.X.X:36318
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.service.osgi, physical address=X.X.X.X:45171
+ -------------------------------------------------------------------
+
+At this point you have run MW2.0 and created an new AALSpace. You can type the following universAAL OSGi commands.
+* List the AAL spaces:
+ karaf@root> universaal:spaces
+ Found: 1 AAL Spaces
+ ----------------------------------------
+ * myHome3 - Super Domestic Home - 8888 - 3d0d1d96-c6f9-4808-814d-462527dcd127 - mw.modules.aalspacemodule.osgi - http://aaloa.isti.cnr.it/udp.xml
+In this case there exists just one AALSpace called : Super Domestic Home
+ 
+* List the remote or local peers that join to the same AALSpace
+ karaf@root> universaal:peers
+ Found: 1 Peers
+ ----------------------------------------
+ * Peer ID: 3d0d1d96-c6f9-4808-814d-462527dcd127 - Peer Role: COORDINATOR
+In this case there is just one peer (yours) that is also the coordinator of the AALSpace
+
+===== Quick installation of more universAAL component =====
+We pre-build other features for quickly perform the installation of other components of the universAAL platform, 
+you can find them in the SVN of [forge.universaal.org/gf/project/support/ Support project] at the following location
+ http://forge.universaal.org/svn/support/trunk/samples/karaf
+You can install them with the command
+ mvn install
+and later add them to karaf with the command
+ features:addurl
+
+==== Running multiple MW instances on Karaf ====
+You can run more MW2.0 instances locally.
+* Move to your KARAF_HOME directory and copy and paste the karaf dir by reaming it. Example:
+ apache-karaf-2.3.0/ ''the first instance''
+ apache-karaf-2.3-0Y/ ''the second instance''
+ apache-karaf-2.3.0Z/ ''the third instance''
+
+*Move to the second (or third) instance and edit the file located in etc/org.apache.karaf.management.cfg
+*Edit the following properties in order to have unique port numbers for all the instances you want run locally:
+ rmiRegistryPort=1099 change in ex. rmiRegistryPort=1200
+ rmiServerPort=44444 change in ex. rmiServerPort=44449
+*Apply the steps described in section '''Karaf configurations'''
+*Change the MW2.0 role of the second instance from COORDINATOR (default) to PEER. This allows you to have 1 coordinator (the first instance) and 1 peer (the second instance). Open the file etc/mw.managers.aalspacemanager.core.cfg and edit
+ peerRole=COORDINATOR change in peerRole=PEER
+*Apply the steps described in section '''Run the MW2.0@Apache Karaf'''
+** export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=XXX'
+** run karaf
+** add the feature with ''mvn:org.universAAL.middleware/mw.karaf.feature/1.3.2-SNAPSHOT/xml/features''
+** install the MW2.0  ''features:install uAAL-MW''
+
+
+At this point you should see the creation of the channels:
+
+karaf@root> features:install uAAL-MW
+
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.modules.aalspacemodule.osgi, physical address=X.X.X.X:46566
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.brokers.control.osgi, physical address=X.X.X.X:53846
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.context.osgi, physical address=X.X.X.X:36318
+ -------------------------------------------------------------------
+ -------------------------------------------------------------------
+ GMS: address=3d0d1d96-c6f9-4808-814d-462527dcd127, cluster=mw.bus.service.osgi, physical address=X.X.X.X:45171
+ -------------------------------------------------------------------
+
+You can type the following universAAL OSGi commands.
+* List the AAL spaces:
+ karaf@root> universaal:spaces
+ Found: 1 AAL Spaces
+ ----------------------------------------
+ * myHome3 - Super Domestic Home - 8888 - 3d0d1d96-c6f9-4808-814d-462527dcd127 - mw.modules.aalspacemodule.osgi - http://aaloa.isti.cnr.it/udp.xml
+In this case there exists just one AALSpace called : Super Domestic Home
+ 
+* List the remote or local peers that join to the same AALSpace
+ karaf@root> universaal:peers
+
+ karaf@root> universaal:peers 
+ Found: 2 Peers
+ ----------------------------------------
+ * Peer ID: 3d0d1d96-c6f9-4808-814d-462527dcd127 - Peer Role: COORDINATOR
+ Peer ID: dee05f72-864a-4236-9644-4123d6dc0fc6 - Peer Role: PEER
+
+In this case there are 2 peers:  COORDINATOR and PEER. The star * refers to the instance you are looking.
+
+==== Run MW2.0@Apache Felix====
+We have created a run configuration for Apache Felix. 
+You can move to universAAL-support/trunk/samples/smp.mw.runner and configure the following files:
+
+ pax.configuration  -> configure the SLP port with XXX (>1024 if you are not admin)
+configurations/services  -> you find the configuration files for MW2.0.
+ runner/etc -> you find the Home.space default file
+ runner/felix/system.properties ->  you find the properties to pass to felix. Specifiy net.slp.port=XXX (>1024 if you are not admin) and configure bundles.configuration.location to the your configurations folder.
+
+Afther that you can open a terminal, move to universAAL-support/trunk/samples/smp.mw.runner and type:
+ mvn install
+ mvn pax:run
+
+The Felix OSGi environment will be created and the MW2.0 will be installed omn Felix. If you have configured the Felix instance as COORDINATOR than you will see the creation of the channels ad described previously.
+
+==== Run MW2.0 without network====
+
+You can run MW2.0 without the network. In this is the case, MW2.0 will use your loopback interface.
+* First of all you must have all the required bundles installed locally (in your .m2 directory). Remember that without Internet you cannot download any missing dependency.
+* You need to add a special property before starting Karaf:
+On Linux export this variable from the console:
+ export JAVA_OPTS='-Djava.net.preferIPv4Stack=true -Dnet.slp.port=XXX -Dnet.slp.intefaces=127.0.0.1'
+
+On windows append this property at the end of the etc/sytstem.properies configuration file
+ -Dnet.slp.intefaces=127.0.0.1
+
+* Run MW2.0 as previously
+
+==== Run MW2.0 with security enabled====
+
+The MW2.0 can run with encrypted messages. In this case you'll need to declare and set two properties in ${karaf.home}/etc/system.properties:
+ universaal.security.enabled=true
+ bouncycastle.key=${karaf.home}/etc
+
+and copying in ${karaf.home}/etc both for COORDINATOR and PEERs the same keyfile (e.g. sodapop.key).
+
+=== AAL Spaces ===
+The MW2.0 has been designed in order to create a shared environment named AAL Space. The COORDINATOR performs the following steps:
+* The COORDINATOR creates a new AAL Space by using the configuration file placed in /etc/XXX.space (ex. Home.space).
+* The COORDINATOR announces the new AAL Space by using SLP protocol.
+* Every PEER that is listening on the SLP port will discover the new AAL Space and will decide to join or not. A Peer will join to the new AAL Space if:
+** it does not have any file names XXX.space in the etc folder
+** if the XXX.space file in  the etc folder matches with the AAL Space discovered with SLP
+
+The Peer that decides to join will configure the Peering Channel used in order to send peering messages such as:
+* Request to Join
+* Leave
+* Relevant events
+
+It is important that all the peers that must join to the same AAL Space are configured in order to not to have different XXX.space file.
+
+=== API and usage (OLD)===
+
+==== Interacting with the AALSpace ====
+The AALSpaceManager is a component of the MW2.0 designed for interacting with the AAL Space. The brokers can fetch the reference to the AALSpaceManager and use it in order to (we report here only the most significant):
+
+* fetch the PeerCard of the current MW instance
+ public PeerCard getmyPeerCard();
+
+* get all the AAL Spaces discovered by the MW
+ public Set<AALSpaceCard> getAALSpaces();
+
+*get all the information about the AAL Space to which the peer belongs
+ public AALSpaceDescriptor getSpaceDescriptor();
+
+*get the list of peers joining to the same AAL Space
+ public Map<String, PeerCard> getPeers();
+
+
+==== Sending a message with the CommunicationModule ====
+We have created a simple bundle in order to show how to use the API provided by the MW. The bundles is
+
+ mw.broker.client.osgi
+
+A generic broker needs to fetch the reference to 2 core components of the MW2.0:
+*AAL Space Manager:
+ context.getContainer().fetchSharedObject(context,new Object[]{AALSpaceManager.class.getName().toString()});
+
+*Communication Module:
+  context.getContainer().fetchSharedObject(context,new Object[{CommunicationModule.class.getName().toString()});
+
+Since the MW2.0 has a number of communication channels that can be used to send/receive messages, the broker has to select which channel to use before sending a message. 
+The channels are configured in the AAL Space configuration file, an example is deployed in:   
+ universAAL\middleware\sandboxes\it.cnr.isti\rundir\confadmin\mw\Home.space
+
+The MW2.0 requires 2 channels (that are reserved for the MW2.0 purposes):
+ peering channel: for exchanging administrative information about the AAL Space
+ control channel: for propagating events about the AAL Space (ex. status changes)
+
+The rest of the channels specified in the Home.space file are for application specific requirements and their usage is reserved by MW2.0.
+
+In this moment we have a trivial strategy used in order to assign to a broker the channel to use, the broker must invoke a method:
+  String brokerName = aalSpaceManager.getGroupName(this);
+
+This allows the broker to obtain a string with the name of the channel (aka the name of the group) to use in the next calls.
+The next steps are to create a message and send it to the CommunicationModule. In order to create a message the broker has to:
+# get the PeerID of the receiver
+# create a BrokerMessage instance
+# invoke the CommunicationModule
+
+
+ String dest = PEER_ID_RECEIVER
+ //add it to a list of receivers
+ List<PeerCard> rec = new ArrayList<PeerCard>();
+ PeerCard dstCard = new PeerCard(dest, PeerRole.PEER);
+ rec.add(dstCard);
+ //Create a SimpleMessage instance, it is a BrokerMessage
+ SimpleMessage ping = new SimpleMessage(aalSpaceManager.getmyPeerCard(),brokerName,rec,new  
+ SimplePayload(brokerName, UUID.randomUUID().toString(), "", PING));
+ //send to the Communication module
+ communicationModule.send(ping, this);
+
+The CommunicationModule provides some methods for sending messages
+* Unicast with custom listener: the caller passes the message and a listener that will be notified about incoming messages from the channels selected in the previous steps (see brokerName) or for errors during the dispatch of the message
+ public void send(BrokerMessage message, MessageListener listener) throws CommunicationModuleException;
+
+*Unicast with default listener: the caller passes the message. 
+ public void send(BrokerMessage message, MessageListener listener) throws CommunicationModuleException;
+The caller has already specified the listener for the channel by calling this method:
+ public  void addMessageListener(MessageListener listener, String brokerName)
+
+* Multicast with custom listener: the caller passes the message, a list of PeerCard of the receivers and the listener:
+ public void sendAll(BrokerMessage message, List<PeerCard> recipients, MessageListener listener) throws 
+ CommunicationModuleException;
+
+*Multicast with default listener:
+ public void sendAll(BrokerMessage message, List<PeerCard> recipients) throws CommunicationModuleException;
+
+*Broadcast with custom listener:
+ public void sendAll(BrokerMessage message, MessageListener listener) throws CommunicationModuleException;
+
+*Broadcast with default listener:
+ public void sendAll(BrokerMessage message) throws CommunicationModuleException;
+
+==== The Lighting example on MW2.0 ====
+
+We have created a new Karaf provisioning file in order to run the Lighting Client/Server example. The file is contained in the OSGi bundle: mw.karaf.feature.lighting-uAAL.osgi.
+
+The Lighting example is composed by 2 parts: client and server. You can configure your Karaf instance by adding the following properties to the etc/systems.properties file:
+ org.universAAL.middleware.peer.is_coordinator=true/false -- depends if you run the lighting client or server 
+ org.universAAL.middleware.peer.member_of=urn:org.universAAL.aal_space:test_env
+
+From the Karaf console you can type:
+ features:refreshurl mvn:org.universAAL.middleware/mw.karaf.feature.lighting-uAAL.osgi/1.3.2-SNAPSHOT/xml/features
+
+in order to add the feature and than, in a similar way to the universAAL2.0 example, type:
+ features:install Lighting-uAAL
+
+At this point you can list the osgi bundles with the command:
+ osgi:list
+
+and check that you have:
+ [  88] [Installed  ] [            ] [   91] universAAL Samples Lighting Server (OSGi) (1.3.1.SNAPSHOT)
+ [  89] [Installed  ] [            ] [   91] universAAL Samples Lighting Client (OSGi) (1.3.1.SNAPSHOT)
+
+Than you can run the client and server and switch on/off the lights by using the UI.
+
+You can also run the lighting example of 2 different peers of the same AAL Space
+* Run the first Karaf instance and run the universAAL Samples Lighting Server (OSGi)
+* Run the second Karaf instance, check that it joins the AAL Space and run the universAAL Samples Lighting Client (OSGi)
+-->

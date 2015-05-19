@@ -1,0 +1,599 @@
+<span style="font-size: small">
+[[Container_Building_Block|<< prev]] 
+</span> <span style="font-size: medium"> | 
+[[Home|1]] 
+[[Design_Decisions_from_Consolidation|2]] 
+[[Container_Building_Block|3]] 
+['''4'''] 
+[[Communication_Building_Block|5]] 
+[[Data_Representation_Building_Block|6]]
+[[Reliability_Building_Block|7]]
+| </span> <span style="font-size: small"> 
+[[Communication_Building_Block|next >>]]</span>
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
+
+
+
+<font size="6">Discovery and Peering Building Block</font> 
+
+
+== Blackbox description ==
+
+In order to ensure that communication can take place across all the networked nodes, firstly, nodes must be discovered and enabled to exchange messages. The main function of Discovery & Peering building block is the seamless connectivity between networking-enabled nodes, it is given if nodes, participating in an open distributed system, find each others and connect in a dynamic way. Seamless connectivity is especially appropriate for AmI systems, because they provide an implicit boundary for such automatism, due to being bound to a certain locality. Discovery & Peering building block includes the possibility of using existing / standard protocols as appropriate in the realization of such task. Furthermore, it must be allowed to use a number of protocols for realizing Discovery & Peering in order to be able to extend the range of devices that can be integrated into AAL systems. 
+Without multiple protocols seamless connectivity is effectively given only for groups of nodes that adopt the same protocol and hence forming the so-called  "islands of discoverability" [2]  where the communication can only be partial. This can be overcome if some of the nodes in the different ensembles support multiple protocols. Such nodes need then a bridging mechanism for turning the fragmented scene with several separated ensembles of nodes into one integrated ensemble. 
+
+For the purposes of our scenario it becomes straightforward to distinguish between the '''discovery''' phase from the '''peering''' phase (D&P):  
+*Discovery phase: the nodes need to first discover the AAL Spaces that are present and to select to which AAL Space to join. After that, the nodes will be notified about newly registered nodes or nodes that leave the AAL space. The discovery phase will manage both the discovery of the AAL spaces and the discovery of the nodes.
+*Peering phase: the peers establish a hand-shake session with the node responsible of the AAL Space management (also called AAL Space Coordinator) in order to exchange relevant information about the system configuration like type of channels to use, security configurations and so on. D&P features are part of MW2.0 not available in the MW1.0 (PERSONA architecture)
+
+
+== Requirements ==
+
+* '''RC6_TR2''' ''Configuration of the AAL Services'': The system shall provide services and tools to support the configuration of new soft-ware, hardware and service. The configuration mechanisms should be easy to manage also for relatives with little or no technical knowledge, this would enhance acceptance of the platform.
+* '''RC6_TR3''' ''Personalization of the AAL Service'': The system shall provide services and tools to support the personalisation of new software, hardware and service.
+* '''RC7_TR1''' ''Components fault tolerance'': Failure of one component that is installed in the container shall not propagate to other components.
+* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection'': The user should have the possibility to add plug-and-play subsystems that are automatically detected and integrated in a dynamic way.
+* '''RC9_TR6''' ''Unreliable Components'': The architecture must be capable to tolerate the failure of individual devices and inter-connects.
+
+== Design Decisions ==
+
+=== System and Service Discovery ===
+
+This section provides an overview of the discovery mechanisms.
+
+==== Discovery Systems ====
+
+As described in "Discovery Systems in Ubiquitous Computing", discovery is: ''the process by which an entity on a network (a client) is spontaneously notified of the availability of desirable services or devices on the network (resources)'' [2]. More generally, discovery task can be characterized from several aspects:
+*'''Topology''': discovery systems can be designed in order to exploit one or more servers keeping trace of available resources. This architecture provides higher performance for large networks, and it is usually used in wide area networks (WAN). In a different way, discovery system can be designed with a peer to peer approach, no centralized structures support resource management activities or client searches. This solution is usually adopted in (Wireless) Local Area Networks (LAN) where peers make use of multicast messages.
+*'''Transport''': some systems rely on middleware designed for IP network and the clients discover/address IP-resources (e.g. DNS). Other systems rely on non-IP networks (e.g Bluetooth) while other ones adopt out-of-network mechanisms where the discovery tasks are performed by exploiting transport not designed for data communication (RFID, IR beacons).
+*'''Scope''': the resource scope represents the set of resources that are discoverable by a given client [2]. The scope affects the number of resources that a client can look for, the network topology and the network configuration can increase/decrease the addressable resources. For example discovery systems based on multicast announce messages have a scope bounded within the LAN where multicast messages are allowed.
+*'''Search''': the search task represents one of the pillars for discovery systems. Some systems provide searches only based on resource type or resource name, while other systems extend the search by introducing complex semantic queries for resource discovery. The search strategy impacts the computation that clients and resources need in order to process the client's query.
+*'''Security''': discovery systems can be designed without considering any security issue or by introducing security aspects like link-layer encryption, authentication and access control. The security may have a relevant impact on the user experience up to nullify the plug and play mechanism grounded on the service discovery capabilities.
+
+
+
+==== Service Discovery ====
+As previously introduced, the notion of resource comprises both devices and services. The service discovery can be considered as a specific case of discovery systems that enables devices and services to properly discover, configure and communicate with each other [1]. No explicit user interactions should be required in order to increase the dynamism and usability of available services. Nowadays exist different enterprise solutions for service discovery (e.g. UPnP, Jini, Bonjour) however such solutions are designed for service discovery in terms of network topology and location and not always feet Pervasive computing challenges. Pervasive computing poses some specific challenges that differ form enterprise solutions:
+
+*Dynamism: pervasive environments operate not only within a specific LAN but interact between heterogeneous networks
+*Integration with people: integration of computing device with people introduces new challenges like security, privacy, personal information sharing, context-data integration.
+Another distinguishing characteristic in our scenario is the middleware interest to search for other middleware instances (other similar peers), opposed to generic discovery systems where, usually, every kind of service are searched and the accessed. However, the selection of different peers, based on their static and dynamic attributes, still represents a suitable feature.
+Thus, the term ''resource'' used in the service discovery definition is used here to represent a middleware instance and it is the granularity level of our discussion.   
+
+The paper presented in [1] proposes a taxonomy of 10 possible design choices for the definition of service discovery protocols, in order to better organize the discussion and in accordance with the distinction introduced in the Blackbox section, it is convenient to associate a subset of the design choices with the discovery phase, while others with the peering one.
+Figure below reports a tabular representation of features characterizing service discovery systems.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Discovery_choices.png|400px|thumb|right| Service Discovery features for discovery phase]]
+
+
+The black circled items are associated to the Discovery phase:
+#'''Service and attribute naming''': Clients can perform searches by adopting a template-based approach to format service names and attributes or clients can use a predefined set of common attributes and service names
+#'''Initial communication method''': Clients or services can adopt one of the common methods to perform searches or announce the service availability: unicast, multicast or broadcast
+#'''Discovery and registration''': Services can be discovered by announcing their presence to the whole network or by registering into a shared directory.
+#'''Service Discovery Infrastructure''': The directory-based architecture exploits servers that keep trace of available services and that processes client queries and announcements. With a nondirectory-based architecture the network only relies on network peers.
+#'''Service Information State''': With soft state protocols services announce once, as soon as a client requires for the specific service the client can poll the service again in order to confirm the service availability. With hard state protocols the service periodically announces their presence to the network.
+#'''Discovery Scope''': Network topology-based discovery assumes that clients and services are placed in the same administrative domain. User role protocols support administrative domains as discovery scope by enabling users to specify the set of domains where search for services. Discovery protocols can exploit context information in order to enrich the definition of discovery scope, by providing to clients more accurate criteria for service discovery.
+
+==== Discovery Protocols ====
+
+This section provides a description of some existing protocols (or protocol stacks) able to answer to the Discovering and Peering challenges. Actually only a subset of the existing discovery protocols has been analyzed:
+
+*[[Discovery & Peering:SLP|SLP - Bonjour]]
+*[[Discovery & Peering:SDP|SDP - Bluetooth]]
+*[[Discovery & Peering:SSDP|SSDP - UPnP]]
+*[[Discovery & Peering:WS-Discovery|WS - Discovery]]
+*[[Discovery & Peering:Salutation|Salutation]]
+
+Next table briefly compares the protocol features by exploiting the implementation choices reported in the previous figure.
+
+{| border="1"
+|''Feature''
+|'''UPnP'''
+|'''Salutation'''
+|'''SLP'''
+|'''SDP'''
+|-
+|Service and Attribute naming
+|Template-based and predefined
+|Template-based and predefined
+|Template-based
+|Template-based and predefined
+|-
+|Initial communication method
+|Unicast and multicast
+|Unicast and multicast
+|Unicast, multicast and broadcast
+|Unicast and broadcast 
+|-
+|Discovery and registration
+|Query- and announcement-based
+|Query- and announcement-based
+|Query- and announcement-based
+|Query-based
+|-
+|Service discovery infrastructure
+|Nondirectory-based
+|Directory-based, flat
+|Nondirectory- or directory-based
+|Nondirectory-based
+|-
+|Service information state
+|Soft state
+|Hard state
+|Soft state
+|Soft state
+|-
+|Discovery scope
+|Network topology
+|Network topology
+|User role and network topology
+|Network topology
+|-
+|Service selection
+|Manual
+|Manual
+|Manual
+|Manual
+|-
+|Service invocation
+|Service location, communication mechanism, and application operations
+|Service location, communication mechanism, and application operations
+|Service location
+|Service location
+|-
+|Service usage
+|Explicitly released
+|Explicitly released
+|Explicitly released
+|Not available
+|-
+|Service status inquiry
+|Notification and polling
+|Notification
+|Not available
+|Not available
+|-
+|}
+
+
+=== D&P Architecture in MW2.0 ===
+
+The MW2.0 architecture implements the D&P by means of specific connectors. The next figure shows a simplified version of the MW2.0 architecture. 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Discovery.JPG|700px]]
+
+''Discovery''
+The protocol selected for the discovery of the AAL Spaces is SLP [http://www.ietf.org/rfc/rfc2608.txt]. We choose the jSLP-OSGi [http://jslp.sourceforge.net/] implementation. jSLP-OSGi is wrapped in the Discovery Connector that control the jSLP-OSGi library  in order to:
+* announce a new AAL Space in the network
+* discover all the AAL spaces in the network
+* discover a specific AAL Space in the network
+
+jSLP-OSGI can be configured in order to use a centralized server for storing AAL Space advertisement (named DA. For example OpenSLP provides a multi-platform implementation of a SLP DA) or to be used without a server.
+
+''Peering''
+The peering phase is implemented by using one specific communication channel provided by a Communication Connector. The Communication Connector creates a number of communication channels for different purpouses. Among these channels the peering one is reserved for tuning the remote peers:
+* Control channel : for control messages
+* Bus channel: for bus messages
+* '''Peering channel''': for peering message
+
+== D&P: Discovery ==
+
+=== Blackbox description ===
+
+The role of the discovery is to:
+# discover the available AAL Spaces;
+# discover newly registered nodes and nodes that leave the AAL Space.
+
+=== Bundles ===
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Connector API''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.connectors.api {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.connectors.api.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.api.core <svn>/middleware/trunk/middleware.core/mw.connectors.api.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.api.osgi <svn>/middleware/trunk/middleware.osgi/mw.connectors.api.osgi/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.core ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.api.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.api.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.api.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.connectors.api.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.core/ ''<maven-release-middleware>''/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.osgi/ ''<maven-release-middleware>''/mw.connectors.api.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.core/ ''<maven-snapshots-middleware>''/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.api.osgi]
+|}
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''SLP Discovery Connector''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.connectors.discovery.slp {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.connectors.discovery.slp.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core <svn>/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi <svn>/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.core ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.discovery.slp.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.core/ ''<maven-release-middleware>''/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ ''<maven-release-middleware>''/mw.connectors.discovery.slp.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.core/ ''<maven-snapshots-middleware>''/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.discovery.slp.osgi]
+|}
+
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''AAL Space Module''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.modules.aalspace {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.modules.aalspace.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.aalspace.core ''<svn>'' /middleware/trunk/middleware.core/mw.modules.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.core ''<ci-middleware>''/org.universAAL.middleware$mw.modules.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.modules.aalspace.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.core/ ''<maven-release-middleware>''/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.osgi/ ''<maven-release-middleware>''/mw.modules.aalspace.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.core/ ''<maven-snapshots-middleware>''/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.osgi/ ''<maven-snapshots-middleware>''/mw.modules.aalspace.osgi]
+|}
+
+
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''AAL Space Manager''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.managers.aalspace {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.managers.aalspace.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.managers.aalspace.core ''<svn>'' /middleware/trunk/middleware.core/mw.managers.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.core ''<ci-middleware>''/org.universAAL.middleware$mw.managers.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.managers.mw.managers.aalspace.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html]<br>
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.core/ ''<maven-release-middleware>''/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.osgi/ ''<maven-release-middleware>''/mw.managers.aalspace.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.core/ ''<maven-snapshots-middleware>''/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.osgi/ ''<maven-snapshots-middleware>''/mw.managers.aalspace.osgi]
+|}
+
+=== Design decisions & Specification ===
+
+The SLP protocol will be used in order to discover existing AAL Spaces, it will be adopted jSLP-OSGi implementation "a pure Java implementation of SLP, the Service Location Protocol, as specified in RFC 2608. The API is derived from RFC 2614  with some modifications. The  implementation runs on every Java2 VM, for instance, also on a J2ME CDC Profile. The footprint is less than 80 kBytes for the full version. The SLP Daemon (without stand-alone directory agent) makes jSLP-OSGi very feasible for small and embedded devices." [http://jslp.sourceforge.net/].
+
+In order to discover/announce an AAL Space, some data structures and operations have been defined. The rest of this section aims at describe how to interact with an AAL Space.
+Every AAL Space is described by a data structure named '''AALSpaceDescriptor''' that wraps the core infos about an AAL Space. The fields contained in the descriptor are listed below:
+
+* Space name: name of the AAL Space
+* SpaceId: unique ID generated internally
+* Accessibility: private or public
+* Space Description: human readable  description 
+* Space Profile: AAL Space profile
+* Domain Attributes: profiles or everything
+* Channels: information about how to configure the channels for enabling the communication
+* Security Card(): keys, certificates and security policies adopted in the AAL Space
+
+The operations for '''create/destroy''' an ALLSpace are listed below:
+
+* SpaceDescriptor CreateSpace (); //to create a new AAL Space from scratch
+* CreateSpace (SpaceDescriptor);  //to create a new AAL Space starting from an existing description
+* UpdateSpace (SpaceDescriptor);  //to update the meta-information about an AAL Space
+* SpaceDescriptor getManagedSpace() //to fetch the list of AAL Space managed by the node
+* List<SpaceDescriptor> getJoinedSpaces() //to fetch the list of AAL Space to which the node is bound
+* DestroySpace ()
+
+The operation of '''creation''' of an AAL Space follows these rules:
+
+# A node can create just one AAL Space. The node role must be COORDINATOR
+# Each space will be uniquely identified by the SpaceId automatically generated by the MW2.0
+# Each space will be characterized by the AALSpaceDescriptor
+## Before creating a space the coordinator looks for equivalent space. 
+## Equivalent spaces must match the name and ID (that can be found in the AALSpaceDescriptor)
+## If an equivalent space is found, the node invokes the join operation (if the default behavior of the operation has been configured – different approaches)
+# The Space creation implies the propagation of its AALSpaceCard, a ''light'' representation of the AALSpaceDescriptor:   <SpaceId, name, topic, profile>
+# The coordinator of an AAL Space will manage all the join operations invoked by remote peers
+# The creation will be notified to the upper layers of the MW2.0
+# Security aspect can be delegated to a trusted service 
+
+The operation of '''destroy''' of an AAL Space follows these rules:
+
+# Only the node with the COORDINATOR role can destroy its space
+# The intent of destroying the space is propagated to all the nodes belonging to the space
+## this event gives the possibility to all the peer that join the AALSpace to create a persistent state and leave gracefully
+# Before finalizing the destroy of an AAL Space, the nodes may enter in agreement stats to elect a new coordinator
+## Such a behavior can be configured during creation of the space by using specific properties of the SpaceDescriptor
+
+The operations for '''discover/join/leave''' an ALLSpace are listed below:
+
+* List<SpaceCard> lookupSpace(SpaceQuery); //look for a space according to the SpaceQuery
+* List<SpaceCard> getPublicSpaces(); //look for all the public AAL Spaces
+* boolean isEquivalentSpace(SpaceCard, SpaceCard); //check the equivalence between AAL Spaces 
+* JoinRequest(SpaceCard, NodeCard); //join to an AAL Space
+* LeaveRequest (SpaceCard, sessionId) //leave an AAL Space
+
+The operation for discovering new nodes or nodes that are going to leave the network are listed below:
+
+* newPeerAdded(); //to announce to the AAL Space a new node
+* peerLost(); //to announce a node is going to leave the AAL Space
+
+==== Work Division ====
+
+CNR developed this artifact
+
+==== Development Plan ====
+
+Please refer to the Committed development plan.
+
+=== Test cases ===
+We prepared and run a test plan that reports all the steps required in order to test the discovery. Examples of the tests are:
+* Creating an AAL Space
+* Destroying an AAL Space
+* A peer joins an existing AAL Space
+* A peer leaves an existing AAL Space
+* A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space
+* A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
+
+== D&P: Peering ==
+
+=== Blackbox Description ===
+To discover process poses some unique challenges for the discovery of resources in the AAL Spaces, this section will consider the challenges related to how to set-up the communication between nodes in order to optimize the message exchange.
+For this purpose it's is important to introduce the peering phase as one of the pillars for the middleware building block. 
+We currently characterize the peering with all the issues concerning the following aspects:
+
+* how to configure or negotiate communication between the discovered middleware instances
+* how resources become aware of state changes. E.g. available, unavailable, idle, upgrading, leaving   
+* renegotiation of the communication. Middleware instances have an intrinsic dynamic life cycle, they can be updated at run-time with new or patched components, in this way new features could be suddenly available during an already started communication session and middleware peers can decide to renegotiate the session in order to improve specific parameters 
+* security aspects for establishing secure communication between middleware instances, e.g. establish the encryption algorithm or a common seed for key generation.
+  
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''jGroups Communication Connector''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.connectors.communication.jgroups {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.connectors.communication.jgroups.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core ''<svn>'' /middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.core ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ ''<maven-release-middleware>''/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ ''<maven-release-middleware>''/mw.connectors.communication.jgroups.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ ''<maven-snapshots-middleware>''/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.communication.jgroups.osgi]
+|}
+
+=== Design decisions & Specification ===
+
+The peering phase allows resources to share essential configurations useful for establish the communication among two ore more universAAL middleware instances. The peering can be compared to the Session Description Protocol (SDP) session planned during SIP-based communications. SDP is a format for describing streaming media and initialization parameters, it defines multimedia communication sessions for the purposes of session announcement, session invitation, and parameter negotiation. SDP does not deliver media itself but is used for negotiation between end points of media type, format, and all associated properties.
+More accurately the peering phase is characterized by the implementation choices marked with red circle reported in the figure below.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Peering_choices.png|200px|thumb|right|Service Discovery features for peering phase]]
+
+
+#'''Service Discovery''': Manual service selection gives to the users the control of which services select after searches have been performed, while with automatic service selection the discovery protocol implements some heuristics to automatically select the best service answering to the client search.
+#'''Service Invocation''': The service invocation comprises three different level: service location by specifying the network address, communication mechanisms by specifying the methods used to invoke operations on services, application operation by specifying the available service operations
+#'''Service usage''': Clients can explicit release the service resource after the usage or adopt a lease-based mechanism: as soon as the lease expires the client can renew or cancel it    
+#'''Service Status Inquiry''': Clients can be aware of service events by periodically polling the service, or be asynchronously notified from services as soon as relevant events fire.
+
+For the purpose of the universAAL project, the peering phase will provide a simple mechanism in order to describe the type of channels required  in order to exchange messages with other nodes of the AAL Space.
+
+
+=== Implementation ===
+
+==== Interfaces with jGroups ====
+
+The peering phase uses jGroups Reliable Multicast Communication library [http://www.jgroups.org/] in order to create the peering and communication channels. 
+We have defined a data-structure that describes the peering channel (namely the ChannelDescriptor), with the following fields:
+
+* name: a human-readable name for the channel. Examples are unicast-reliable channel, multicast-acked-channel etc.
+* channel value: a text-free filed for describing the channel in a free format. Examples can be the a jSON [http://www.json.org/] or XML string representing the channel.
+* channel URL: the url from which to download a file describing the channel.
+
+==== Configuration ====
+To provide for a higher level of security of the communications between the middleware instances, the MW2.0 can run with encrypted messages. In this way, messages exchanged by the various instances are no longer human readable. 
+For security, Coordinator and Peers must share a unique key. The keyfile must be placed in the /etc folder of the container:
+The /etc/system.properties file must contain two properties: 
+ universaal.security.enabled=true
+ bouncycastle.key=${karaf.home}/etc
+
+
+==== Initial implementation from selected input projects ====
+The peering phase is a new functionality introduced with the univerAAL project. No similar mechanisms have been inherited from the input projects.
+
+=== Work Division ===
+CNR will develop this artefact
+
+=== Development Plan ===
+Refer to the Committed development plan
+
+=== Test cases ===
+We have prepared and run a test plan that reports all the steps required in order to test the peering.
+
+
+== The Communication Channels ==
+
+==== Black-box description ====
+The low-level communication system of MW2.0. The system is implemented by the Communication Module (Module Layer) and by the Communication Connector (Connector Layer). The next figure shows the layers of MW2.0 involved:
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Communication.png|400px|center|Communication Channels]]
+
+The Communication Module provides general purpose API in order to send/receive messages to other peers, the Communication Connector wrap the JGroups communication library in order to deliver messages in the AAL Space.
+
+
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Communication Module''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.modules.communication {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.modules.communication.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.communication.core ''<svn>'' /middleware/trunk/middleware.core/mw.modules.communication.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.communication.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.core ''<ci-middleware>''/org.universAAL.middleware$mw.modules.communication.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.modules.communication.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.communication.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.modules.communication.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.core/ ''<maven-release-middleware>''/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.osgi/ ''<maven-release-middleware>''/mw.modules.communication.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.core/ ''<maven-snapshots-middleware>''/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/ ''<maven-snapshots-middleware>''/mw.modules.communication.osgi]
+|}
+
+=== Requirements ===
+See Requirements in the black-box description
+
+=== Features ===
+* Provide general purpose API in order to send messages.
+** unicat channel
+** multicast channel
+** broadcast channel
+* Wrap jGroups library in order to deliver messages in the network
+
+=== Design decisions & Specification ===
+The Communication Channels are implemented by using jGroups - A Toolkit for Reliable Multicast Communication [http://www.jgroups.org/]. Some features from jGroups:
+* jGroups allows to create a different channels
+* Every channel is configured with a protocol stack that defines the protocols to use in order to send/receive messages
+* Multiple channels with different protocol stacks can coexist in the same MW2.0 instance
+* jGroups implements APIs in order to detect Peers that have configured the same channel
+
+=== Implementation ===
+The universAAL commands have been develped by CNR
+
+=== Test cases ===
+We prepared and run a test plan that reports all the steps required in order to test the discovery. Examples of the tests are:
+* Creation of the AAL Space
+* Destroy of AAL Space
+* A peer joins into an existing AAL Space
+* A peer leaves into an existing AAL Space
+* A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space
+* A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
+
+== Development plan ==
+The development of the features, shown on the following table, will be based on a shared development plan.
+
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Task
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Design Contribution
+! align="left" bgcolor="#DDDDDD" | CNR
+! align="left" bgcolor="#DDDDDD" | USIG
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Prop-based discovery
+| Allow the discovery itself to be restricted to nodes with certain properties. It will be useful to implement the AAL space API and to distiguish among components with different roles within AAL Spaces
+| CNR
+| &nbsp;
+| &nbsp;
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| AAL Space API
+| Extension of the Middleware API to include AAL Space management, in particular node-level interfaces will be considered
+| CNR
+| &nbsp;
+| &nbsp;
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Discovery granularity and Separation of Concerns
+| Switch from high-level discovery realizations (such as R-OSGi, UPnP, & Bluetooth) with too much overhead for unused features to their underlying discovery protocols (SLP, SSDP, & SDP) will be investigated
+| CNR
+| &nbsp;
+| &nbsp;
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| Handshaking and security
+| Analyze the handshaking phase in peering and improve the mechanisms; especially move the encryption mechanisms of the PERSONA Sodapop layer to the handshaking phase
+| &nbsp;
+| &nbsp;
+| &nbsp;
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+| Novel discovery algorithms
+| A research aspect for covering more complex discovery cases when devices might belong to different AAL spaces
+| CNR
+| &nbsp;
+| &nbsp;
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | &nbsp;
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| Reliable ACL (Track this task in the Reliability building block [http://forge.universaal.org/wiki/Reliability_Building_Block#Integrating_Time_Triggered_Ethernet_to_universAAL])
+| Enhance reliability in ACL, e.g. by allowing parallel connections between two peers and handle the different message transfer failures
+| USIG
+| &nbsp;
+| &nbsp;
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|}
+
+===References===
+
+[1] Zhu, F.; Mutka, M.W.; Ni, L.M.; , "Service discovery in pervasive computing environments," Pervasive Computing, IEEE , vol.4, no.4, pp. 81- 90, Oct.-Dec. 2005 doi: 10.1109/MPRV.2005.87
+
+[2] Edwards, W.K.; , "Discovery systems in ubiquitous computing," Pervasive Computing, IEEE , vol.5, no.2, pp. 70- 77, April-June 2006 doi: 10.1109/MPRV.2006.28
+
+== Chapters ==
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
+* [[Container Building Block|Container]]
+* [[Discovery and Peering|Discovery and Peering]]
+* [[Communication Building Block|Communication]]
+* [[Data Representation Building Block|Data Representation]]
+* [[Reliability Building Block|Reliability]]

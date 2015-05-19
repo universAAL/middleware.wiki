@@ -1,0 +1,327 @@
+#REDIRECT [[Data Representation Building Block]]
+
+<span style="font-size: small">
+[[Communication|<< prev]]
+</span> <span style="font-size: medium"> | 
+[[Home|1]] 
+[[Design_Decisions|2]] 
+[[reliabilityOverview|3]] 
+[[reliabilityAndDiagnostics|4]]
+[[FIF|5]] 
+[[TTEthernetConn|6]]  
+[[Container|7]] 
+[[Discovery_%26_Peering|8]] 
+[[Discovery|9]]
+[[Peering|10]]
+[[Communication|11]]
+['''12'''] 
+[[Representation|13]]
+[[Serialization|14]]
+| </span> <span style="font-size: small"> 
+[[Representation|next >>]]</span>
+
+
+<font size="6">Data Representation: Overview</font>
+
+== Black-box description ==
+The ''Basic Data Representation Model (BDRM)'' defines a unified model for representing data and, thus, provides the foundation for interoperability between components of and across different loadable nodes. The BDRM does not describe ''what'' data should be handled, rather it gives a general way ''how'' to represent data so that it is possible to save, transmit and transform any semantic information that is shared within the system. The existence of a unified model enables the realization of brokerage mechanisms regardless of the content represented and facilitates the handling of heterogeneity by providing the possibility of a unique data (de-)serialization technique.
+
+The functionality can be divided into the following two tasks:
+* representation of data: to provide interoperability between different components of the same loadable node independent from the actual content.
+* (de-)serialization: to provide interoperability between different loadable nodes by transformation to and from a unique representation that can be transmitted to other nodes in the system and, thus, hides heterogeneity.
+
+== Requirements ==
+The BDRM building block is supposed to meet the following requirements (according to D1.2-A) of the 
+* '''R2.2.01.14 Uniform communication protocol:''' Depending an the way how to save information, between the DRM and the protocol for communication can be a strong relationship or even not. At least it will be good practice to be aware of the internal data representation and the communication protocol to avoid transformations of the model as much as possible.
+* '''R2.2.06.1 Technology Independence:''' Model-driven design of system functionality in a platform-independent way shall be supported by the architecture. In a subsequent step this model is translated to a technology-specific implementation.
+* '''R2.2.06.2 Implementation Independence:''' Only minimal effort shall be required to replace single subsystems with subsystems realized in another (newer) technology.
+* '''R2.2.07.1 Heterogeneity:''' Integration of subsystems, realized with different technologies, has to be supported by the architecture.
+* '''R2.2.07.4 Generic ontology/model backbone:''' A generic ontology/model backbone is needed for the interconnection of heterogeneous domain ontologies/models
+* '''R2.2.08.1 Clear interface for external systems:''' A clearly defined interface is required for interfacing with external systems in terms of data formats, communication and ciphering protocols
+* '''R2.2.09.12 Ontology Management Tools:''' The system should provided tools for maintenance of ontology 
+* '''R3.1.1 Standards compliance:''' uAAL architecture and components design and development are based on well established standards 
+* '''R4.2.3.1 Shared context data:''' A shared understanding of context data, a unique language for the exchange of such data, and a brokering mechanism are needed in order to reduce interdependencies at the development time
+
+
+== Analysis and design decisions ==
+Supporting '''interoperability''' of components in an open distributed system is a major challenge. The term ''interoperability'' is defined by the IEEE Glossary as "''The ability of two or more systems or components to exchange information and to use the information that has been exchanged''" <ref>The Institute of Electrical and Electronics Engineers: "IEEE Standard Computer Dictionary: A Compilation of IEEE Standard Computer Glossaries", New York, 1990</ref>. Using the data means to ''understand'' its contents and to know what the data is about (domain models), thus, ensuring the ability to ''use'' the exchanged information is arguably impossible for open systems as it is impossible to cover all possible kinds of data that can be exchanged. Interoperability on this level is usually achieved by providing an extensible ''profiling'' mechanism so that two communication parties can only share information if they share the same ''application profile'' (e.g. for ZigBee protocol, example application profiles are 'Home automation' or 'Advanced Metering Infrastructure'). For this reason, the main focus for universAAL lies on the exchange of data and the main focus of the BDRM building block lies on the representation and (de-)serialization to enable this exchange.
+
+However, a certain amount of understanding of the information that has to be exchanged is necessary to achieve a brokering for '''goal-based interoperability''' which is one of the major pillars for a ''self-organising system''. Goal-based interoperability ensures that the utilization of functionality is realized in a goal-based way, so that a request for a specific functionality simply expresses the ''meaning'' of what is requested; the addressing of concrete target components can be avoided. The participants just focus on the ''what'' and leave the technical details (''how'') to the underlying platform. To realize goal-based interoperability, typically a mediator or ''broker'' is used that takes the responsibility of finding a concrete target component capable of responding to this request, sending the request to this component, and forwarding the response back to the requester.
+
+This means that the brokerage between independent components of an AAL platform needs to rely on the semantics of what is intended to be reached instead of syntactical artefacts, such as APIs. Thus, the matchmaking underlying the brokerage mechanism of the middleware buses has to take into account the domain model which was reasoned to be impossible. The approach to handle this contradicting situation in universAAL is the reliance on '''ontological matchmaking'''. To be precise, the '''Web Ontology Language (OWL)''' <ref>Web Ontology Language (OWL): http://www.w3.org/2004/OWL</ref> was chosen to be responsible for this task because this language already provides the means for a powerful ontological matchmaking independently from concrete ontologies. This way, the domain model can be expressed as ontologies in OWL.
+
+When choosing OWL for modeling the data, the obvious choice for representation is the '''Resource Description Framework (RDF)''' <ref>Resource Description Framework (RDF): http://www.w3.org/RDF</ref> as OWL builds on top of RDF which - after more than 10 years of experience - has shown to be a stable specification based on well-founded concepts. Different languages, such as XML, N3 <ref>Notation 3 (N3): http://www.w3.org/DesignIssues/Notation3</ref>, and Turtle <ref>Turtle: http://www.w3.org/2007/02/turtle/primer/</ref>, can be used to represent data in terms of RDF. A big community of users and the existence of plenty of tools makes RDF very attractive for open distributed systems.
+
+== Refinement in terms of software artefacts ==
+=== Data representation and the basic set of concepts  (mw.data.representation) ===
+This artefact defines a unified model for representing data and, thus, provides the foundation for interoperability between components of and across different loadable nodes. This artefact does not describe ''what'' data should be handled, rather it gives a general way ''how'' to represent data so that it is possible to save, transmit and transform any semantic information that is shared within the system. The existence of a unified model enables the realization of brokerage mechanisms regardless of the content represented.
+
+==== Specification ====
+The following picture provides an overview of the important classes of the ''Basic Data Representation Model''. Basically, all classes whose instances are used for interoperability between components of the platform and, thus, can be serialized to be sent to other loadable nodes, are derived from one base class: '''Resource'''. This class corresponds to the RDF notion of a resource and therefore provides methods (i.e. the method ''setProperty'') to be linked to other resources to form the well-known RDF triples.
+
+The class '''ManagedIndividual''' constitutes the foundation for ontologies. Therefore, ontology classes must be defined as subclasses of ''ManagedIndividual'', or of ''ComparableIndividual'' if there exists some sort of order between instances of an ontology class. An example for this is the concept of ''Location'' which is often used by the middleware buses for brokerage, e.g. to present the output of the system at a location where the user can notice it. For that reason, a base class ''AbsLocation'' (short for ''Abstract Location'') was defined directly in the ''Basic Data Representation Model''. It is a subclass of ''ComparableIndividual'' because there is a partial order for locations as one location can be contained in or can be adjacent to another location. There are additional general classes (''Rating'' and ''LevelRating'') serving equivalent purposes defined in the BDRM, and some more are defined in the buses.
+
+A '''ClassExpression''' lays the cornerstone for ontological reasoning by providing an abstraction of OWL class expressions. This can be used, for example, by subscribers of events of a bus to define the set of events it wants to receive. Another example would be a service caller that can call a certain (set of) service(s) by defining appropriate restrictions.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/BDRM_ResourceOverview.png|center]]
+
+
+''More detailed description will be provided as soon as the developments are finished.''
+
+
+'''FAQ and guidelines'''
+
+The purpose of this section is to provide some guidelines and checklists for the usage of the UniversAAL framework, but not for the design of ontologies that can be represented with it.
+
+* Why should I use Resource (and derived classes)?<br />The class Resource provides the foundation for a common understanding between the various components of an open distributed system. Although a deeper knowledge of all information, that can be represented, is not needed it can still be used for (de-)serialization for transferring to other nodes and can be used for content-unaware brokerage of the middleware buses.
+
+* What do I have to do when deriving from ''Resource''?
+** Define an URI as String.
+** Register your class by adding a static block to your class that calls the method ''addResourceClass''.
+** Don't use local variables; they cannot be serialized. Instead, model the information as RDF resources and use the method ''setProperty(String propURI, Object value)''. Of course, you can have references to these objects as local variables.
+
+* What do I have to do when deriving from ''ManagedIndividual''?
+** Define an URI as String. This URI MUST be defined as ' ''public static final String MY_URI'' '.
+** Register your class by adding a static block to your class that calls the method ''register(Class clz)''.
+** Don't use local variables (see Resource).
+
+* How do I define my own URI?<br />Resources in universAAL must be ''globally unique''. Thus, it is best practice to use the already existing and well-known URL scheme and represent URIs in form of http adresses. This has also the advantage that the definition of URIs (files in owl format) can be made accessable through the world wide web.
+
+==== Initial implementation from selected input projects ====
+The following PERSONA software artefact (or parts thereof) has been selected to be reused in the universAAL  
+* ''middleware.upper'': provides the users of the middleware with an RDF-based data model, a dialog package, and four virtual buses (context, input, output, & service) along with the related interfaces and OSGi services and auxiliary classes based on the concepts provided by the sodapop layer of the middleware 
+
+The PERSONA realization already contained a complete framework to represent data in RDF/OWL and an algorithm to test whether one class expression is a subset of another class expression. This matching algorithm is used for semantic matchmaking.
+
+The base class for all RDF resources is the class ''Resource''; the following picture should demonstrate the importance of this class. It shows all classes of the middleware (especially the middleware buses) that are derived from ''Resource'' (state from 22.2.2011). Of course there are many more, especially when taking into account also the concrete ontologies.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/BDRM_Resource.png|center|1000px]]
+
+==== Implementation plan ====
+Comparing the specification in universAAL with the initial implementation from the selected input projects, the following main goals for further development of ''mw.data.representation'' have been identified:
+
+{| align="center" border="1" cellspacing="0" cellpadding="5" width="80%"
+!Task
+!Description
+!Contributors
+!Development plan
+|-
+|Improve conformance
+|Realize compliance with the original specs and allowing multiple inheritance.
+|Fh-IGD
+|M23
+|-
+|Extend features
+|Add support for more OWL features, especially for ontology mapping.
+|Fh-IGD
+|M25
+|-
+|Support for an ontology repository
+|Provide basic mechanism for a better management of the dependencies of AAL application on used ontologies.
+|Fh-IGD
+|M23
+|-
+|}
+
+In more detail, the following concrete modifications and improvements are or will be realized:
+
+{| align="center" border="1" cellspacing="0" cellpadding="5" width="80%"
+!Task
+!Description
+!Status
+|-
+|Separation of bundles
+|The middleware contains some variables and concepts that are specific for a certain bus (e.g. the bus' name). This information is externalized to the respective bus.
+|Open
+|-
+|Re-structure Restrictions
+|For standard conformance, there should be only one class for each restriction. A helper class should ease the handling of multiple single restrictions and perform a sanity check (MergedRestriction). Use xsd standard for defining min/max value.
+|''Done''
+|-
+|Reduce the use of Java Reflection
+|Omit all static methods and also avoid using Java reflection (e.g., to facilitate writing a c++ version of the middleware). Use the factory design pattern for creating instances.
+|Mostly done
+|-
+|Ontological information of a class
+|Separate the ontological information of a class from the actual functionality to allow the setting of new feature (e.g. set equivalent clases) and to allow for ontology management.
+|Mostly done
+|-
+|Definition of ontologies
+|Capture all information about an ontology instead of just single ontological classes. Provide descriptive information about the whole ontology.
+|''Done''
+|-
+|Ontology Management
+|Provide methods to manage the installed set of ontologies (add, remove, query, ..)
+|Mostly done
+|-
+|Security
+|Only the component that created an ontology should have the permission to make modifications to it.
+|Mostly done
+|-
+|Extraction of ontologies
+|Query and serialize and ontology.
+|Mostly done
+|-
+|Load ontologies
+|Add an ontology from its representation as turtle serialisation.
+|Open
+|-
+|}
+
+==== Test cases ====
+tbd
+
+=== Data serialization (mw.data.serialization) ===
+This artefact is responsible for (de-)serializing the content of messages exchanged between instances of the buses. This artefact is normally not called directly from components outside the middleware.
+
+==== Specification ====
+This artefact implements the interface ''MessageContentSerializer'' exported by ''mw.bus.model'' for (de-)serializing the content of messages exchanged between instances of the buses. In the current implementation, all four buses use the same model for representing data (RDF) and therefore only one mechanism for (de-)serializing is needed. To provide a good balance between simplicity in realization of the MessageContentSerializer interface and compactness of messages in their serialized forms (compared to XML serialization), the ''Terse RDF Triple Language'' ('''Turtle''') was chosen as (de-)serialisation method. The open source provisions of www.openrdf.org in the package org.openrdf.rio.turtle, in particular the classes ''TurtleParser'' and ''TurtleWriter'' were customized to match the data representation framework.
+
+Thus, the serializer takes as input a subclass of ''Resource'' and creates a String object. Accordingly, the deserializer creates a Resource object from a String.
+
+==== Initial implementation from selected input projects ====
+The following PERSONA software artefact has been selected to be reused in the universAAL 
+* ''rdf.serializer.turtle'': implements the MessageContentSerializer interface exported by sodapop.osgi for (de-)serializing the content of messages exchanged between instances of the buses in ''middleware.upper''.
+
+==== Implementation plan ====
+There is no need for improvements; only support activities for the improvements of the Data Representation Model will be performed.
+
+==== Test cases ====
+tbd
+
+
+== Example: ContextEvent from Lighting Sample ==
+The Lighting Sample (see SVN for the complete code) is a small example for a service to control the lights in an environment and provides commands like "turn lamp X on". When this method is called, the server sends out a context event to the context bus indicating that the lamp with ID x at location y has changed its brightness to z percent (here: 100%).
+
+To realize this event, all classes that may be serialized are derived from the base class ''Resource'', as shown in the following figure.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/BDRM_Lighting_Sample_Resource_Classes.png|center|classes that will be serialized]]
+
+Only a small number of lines of code is necessary to create such a context event as shown in the code snippet below. The details of context events are not the focus of this example; the important part to note is in the method ''lampStateChanged'' that creates the objects of interest (LightSource) and sets the required parameters (location and brightness). This information is then given to the class ''ContextEvent'' as RDF subject (LightSource) and RDF predicate (LightSource.PROP_SOURCE_BRIGHTNESS). There is no RDF object (which would be the brightness: '100') given but it is stored in the RDF subject and the ContextEvent will automatically get this data.
+
+  private ContextPublisher cp;
+  
+  LightingProvider(BundleContext context) {
+    // The parent need to know the profiles of the available functions to register them
+    super(context, ProvidedLightingService.profiles);
+  
+    // prepare for context publishing
+    ContextProvider info =  new ContextProvider(ProvidedLightingService.LIGHTING_SERVER_NAMESPACE + "LightingContextProvider");
+    info.setType(ContextProviderType.controller);
+    cp = new DefaultContextPublisher(context, info);
+  }
+  
+  public void lampStateChanged(int lampID, String loc, boolean isOn) {
+    // Create an object that defines a specific lamp
+    LightSource ls = new LightSource(LightingProvider.LAMP_URI_PREFIX + lampID);
+    // Set the properties of the light (location and brightness)
+    ls.setSourceLocation(new Room(LightingProvider.LOCATION_URI_PREFIX + loc));
+    ls.setBrightness(isOn? 100 : 0);
+    // finally create an context event and publish it with the light source as subject and the property that changed as predicate
+    cp.publish(new ContextEvent(ls, LightSource.PROP_SOURCE_BRIGHTNESS));
+  }
+
+As all classes are derived from Resource, the important information is contained in the attributes of Resource, i.e. the URI and the properties (realized as Hashtable with key-value pairs). To give a small impression of the data structure that is supposed to be serialized, the text below describes the object structure of the context event and its contained objects, together with their URI and properties. All URIs are given with their declaration and their definition. Class names are shown in bold. Below this textual representation, a RDF graph is given. The RDF triple of interest ("The LightSource 'controlledLamp1' has changed its brightness to 100") is marked with a green box. The ContextEvent (shown in the middle of the image) uses RDF reification to describe this statement and to add further information, e.g. a timestamp of this event.
+
+  '''ContextEvent''' (org.universAAL.middleware.context.ContextEvent):
+    URI: ContextEvent.CONTEXT_EVENT_URI_PREFIX + xxx = urn:org.universAAL.middleware.context.rdf:ContextEvent#_:0ffffffc00ffffffa80001:51
+    Properties (Key-Value):
+    * K Resource.PROP_RDF_TYPE = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</nowiki>
+      V '''ArrayList'''
+          '''Resource''' (org.universAAL.middleware.rdf)
+            URI: ContextEvent.MY_URI = <nowiki>http://ontology.universAAL.org/Context.owl#ContextEvent</nowiki>
+            Properties:
+              -
+    * K ContextEvent.PROP_RDF_SUBJECT = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#subject</nowiki>
+      V '''LightSource''' (org.universAAL.ontology.lighting.LightSource):
+          URI: LightingProvider.LAMP_URI_PREFIX + lampID = <nowiki>http://ontology.igd.fhg.de/LightingServer.owl#controlledLamp1</nowiki>
+          Properties (Key-Value):
+          * K Resource.PROP_RDF_TYPE = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</nowiki>
+            V LightSource.MY_URI = <nowiki>http://ontology.persona.ima.igd.fhg.de/Lighting.owl#LightSource</nowiki>
+          * K LightSource.PROP_SOURCE_BRIGHTNESS = <nowiki>http://ontology.persona.ima.igd.fhg.de/Lighting.owl#srcBrightness</nowiki>
+            V 100
+          * K LightSource.PROP_SOURCE_LOCATION = <nowiki>http://ontology.persona.ima.igd.fhg.de/Lighting.owl#srcLocation</nowiki>
+            V '''Room''' (org.universAAL.ontology.location.indoor.Room)
+                URI: LightingProvider.LOCATION_URI_PREFIX + location = urn:aal_space:myHome#loc2
+                Properties (Key-Value):
+                * K Resource.PROP_RDF_TYPE = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</nowiki>
+                  V Location.uAAL_LOCATION_NAMESPACE + "Room" = <nowiki>http://ontology.universAAL.org/PhysicalWorld.owl#Room</nowiki>
+    * K ContextEvent.PROP_RDF_PREDICATE = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate</nowiki>
+      V '''Resource''' (org.universAAL.middleware.rdf)
+          URI: LightSource.PROP_SOURCE_BRIGHTNESS = <nowiki>http://ontology.persona.ima.igd.fhg.de/Lighting.owl#srcBrightness</nowiki>
+          Properties:
+            -
+    * K ContextEvent.PROP_RDF_OBJECT = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#object</nowiki>
+      V 100
+    * K ContextEvent.PROP_CONTEXT_TIMESTAMP = <nowiki>http://ontology.universAAL.org/Context.owl#hasTimestamp</nowiki>
+      V timestamp = 1297261507805
+    * K ContextEvent.PROP_CONTEXT_PROVIDER = <nowiki>http://ontology.universAAL.org/Context.owl#hasProvider</nowiki>
+      V '''ContextProvider'''
+          URI: ProvidedLightingService.LIGHTING_SERVER_NAMESPACE + "LightingContextProvider" = <nowiki>http://ontology.igd.fhg.de/LightingServer.owl#LightingContextProvider</nowiki>
+          Properties (Key-Value):
+          * K Resource.PROP_RDF_TYPE = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</nowiki>
+            V '''ArrayList'''
+                '''Resource''' (org.universAAL.middleware.rdf)
+                  URI: ContextProvider.MY_URI = <nowiki>http://ontology.universAAL.org/Context.owl#ContextProvider</nowiki>
+                  Properties:
+                    -
+          * K ContextProvider.PROP_CONTEXT_PROVIDER_TYPE = <nowiki>http://ontology.universAAL.org/Context.owl#hasType</nowiki>
+            V '''ContextProviderType'''
+                URI: ContextProviderType.xxx = <nowiki>http://ontology.universAAL.org/Context.owl#controller</nowiki>
+                Properties (Key-Value):
+                * K Resource.PROP_RDF_TYPE = <nowiki>http://www.w3.org/1999/02/22-rdf-syntax-ns#type</nowiki>
+                  V '''ArrayList'''
+                      '''Resource''' (org.universAAL.middleware.rdf)
+                        URI: ContextProviderType.MY_URI = <nowiki>http://ontology.universAAL.org/Context.owl#ContextProviderType</nowiki>
+                        Properties:
+                          -
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/BDRM-Sample-Lighting-ContextEvent_CMap.png|center|1000px|Sample ContextEvent as RDF graph]]
+
+The following text shows the serialization output of Turtle.
+
+<pre>
+@prefix ns: <http://ontology.universAAL.org/PhysicalWorld.owl#> .
+@prefix ns1: <http://ontology.igd.fhg.de/LightingServer.owl#> .
+@prefix ns2: <http://ontology.persona.ima.igd.fhg.de/Lighting.owl#> .
+@prefix ns3: <urn:aal_space:myHome#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix : <http://ontology.universAAL.org/Context.owl#> .
+<urn:org.universAAL.middleware.context.rdf:ContextEvent#_:0ffffffc00ffffffa80001:51> :hasProvider ns1:LightingContextProvider ;
+  a :ContextEvent ;
+  rdf:subject ns1:controlledLamp1 ;
+  :hasTimestamp "1297261507805"^^<http://www.w3.org/2001/XMLSchema#long> ;
+  rdf:predicate ns2:srcBrightness ;
+  rdf:object 100 .
+:controller a :ContextProviderType .
+ns3:loc2 a ns:Room ,
+    ns:HomeArea ,
+    ns:Place ,
+    ns:Location .
+ns1:LightingContextProvider a :ContextProvider ;
+  :hasType :controller .
+ns1:controlledLamp1 ns2:srcLocation ns3:loc2 ;
+  a ns2:LightSource ,
+    <http://ontology.universAAL.org/uAAL.owl#PhysicalThing> ;
+  ns2:srcBrightness 100 .
+</pre>
+
+== References ==
+<references/>
+
+== Chapters ==
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design_Decisions|General Design Decisions from Consolidation Process]]
+* [[reliabilityOverview|Reliability: Overview]]
+* [[reliabilityAndDiagnostics|Reliability:Diagnosis infrastructure in Middleware]]
+* [[FIF|Reliability:Test systems fault-tolerant by using Fault Injection Framework]]
+* [[TTEthernetConn|Reliability:Integrating Time Triggered Ethernet to universAAL]]
+* [[Container|The Container Building Block]]
+* [[Discovery & Peering|Discovery and Peering: Overview]]
+* [[Discovery|Discovery and Peering: Discovery]]
+* [[Peering|Discovery and Peering: Peering]]
+* [[Communication|The Communication Building Block]]
+* [[Data Representation Model|Data Representation: Overview]]
+* [[Representation|Data Representation: Representation]]
+* [[Serialization|Data Representation: Serialization]]

@@ -1,0 +1,223 @@
+<span style="font-size: small">
+[[Discovery_and_Peering|<< prev]] 
+</span> <span style="font-size: medium"> | 
+[[Home|1]] 
+[[Design_Decisions_from_Consolidation|2]] 
+[[Container_Building_Block|3]] 
+[[Discovery_and_Peering|4]] 
+['''5'''] 
+[[Data_Representation_Building_Block|6]]
+[[Reliability_Building_Block|7]]
+| </span> <span style="font-size: small"> 
+[[Data_Representation_Building_Block|next >>]]</span>
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
+
+
+
+
+<font size="6">The Communication Building Block</font>
+
+
+== Black-box description ==
+To provide for a higher level of independence of the users of the middleware (as the communicating parties) from each other, no assumptions about the whereabouts of the parties should be made. In that sense, the middleware is acting as a broker between the communicating parties. This brokerage must handle the exchange of messages in a way that the heterogeneity of technologies used by the communicating parties is absorbed by the middleware.
+
+Providing such a generalized support for communication regardless of which components from which layers the communicating parties are, needs a thorough analysis of the communication patterns in open distributed systems so that quasi the most generalized solution for covering all of the specific communication cases can be worked out.
+
+The API of this building block introduces a high-level protocol for interoperability over all of the more specific protocols used to realize Discovery & Peering at the device level, and extends the scope of seamless connectivity to the level of end-to-end communication between software components. This API together with the underlying information model should be the only visible interfaces to the world outside the middleware for brokerage.
+
+The communication building block defines ''how'' data is transported from the sender to the receivers. For the data exchange between the communicating parties different communication modes (e.g., event based communication vs. request/reply) may be supported. Additionally, possible roles that are involved in the communication (e.g., publisher, subscriber, requestor, responder) need to be specified.
+
+== Requirements ==
+* '''RC2_R1''' ''Confidentiality:'' It is the way in which the information disclosed or managed by the system is treated. Each part of the system shall be aware of maintaining confidentiality of identifiable data, including controls on storage, handling, and sharing of data.
+* '''RC8_R1''' ''Inter-component communication:'' The Reference Architecture shall define an inter-component communication protocol and shared infrastructure that provides support for inter-component communication in a dynamic environment consisting of distributed and decoupled components.
+
+* '''RC2_TR3''' ''Confidentiality and Integrity:'' System components shall protect data storage or communication to ensure confidentiality and integrity of this data
+* '''RC8_TR2''' ''Support for remote procedure call for inter-component communications:'' Inter-component communication infrastructure shall enable remote procedure calls between decoupled and distributed components in a dynamic environment.
+* '''RC8_TR3''' ''Support for event-based communication for inter-component communication:'' Inter-component communication infrastructure shall provide for event-based communication.
+* '''RC8_TR4''' ''Uniform communication protocol and API:'' Inter-component communication infrastructure shall provide a uniform communication protocol and API to components that hide possible underlying different communication protocols.
+* '''RC8_TR5''' ''To hide the distribution of the components:'' Inter-component communication infrastructure shall hide possible distribution of components in inter-component communication.
+* '''RC8_TR6''' ''Decoupled communication infrastructure:'' Inter-component communication infrastructure shall decouple communicating components by some intermediary.
+* '''RC8_TR7''' ''Prioritisation of messages:'' Inter-component communication infrastructure shall provide a prioritisation of messages to ensure transfer of emergency related messages.
+* '''RC8_TR8''' ''Keep chronological ordering of messages:'' Inter-component communication infrastructure shall conserve the temporal order of messages.
+* '''RC8_TR9''' ''Message logging for post-processing analysis:'' Inter-component communication infrastructure shall log all messages for later analysis.
+* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection:'' The user should have the possibility to add plug-and-play subsystems that are automatically detected and integrated in a dynamic way.
+
+== Design decisions ==
+This building block consists of two main components:
+* the ''bus model'', which provides the base for concrete brokers, and
+* the ''control broker'', a specialized broker for control messages between nodes.
+
+== Bus Model ==
+
+=== Black-box description ===
+See building block Black-box description
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Bus Model''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.bus.model {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.bus.model.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.model.core ''<svn>''/middleware/trunk/middleware.core/mw.bus.model.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.model.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.bus.model.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.core ''<ci-middleware>''/org.universAAL.middleware$mw.bus.model.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.bus.model.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.model.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.bus.model.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.core/ ''<maven-release-middleware>''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.osgi/ ''<maven-release-middleware>''/mw.bus.model.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.core/ ''<maven-snapshots-middleware>''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.osgi/ ''<maven-snapshots-middleware>''/mw.bus.model.osgi]
+|}
+
+=== Requirements ===
+* '''RC2_R1''' ''Confidentiality''
+* '''RC8_R1''' ''Inter-component communication''
+
+* '''RC2_TR3''' ''Confidentiality and Integrity''
+* '''RC8_TR2''' ''Support for remote procedure call for inter-component communications''
+* '''RC8_TR3''' ''Support for event-based communication for inter-component communication''
+* '''RC8_TR4''' ''Uniform communication protocol and API''
+* '''RC8_TR5''' ''To hide the distribution of the components''
+* '''RC8_TR6''' ''Decoupled communication infrastructure''
+* '''RC8_TR7''' ''Prioritisation of messages''
+* '''RC8_TR8''' ''Keep chronological ordering of messages''
+* '''RC8_TR9''' ''Message logging for post-processing analysis''
+* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection''
+
+=== Features ===
+* Base for buses providing basic support and definition of
+** Communication Modes
+** Roles
+** Message based communication
+* Encryption of messages
+
+=== Design decisions & specification ===
+* '''Brokerage:''' The sender of a message does not have to know whether the receivers are located on the same node or if they are distributed in a, possibly heterogeneous, network. For a message that has been passed to the communication building block (using the provided API) the nodes at which the receivers reside are determined. Afterwards, the message is forwarded to the target nodes using the protocol of the network which connects the target nodes with the sending node. At the receiving nodes the software components interested in the message are identified, and finally the message is delivered to those components.
+
+* '''Communication Modes:''' The communication modes specify how the exchange of data from the sender to receivers is managed. Serveral different modes are possible, where each of them has advantages and drawbacks depending on the concrete application. Examples of communication modes are:
+** ''Event communication:'' Data is exchanged upon the arrival of an significant event (e.g., a change in the context)
+** ''Data streaming:'' Data is exchanged continuously (e.g., a video stream)
+** ''Request/Response:'' One party requests some data or service from another party. The second side finally answers (possibly after executing the requested service) with a response message containing the requested data or output of the service.
+
+* '''Roles in communication:''' Depending on the communication modes different roles in the exchange of data are possible. Thereby the role determines the behaviour of the involved parties. Examples of communication roles are:
+** ''Publisher/Subscriber:'' These roles are especially applicable for event communication or data streaming. The software component that is pushing data to the communication channel is called publisher. On the other side, subscribers can register to that channel and get notified when new data has arrived. In case a subscriber is only interested in a particular type of data, it can specify filtering options when it registers to the communication channel.
+** ''Requestor/Responder:'' Whenever a requestor is interested in some data or the execution of a service, it sends a request message to a component that can handle the request. This latter component is called responder, as it anwers to the request with a response message that contains the data or the output of the service, which the requestor previously asked for.
+
+* '''Cross Layer Functionalities:''' Depending on the application context, the communication platform and network topology the middleware should be able to exploit all the ISO/OSI stack information to optimize the communication on the network. Moreover, at application level, we may need to adapt the behaviour automatically without an explicit user intervention, or to be constrained to the operating system configuration: 
+** A context-aware application should be able to choose the access medium on the basis of both the user profile (e.g. cost policy), situation (e.g. emergency) and the feedbacks from the network interfaces status (availability of UMTS, WiFi, WiMAX, Quality of the Services  and so on).
+** A video application changes the data stream rate according to the notification of a certain level of congestion gathered by the transport layer. The resulting outcome could be a tunable data stream driven by the network congestion status.
+**Differently from other cases, for performance reasons in data distribution services, the middleware may need to select different types of addressing: unicast, broadcast or even creating multicast groups.
+
+=== Implementation ===
+
+==== Initial implementation from selected input projects ====
+The following PERSONA software artefacts have been selected to be reused in the universAAL 
+
+* '''sodapop.osgi''': represents an instance of the middleware as a peer in an ensemble of nodes. 
+* '''middleware.upper''': provides the users of the middleware with an RDF-based data model, a dialog package, and four virtual buses (context, input, output & service) along with the related interfaces and osgi services and auxiliary classes based on the concepts provided by the sodapop layer of the middleware.
+<!--
+* '''[[sodapop.osgi|sodapop.osgi]]'''
+* '''[[middleware.upper|middleware.upper]]'''
+-->
+
+==== Development plan ====
+The main artefact determined to in the Middleware expert group is the "Sodapop engine" that defined the underlying bus model with ''bus strategy'', ''bus members'', and ''bus messages'' while representing a whole instance of middleware as a distinct peer in the AAL space. The following table shows the tasks identified for further development of the mw.bus.model:
+
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Task
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Contributors
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+| Upgrade to the new ACL
+| To be compliant with changes in Discovery & Peering
+| CNR-ISTI, Fh-IGD
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+| Bus & messaging cleanup
+| Clean up certain historical traces of the original spec of Sodapop that were not used in PERSONA and are not planned to be used in universAAL either, but are causing confusion in understanding the design.
+| CNR-ISTI, Fh-IGD, ProSyst
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+| Redundancy & voting of bus members
+| To increase reliability, it must be possible to deploy the critical platform and application artefacts on several nodes. This will affect the modelling of bus members but also needs handling of the different redundancy models.
+| CNR-ISTI, Fh-IGD, USiegen
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| Security-related enhancements
+| Apart from detachment of the current encryption logic and delegating it to Discovery & Peering, here the modelling of bus members must be enhanced to carry the granted permission.
+| CNR-ISTI, Fh-IGD
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|}
+
+=== Test cases ===
+Bus Model mainly defines some basic classes and interfaces to be used by concrete buses. Therefore, there is no tests except for the default integration test which starts all the existing bundles.
+
+== Control Broker ==
+=== Black-box description ===
+The role of the Control Broker is twofold. First it manages the messages used in order to request the installation/un-installation of uAAL into the AAL Space, second it separates the Manager layer (for example the DeployManager and AALSpaceManager) from the Module layer.
+
+=== Bundles ===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Control Broker Core''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.middleware / mw.brokers.control {.core/.osgi}
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.brokers.control.osgi/'''x.y'''.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.brokers.control.core ''<svn>'' /middleware/trunk/middleware.core/mw.brokers.control.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.brokers.control.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.brokers.control.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.core ''<ci-middleware>''/org.universAAL.middleware$mw.brokers.control.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.brokers.control.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.brokers.control.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.brokers.control.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.core/ ''<maven-release-middleware>''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.osgi/ ''<maven-release-middleware>''/mw.brokers.control.osgi]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.core/ ''<maven-snapshots-middleware>''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.osgi/ ''<maven-snapshots-middleware>''/mw.brokers.control.osgi]
+|}
+
+=== Requirements ===
+See general Black-box Requirements
+
+=== Features ===
+* Decouple the Manager from the Module layer
+* Manages the deploy messages used for the installation and un-installation of uAAP inside the AAL Space.
+The Control Broker can be also used in order to manage control message of the AAL Space life-cycle, more precisely an AAL Space flows across some status: start, stop, connected, disconnected, maintenance etc. In order to notify all the peers about the status changes, it will be possible to send messages with the status of the AAL Space. The Control Broker will manage also this kind of notifications. 
+<!-- === Design decisions & Specification === -->
+=== Implementation ===
+The Control Broker is implemented by CNR.
+
+=== Test cases ===
+The tests run are the same used in order to check the correct installation and un-installation of uAAP inside the AAL Space.
+
+== Chapters ==
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
+* [[Container Building Block|Container]]
+* [[Discovery and Peering|Discovery and Peering]]
+* [[Communication Building Block|Communication]]
+* [[Data Representation Building Block|Data Representation]]
+* [[Reliability Building Block|Reliability]]

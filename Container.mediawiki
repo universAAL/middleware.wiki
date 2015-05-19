@@ -1,0 +1,522 @@
+#REDIRECT [[Container Building Block]]
+
+TTEthernetConn|<< prev]]
+</span> <span style="font-size: medium"> | 
+[[Home|1]]  
+[[Design_Decisions|2]] 
+[[reliabilityOverview|3]] 
+[[reliabilityAndDiagnostics|4]]
+[[FIF|5]] 
+[[TTEthernetConn|6]]  
+['''7''']  
+[[Discovery_%26_Peering|8]] 
+[[Discovery|9]]
+[[Peering|10]]
+[[Communication|11]]
+[[Data Representation Model|12]]
+[[Representation|13]]
+[[Serialization|14]]
+| </span> <span style="font-size: small"> 
+[[Discovery_%26_Peering|next >>]]</span>
+
+
+<font size="6">The Container Building Block</font>
+
+== Black-box description ==
+As suggested by the layer model, there must be a footprint of the [http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=Home middleware ] on those nodes that can host “AAL-aware” software components so that they are able to easily find and share the local representation of the middleware. From another point of view, the possibility of finding and sharing this local representation of the middleware can be understood as a kind of ''container'' functionality. This container functionality is similar to the functionality of other known ''containers'', such as  [http://en.wikipedia.org/wiki/Web_container Web Containers], [http://en.wikipedia.org/wiki/Servlet_container Servlet Containers] and [http://en.wikipedia.org/wiki/Portlet Portlet Containers]. 
+
+One of the major benefits of such container view is the enforcement of a shared working model, beyond the API of the middleware and beyond sharing its representation on each node. Containers provide normally facilities for modules to be installed and provide some life cycle management while resolving the dependencies between them; in this way, outsourced functionality can be found and shared (so, also the middleware). However, containers can do this in a technology-specific way, normally for interoperability within one node.
+
+The introduction of container concept aims at defining an execution environment that can be easily instrumented to locally and remotely install, upgrade, configure and monitor AAL applications. Such basic functionalities are considered to take into account business and use cases where Service Providers must simplify the management and deployment of heterogeneous AAL Spaces, that’s a standard interface for managing remote resources deployed on different platforms. Thus, such separation of concerns is mainly needed for scalability reasons.
+
+A specification that deals with the abstraction of management capabilities for embedded devices is the [http://upnp.org/specs/dm/dm1/ UPnP Device Management DCP]. It is a set of Device Protocol Specifications whose implementation can be realised for different execution platform technologies. In the appendix A of the  [http://upnp.org/specs/dm/UPnP-dm-SoftwareManagement-v1-Service.pdf Software Management Service] is provided a summary of the execution platforms considered during the design of first UPnP DM version. The table of such technologies is reported below. A distinction is made among deployment unit and execution units, in programming platforms like OSGi or .NET they are represented by bundles and assemblies, in OS platform like Linux by packages and scripts. The different actions associated to the diverse software lifecycle (install/stop, load/unload, PackageInstall/PackageUnistall) are conveniently mapped on the standardized message of the UPnP Device Management specification.
+
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
+ width=570 style='width:427.7pt;border-collapse:collapse;border:none;
+ margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
+ <tr style='border:3px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b>Technology</b> </p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead> <b>Deployment Unit</b> </p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Execution Unit</b></p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Dependency</b></p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Actions</b></p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Events</b></p>
+  </td>
+ </tr>
+ <tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>OSGi</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Bundle</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Bundle</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Bundle, Package, Service</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Install, Start, Stop, Update, Uninstall</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Installed, Starting, Resolved, Active, Uninstalling</p>
+  </td>
+ </tr>
+ <tr style='height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Java MIDP</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Midlet Suite</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Midlet</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>Library (MIDP3)</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>StartApp, DestroyApp</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Image>NA</p>
+  </td>
+ </tr>
+ <tr style='height:28.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>.NET</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Assembly</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Assembly</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Assembly</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>Download, Load, Unload (AppDomain), Invoke</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:28.0pt'>
+  <p class=Image>NA</p>
+  </td>
+ </tr>
+ <tr style='height:37.85pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Linux Debian</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Package</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>RC Script, possibly others</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Package</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>PackageInstall, PackageUninstall, ServiceStart ServiceStop</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:37.85pt'>
+  <p class=Image>Triggering Updates</p>
+  </td>
+ </tr>
+ <tr style='height:60.8pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>SCOMO</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Delivery Package</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Deployment Component</p>
+  </td>
+  <td width=87 valign=top style='width:65.2pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>NA</p>
+  </td>
+  <td width=145 valign=top style='width:108.8pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Download, DownloadInstall, DownloadInstallInactive, Install,
+  InstallInactive, Update, Remove, Activate, Deactivate</p>
+  </td>
+  <td width=97 valign=top style='width:72.4pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:60.8pt'>
+  <p class=Image>Operational Results</p>
+  </td>
+ </tr>
+</table>
+<br>
+
+
+
+== Requirements ==
+
+=== First-priority requirements ===
+The requirements of a container abstraction can be summarized in different categories :
+ 
+* <b>Software management</b> requires the description of the capabilities of the managed device (networked node) for example the memory size, CPU description and so on,  as well the software lifecycle management operations
+* <b>Configuration management</b> concerns the configuration parameters of the applications that are running on the device
+* <b>Diagnostics</b> are functions called by the user or the device management system (e.g. remote control service) for  dysfunctions detection (e.g. ‘Ping’)
+* <b>Monitoring</b> function continuously gathers statistics on the device usage (e.g., cpu usage, amount of free memory, application usage)
+* <b>Security</b>, is transversal concern that applies to all the previous categories.
+
+ 
+=== Second priority requirements ===
+The following requirements are neither covered by OSGi nor by Persona and they are hard to implement.
+* <b>Fault tolerance</b> - ability of container to discover errors and failing components (including crashing of the container itself) and perform corrective actions, e.g. restart failing/erroneous components
+* <b>Real time</b> - ability of providing time constraints for applications
+* <span style="color:#000000"> <b>Distribution</b> of software components - see [https://project.sintef.no/eRoomReq/Files/ikt/ICT-20097-ICTAgeing/0_44993/AAL%20Applications%20and%20deployment%20units.png] The idea is that the software components (even of the same application) can be installed and run on different network nodes and on different middleware instances. The following issues must be considered:</span>
+** <span style="color:#000000">Install/Uninstall on several nodes</span>
+** <span style="color:#00000">Update on several nodes</span>
+** <span style="color:#00000">Migration from one node to another (on condition that the node run the same implementation of the middleware, for example uAAL/OSGi or uAAL/Android.)</span>
+
+
+=== Dropped requirements ===
+It was decided to drop the requirement R2.2.06.3 "Platform Independence/Virtual Machine requirement". It is not necessary for the container to be implemented on top of/provide Virtual Machine/Platform Independent Execution Environment. The container can be implemented by an OS, such as Linux, and provide platform dependent execution environment, for example for applications written in C programming language. 
+
+
+=== Detailed requirements ===
+This section contains requirements that are related to the Container Building Block, together with short comments in bold. It was decided that some requirements are out of scope of the building block. They are marked by "Out of scope" comment.
+
+Fault handling
+
+----
+
+R2.2.05.07, Tolerance of Software Errors: Protection mechanisms within the architecture shall be able to handle software errors. '''The container can restart the failed component.'''
+
+R2.2.05.04, Minimum of two Fault-Containment Regions: In case the occurrence of arbitrary (byzantine) failures within one fault containment region cannot be eliminated, an error containment region must be built of at least two fault containment regions.
+
+R2.2.05.01, Unreliable Components: The architecture must be capable to tolerate the failure of individual devices and interconnects especially for safety critical components. 
+
+R2.2.05.08, Bounded Start-up/Restart Time: A known, bounded and minimal start-up time of system components has to be assured by the architecture. 
+Flexibility
+
+----
+
+R2.2.06.1, Technology Independence: Model-driven design of system functionality in a platform-independent way shall be supported by the architecture. In a subsequent step this model is translated to a technology-specific implementation. '''Out of scope.'''
+
+R2.2.06.2, Implementation Independence: Only minimal effort shall be required to replace single subsystems with subsystems realized in another (newer) technology. 
+
+R2.2.06.3, Platform-independent Executable Code: It shall be possible to execute platform-independent code using virtual machines (e.g., Java Virtual Machine). More that one platform is supported. 
+
+R2.2.06.4, Plug and Play: The user should have the possibility to add plug-and-play subsystems which are automatically detected and integrated. 
+
+R2.2.06.5, Support for Deterministic and Static Allocation: The architecture has to assure a deterministic and static allocation of time, space, and I/O, at the time of compilation, if required by an application. '''Out of scope'''
+
+R2.2.06.6, functional redundancy and functionality overlap must be supported by the system. '''The container could implement one of the solutions, mentioned in http://web.ist.utl.pt/carlos.torrao/docs/Report-FTOSGi.pdf'''
+
+Heterogeneity
+
+----
+
+R2.2.07.2, Mixed-Criticality Subsystems: It shall be possible to use subsystems with different levels of criticality within the one system. '''The container can manage priorities of the components and allocate resources according to priorities.'''
+
+Interoperability
+
+----
+
+R2.2.08.2, The system should not interfere with the operation of existing systems like TV, telephone and especially other tele-care systems.
+
+Maintainability
+
+----
+
+R2.2.09.01, Diagnostic service: Identification of faulty subsystems for maintenance should be supported by the architecture. The diagnostic service needs a holistic view on the system, so that correlated failures and anomalies can be detected. It should be possible to receive the diagnostic service results remotely. Related to the middleware as a whole, not only to the container. '''The container can provide information about the running components – resources allocated, failures etc.'''
+
+R2.2.09.02, No probe effect: There must not be any interference from the diagnostic service on the subsystems that are diagnosed. '''The diagnostic service of the container should have no probe effect.'''
+
+R2.2.09.03, No Modification: Existing software modules should not have to be modified in order to apply the detection mechanisms. '''The diagnostic service of the container should provide information about the running components without a need to modify the components.'''
+
+R2.2.09.04, Systematic Diagnostic Methods: The detection of application-independent failures modes (e.g., communication errors) should be supported by providing systematic diagnostic methods. '''Is probably related not only to the container.'''
+
+R2.2.09.06, Debugging: Whenever defined conditions are satisfied (e.g., a breakpoint within a program is reached), execution should be pause automatically, so internal state of the system/subsystem can be viewed and changed. '''The container can provide some hooks for debugging/logging – for example, what actions should be executed when a component starts/stops/is installed/uninstalled. The container can provide functionality of setting breakpoints in the components and pausing all the components when needed.'''
+
+R2.2.09.07, Individual access: The architecture shall provide a testing mode where an individual subsystem can be provided with input messages in order to control it, and output messages can be observed, even in case the subsystem is already integrated. '''The container should include some shell/protocol for controlling it from the outside.'''
+
+R2.2.09.08, Standardized Test-Interface: To test components, standardized interfaces shall be provided by the architecture. '''Is probably related not only to the container.'''
+
+R2.2.09.09, State enforcement: It shall be possible to reload the history state of a subsystem (also remotely). '''The container should periodically create checkpoints that will contain its state.'''
+
+R2.2.09.11, Event logging: The system should keep a log of important events for traceability purpose. '''The container should support event logging via ContextBus'''
+
+R2.2.09.14, Update SW and HW: It shall be possible to update software modules and hardware components without the need to remove it from its location. It shall be also possible using external networks. '''The container should support installation/uninstallation of the components, including remotely. See also R2.2.09.07.'''
+
+Performance
+
+----
+
+R2.2.11.1, Dynamically Scalable Performance: For reduction of power consumption and heat dissipation the architecture shall support hardware resources with scalable performance (e.g., by changing clock frequency). '''The container should control (where possible) the hardware parameters of the underlying hardware platform. Once it detects problems with power consumption, it should be able to change the hardware parameters accordingly, i.e. decrease the clock frequency. However, this adaptation of hardware parameters could be already done by the underlying platform – in such a case the container should probably not interfere with the mechanisms of the underlying platform.'''
+
+R2.2.11.4, Real-Time Applications: The architecture should support real-time applications (e.g. Activity monitoring). '''Out of scope'''
+
+Quality of Service
+
+----
+
+R2.2.13.4, 24x7 Mode: System should be able to operate in a 24x7 mode. 
+
+Reliability
+
+R2.2.14.3,  The product (devices, services, information) should be reliable and remain continuously operational for a long period of time. 
+
+Synchronization
+
+----
+
+R2.2.19.1, Global Time Service: A global time service has to be supported by the architecture that is consistent guarantees bounded precision, bounded accuracy, sufficient fine granularity and a sufficient wide horizon. '''Out of scope.'''
+
+Binding legacy components
+
+----
+
+R4.1.2.1.2, Defined Execution Environment: Software modules require a defined execution environment that offers standardized interfaces for software modules. '''Naturally, the defined execution environment is the container.
+'''
+Target system configurations
+
+----
+
+R4.2.1.1, Modularity: Architecture should enforce modularity when defining its components .
+
+R4.2.1.2, Modules container – '''the container itself is the implementation of this requirement.'''
+
+Target System Devices
+
+----
+
+R4.2.4.1, PC platform for maintenance: PC platform used in maintenance should be supported. '''The container should provide shell/protocol for controlling it so maintenance of the container could be from any platform.'''
+
+R4.2.4.2, PC platform for development: PC platform during development supported. The container should be able to run on PC. '''The container should provide shell/protocol for controlling it from any platform.'''
+
+R4.2.4.3, PC platform for deployment: PC platform to host the runtime environment should supported. 
+
+R4.2.4.4, TV for user interaction: TV as a communication platform should be supported. 
+
+R4.2.4.5, Mobile devices for user interaction: Smart phones/pda/tablet should be supported as a communication platform. 
+
+R4.2.4.6, Mobile devices for deployment: Smart phones/pda/tablet to host the runtime environment should be supported. 
+
+R4.2.4.7, Embedded system for deployment: Embedded system (e.g. set top box) to host the runtime environment should be supported. 
+
+R4.2.4.8, Embedded system for user interaction: Embedded system (e.g. set top box) should be supported as a communication platform.
+
+== Implementation ==
+
+In the first iteration, the container functionality for the first iteration will be delegated to OSGi. In addition, the existing logging/diagnostics/monitoring tools of OSGi/Persona will be extended.
+
+[[http://a1gforge.igd.fraunhofer.de/mediawiki/index.php?title=Container_Software_Packages Software Packages]]
+
+Furthermore, the expert group has identified a set of development tasks in order to cover all of the requirements. The tasks are summarized in the following table.
+
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
+ width=570 style='width:427.7pt;border-collapse:collapse;border:none;
+ margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
+ 
+ <tr style='border:3px solid #000; height:27.55pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+ padding:0cm 2.85pt 0cm 2.85pt;height:27.55pt'>
+  <p class=Tablehead align=center style='text-align:center'> <b>Task</b> </p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead> <b>Description</b> </p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Contributors</b></p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 2.85pt 0cm 2.85pt;height:
+  27.55pt'>
+  <p class=Tablehead><b>Development plan</b></p>
+  </td>
+  </tr>
+  
+ <tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Fault containment for deployed bundles</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>A main goal is to isolate bundles that use too much CPU time or memory in order to increase the system reliability</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>USiegen, ProSyst</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>M27</p>
+  </td>
+ </tr>
+ 
+  <tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>OSGi reliability improvements</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Improve handling of network, device, and application failures</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>ProSyst, USiegen</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>M36</p>
+  </td>
+ </tr>
+ 
+  <tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Diagnostics</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Specify info needed for diagnosing the origin of problems and the mechanism to share this info as context, define appropriate diagnostic rules using this contextual info, and specify actions how to react in each case</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>USiegen, Fh-IGD, ProSyst</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>M27 for intermediate version, 
+M36 for final version</p>
+  </td>
+ </tr>
+ 
+  <tr style='height:39.0pt'>
+  <td width=83 valign=top style='width:61.9pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Support for multipart-applications</p>
+  </td>
+  <td width=84 valign=top style='width:62.95pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>An AAL Application might have different parts that should be deployed on different nodes; the container interface must be enhanced to allow</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>Fh-IGD, ProSyst</p>
+  </td>
+  <td width=75 valign=top style='width:56.45pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 2.85pt 0cm 2.85pt;height:39.0pt'>
+  <p class=Image>M24</p>
+  </td>
+ </tr>
+ </table>
+
+
+
+== Chapters ==
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design_Decisions|General Design Decisions from Consolidation Process]]
+* [[reliabilityOverview|Reliability: Overview]]
+* [[reliabilityAndDiagnostics|Reliability:Diagnosis infrastructure in Middleware]]
+* [[FIF|Reliability:Test systems fault-tolerant by using Fault Injection Framework]]
+* [[TTEthernetConn|Reliability:Integrating Time Triggered Ethernet to universAAL]]
+* [[Container|The Container Building Block]]
+* [[Discovery & Peering|Discovery and Peering: Overview]]
+* [[Discovery|Discovery and Peering: Discovery]]
+* [[Peering|Discovery and Peering: Peering]]
+* [[Communication|The Communication Building Block]]
+* [[Data Representation Model|Data Representation: Overview]]
+* [[Representation|Data Representation: Representation]]
+* [[Serialization|Data Representation: Serialization]]

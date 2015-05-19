@@ -1,0 +1,55 @@
+#REDIRECT [[Design Decisions from Consolidation]]
+
+<span style="font-size: small">
+[[Home|<< prev]]
+</span> <span style="font-size: medium"> | 
+[[Home|1]]
+['''2'''] 
+[[Reliability_Building_Block|3]] 
+[[Container_Building_Block|4]] 
+[[Discovery_and_Peering|5]] 
+[[Communication_Building_Block|6]]
+[[Data_Representation_Building_Block|7]]
+| </span> <span style="font-size: small"> 
+[[Reliability_Building_Block|next >>]]</span>
+
+
+
+<font size="6">General Design Decisions from Consolidation Process</font>
+
+== Introduction ==
+
+The development of the middleware building blocks is based on one existing implementation of middleware functionality in the input projects.
+Decisions regarding the input project to be used are grounded on the description and desired functionality of the middleware, according to the middleware expert group description.
+
+One of the design decisions originates from a previous phase in the project and is already documented in the project deliverable D2.3-A. According to that decision the container functionality is delegated to the OSGi-Framework. Hence, the project which serves as a basis for further development should also use OSGi for its life cycle management of software components.
+
+Additionally, the selected project should have a modular structure, as this makes the exchange of middleware components easier in case some special middleware functionality has been implemented with more advantages in another input project.
+
+After considering the description of middleware and previous design decisions, the middleware expert group concluded that the PERSONA project will best fit as the starting point for the development of the middleware for the universAAL reference implementation. This means, that the software components corresponding to the middleware in PERSONA are taken and imporoved by solutions coming from other input projects. In this way it is possible to obtain a middleware which incorporates the best solutions among all input projects.
+
+
+== Design Decisions & Demands by the Expert Group Building Blocks ==
+
+The middleware expert group agrees that the following building blocks from the universAAL Reference Architecture cover the scope of the tasks within this expert group: 
+# [[ReliabilityOverview|Reliability]] track and diagnose the systems fault tolerance. 
+# [[Container|Container]] functionality for the integration of software artifacts
+# Node [[Discovery & Peering|Discovery & Peering]] 
+# brokerage mechanisms enabling technology-independent [[Communication|Communication]] 
+# Basic [[Data Representation Model|Data Representation Model]] underlying the communication
+
+The whole middleware with the building blocks is depicted in the following figure.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW_BB.png|500px]]
+
+To be able to extend the range of devices that can be integrated into uAAL, different protocols for Discovery & Peering needed to be used. A Bridging mechanism over specific protocols will give the ability to some of the nodes to support multiple communication protocols with several separated ensembles of nodes into one integrated ensemble.
+
+== Chapters ==
+
+* [[Home|Introduction to the Middleware Expert Group]]
+* [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
+* [[Reliability Building Block|Reliability Building Block]]
+* [[Container Building Block|The Container Building Block]]
+* [[Discovery and Peering|Discovery and Peering Building Block]]
+* [[Communication Building Block|The Communication Building Block]]
+* [[Data Representation Building Block|Data Representation Building Block]]
