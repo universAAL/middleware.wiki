@@ -3,13 +3,13 @@
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
 ['''2'''] 
-[[Container_Building_Block|3]] 
-[[Discovery_and_Peering|4]] 
-[[Communication_Building_Block|5]] 
-[[Data_Representation_Building_Block|6]]
-[[Reliability_Building_Block|7]]
+[[Container Building Block|3]] 
+[[Discovery and Peering|4]] 
+[[Communication Building Block|5]] 
+[[Data Representation Building Block|6]]
+[[Reliability Building Block|7]]
 | </span> <span style="font-size: small"> 
-[[Container_Building_Block|next >>]]</span>
+[[Container Building Block|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
 

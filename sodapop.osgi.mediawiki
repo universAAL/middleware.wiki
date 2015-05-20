@@ -1,4 +1,4 @@
-#REDIRECT [[Communication_Building_Block]]
+#REDIRECT [[Communication Building Block]]
 
 
 == Black-box description ==

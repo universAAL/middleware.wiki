@@ -1,15 +1,15 @@
 <span style="font-size: small">
-[[Communication_Building_Block|<< prev]] 
+[[Communication Building Block|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions_from_Consolidation|2]] 
-[[Container_Building_Block|3]] 
-[[Discovery_and_Peering|4]] 
-[[Communication_Building_Block|5]]
+[[Design Decisions from Consolidation|2]] 
+[[Container Building Block|3]] 
+[[Discovery and Peering|4]] 
+[[Communication Building Block|5]]
 ['''6'''] 
-[[Reliability_Building_Block|7]]
+[[Reliability Building Block|7]]
 | </span> <span style="font-size: small"> 
-[[Reliability_Building_Block|next >>]]</span>
+[[Reliability Building Block|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
 

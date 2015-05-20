@@ -4,7 +4,7 @@
 [[Container|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions|2]] 
+[[Design Decisions|2]] 
 [[reliabilityOverview|3]] 
 [[reliabilityAndDiagnostics|4]]
 [[FIF|5]] 
@@ -223,7 +223,7 @@ The development of the features, shown on the following table, will be based on 
 == Chapters ==
 
 * [[Home|Introduction to the Middleware Expert Group]]
-* [[Design_Decisions|General Design Decisions from Consolidation Process]]
+* [[Design Decisions|General Design Decisions from Consolidation Process]]
 * [[Reliability Building Block|Reliability Building Block]]
 * [[Container Building Block|The Container Building Block]]
 * [[Discovery and Peering|Discovery and Peering]]

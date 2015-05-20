@@ -1,12 +1,12 @@
 <span style="font-size: small">
-[[Design_Decisions_from_Consolidation|<< prev]] 
+[[Design Decisions from Consolidation|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions_from_Consolidation|2]] 
-[[Container_Building_Block|3]] 
-[[Discovery_and_Peering|4]] 
-[[Communication_Building_Block|5]] 
-[[Data_Representation_Building_Block|6]]
+[[Design Decisions from Consolidation|2]] 
+[[Container Building Block|3]] 
+[[Discovery and Peering|4]] 
+[[Communication Building Block|5]] 
+[[Data Representation Building Block|6]]
 ['''7'''] 
 | </span> <span style="font-size: small"> 
 '''next >>'''</span>

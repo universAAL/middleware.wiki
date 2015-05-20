@@ -1,15 +1,15 @@
 <span style="font-size: small">
-[[Design_Decisions_from_Consolidation|<< prev]] 
+[[Design Decisions from Consolidation|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions_from_Consolidation|2]] 
+[[Design Decisions from Consolidation|2]] 
 ['''3'''] 
-[[Discovery_and_Peering|4]] 
-[[Communication_Building_Block|5]] 
-[[Data_Representation_Building_Block|6]]
-[[Reliability_Building_Block|7]]
+[[Discovery and Peering|4]] 
+[[Communication Building Block|5]] 
+[[Data Representation Building Block|6]]
+[[Reliability Building Block|7]]
 | </span> <span style="font-size: small"> 
-[[Discovery_and_Peering|next >>]]</span>
+[[Discovery and Peering|next >>]]</span>
 
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
@@ -595,19 +595,19 @@ The expert group has identified a set of development tasks in order to cover all
 | Fault containment for deployed bundles
 | A main goal is to isolate bundles that use too much CPU time or memory in order to increase the system reliability
 | USiegen, ProSyst
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
 |-
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
 | OSGi reliability improvements
 | Improve handling of network, device, and application failures
 | ProSyst, USiegen
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
 |-
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27 (intermediate), M36 (final)
 | Diagnostics
 | Specify info needed for diagnosing the origin of problems and the mechanism to share this info as context, define appropriate diagnostic rules using this contextual info, and specify actions how to react in each case
 | USiegen, Fh-IGD, ProSyst
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
 |-
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24 and M36 (final)
 | Support for multipart-applications

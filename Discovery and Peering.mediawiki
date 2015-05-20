@@ -1,15 +1,15 @@
 <span style="font-size: small">
-[[Container_Building_Block|<< prev]] 
+[[Container Building Block|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions_from_Consolidation|2]] 
-[[Container_Building_Block|3]] 
+[[Design Decisions from Consolidation|2]] 
+[[Container Building Block|3]] 
 ['''4'''] 
-[[Communication_Building_Block|5]] 
-[[Data_Representation_Building_Block|6]]
-[[Reliability_Building_Block|7]]
+[[Communication Building Block|5]] 
+[[Data Representation Building Block|6]]
+[[Reliability Building Block|7]]
 | </span> <span style="font-size: small"> 
-[[Communication_Building_Block|next >>]]</span>
+[[Communication Building Block|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
 
@@ -574,7 +574,7 @@ The development of the features, shown on the following table, will be based on 
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | &nbsp;
 |-
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
-| Reliable ACL (Track this task in the Reliability building block [http://forge.universaal.org/wiki/Reliability_Building_Block#Integrating_Time_Triggered_Ethernet_to_universAAL])
+| Reliable ACL (Track this task in the Reliability building block [http://forge.universaal.org/wiki/Reliability Building Block#Integrating_Time_Triggered_Ethernet_to_universAAL])
 | Enhance reliability in ACL, e.g. by allowing parallel connections between two peers and handle the different message transfer failures
 | USIG
 | &nbsp;

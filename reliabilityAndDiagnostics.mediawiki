@@ -2,13 +2,13 @@
 [[reliabilityOverview|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions|2]] 
+[[Design Decisions|2]] 
 [[reliabilityOverview|3]] 
 ['''4'''] 
 [[FIF|5]] 
 [[TTEthernetConn|6]]  
 [[Container|7]] 
-[[Discovery_%26_Peering|8]] 
+[[Discovery & Peering|8]] 
 [[Discovery|9]]
 [[Peering|10]]
 [[Communication|11]]
@@ -120,7 +120,7 @@ To achieve fault tolerance, a system must not have a single point of failure. Th
 == Chapters ==
 
 * [[Home|Introduction to the Middleware Expert Group]]
-* [[Design_Decisions|General Design Decisions from Consolidation Process]]
+* [[Design Decisions|General Design Decisions from Consolidation Process]]
 * [[reliabilityOverview|Reliability: Overview]]
 * [[reliabilityAndDiagnostics|Reliability:Diagnosis infrastructure in Middleware]]
 * [[FIF|Reliability:Test systems fault-tolerant by using Fault Injection Framework]]

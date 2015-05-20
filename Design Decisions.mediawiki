@@ -5,13 +5,13 @@
 </span> <span style="font-size: medium"> | 
 [[Home|1]]
 ['''2'''] 
-[[Reliability_Building_Block|3]] 
-[[Container_Building_Block|4]] 
-[[Discovery_and_Peering|5]] 
-[[Communication_Building_Block|6]]
-[[Data_Representation_Building_Block|7]]
+[[Reliability Building Block|3]] 
+[[Container Building Block|4]] 
+[[Discovery and Peering|5]] 
+[[Communication Building Block|6]]
+[[Data Representation Building Block|7]]
 | </span> <span style="font-size: small"> 
-[[Reliability_Building_Block|next >>]]</span>
+[[Reliability Building Block|next >>]]</span>
 
 
 

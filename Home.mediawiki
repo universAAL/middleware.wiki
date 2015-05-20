@@ -2,14 +2,14 @@
 << prev 
 </span> <span style="font-size: medium"> | 
 ['''1'''] 
-[[Design_Decisions_from_Consolidation|2]] 
-[[Container_Building_Block|3]] 
-[[Discovery_and_Peering|4]] 
-[[Communication_Building_Block|5]] 
-[[Data_Representation_Building_Block|6]]
-[[Reliability_Building_Block|7]]
+[[Design Decisions_from_Consolidation|2]] 
+[[Container Building Block|3]] 
+[[Discovery and Peering|4]] 
+[[Communication Building Block|5]] 
+[[Data Representation Building Block|6]]
+[[Reliability Building Block|7]]
 | </span> <span style="font-size: small"> 
-[[Design_Decisions|next >>]]</span>
+[[Design Decisions|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
 

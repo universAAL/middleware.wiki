@@ -1,15 +1,15 @@
 <span style="font-size: small">
-[[Discovery_and_Peering|<< prev]] 
+[[Discovery and Peering|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]] 
-[[Design_Decisions_from_Consolidation|2]] 
-[[Container_Building_Block|3]] 
-[[Discovery_and_Peering|4]] 
+[[Design Decisions from Consolidation|2]] 
+[[Container Building Block|3]] 
+[[Discovery and Peering|4]] 
 ['''5'''] 
-[[Data_Representation_Building_Block|6]]
-[[Reliability_Building_Block|7]]
+[[Data Representation Building Block|6]]
+[[Reliability Building Block|7]]
 | </span> <span style="font-size: small"> 
-[[Data_Representation_Building_Block|next >>]]</span>
+[[Data Representation Building Block|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
 
@@ -156,7 +156,7 @@ The main artefact determined to in the Middleware expert group is the "Sodapop e
 | Redundancy & voting of bus members
 | To increase reliability, it must be possible to deploy the critical platform and application artefacts on several nodes. This will affect the modelling of bus members but also needs handling of the different redundancy models.
 | CNR-ISTI, Fh-IGD, USiegen
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability_Building_Block#Committed_Development_Plan Reliability]
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
 |-
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
 | Security-related enhancements
