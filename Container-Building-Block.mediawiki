@@ -303,7 +303,7 @@ The design of these interfaces is very much inspired by OSGi and PAX logging. Th
 
 === Test cases ===
 Container XFaces mainly defines some basic classes and interfaces to be used by concrete container implementations. Therefore, there are only little tests available; there are some unit tests for handling property files that are used for configuration of bundles.
-<!--
+
 == Container OSGi ==
 
 === Black box description ===
@@ -354,7 +354,7 @@ The logging functionality is inspired by PAX OSGi logging. It provides methods t
 
 === Test cases ===
 Unit tests are available for the abstraction of OSGi bundle management using the generic methods to share an object and to fetch a shared object.
-
+<!--
 == Container JUnit ==
 
 === Black box description ===
