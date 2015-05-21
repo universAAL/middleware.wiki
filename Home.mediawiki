@@ -11,12 +11,7 @@
 | </span> <span style="font-size: small"> 
 [[Design Decisions|next >>]]</span>
 
-<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
-
-
-
 <font size="6">Introduction to the Middleware Expert Group</font>
-
 
 == ID Card ==
 
