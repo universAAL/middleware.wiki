@@ -14,7 +14,7 @@
 
 <font size="6">The Container Building Block</font>
 
-
+<!--
 == Black-box description ==
 As suggested by the layer model, there must be a footprint of the middleware on those nodes that can host “AAL-aware” software components so that they are able to easily find and share the local representation of the middleware. From another point of view, the possibility of finding and sharing this local representation of the middleware can be understood as a kind of ''container'' functionality. This container functionality is similar to the functionality of other known ''containers'', such as  [http://en.wikipedia.org/wiki/Web_container Web Containers], [http://en.wikipedia.org/wiki/Servlet_container Servlet Containers] and [http://en.wikipedia.org/wiki/Portlet Portlet Containers]. 
 
@@ -48,7 +48,7 @@ The introduction of container concept aims at defining an execution environment 
 == Design decisions ==
 A specification that deals with the abstraction of management capabilities for embedded devices is the [http://upnp.org/specs/dm/dm1/ UPnP Device Management DCP]. It is a set of Device Protocol Specifications whose implementation can be realised for different execution platform technologies. In the appendix A of the  [http://upnp.org/specs/dm/UPnP-dm-SoftwareManagement-v1-Service.pdf Software Management Service] is provided a summary of the execution platforms considered during the design of first UPnP DM version. The table of such technologies is reported below. A distinction is made among deployment unit and execution units, in programming platforms like OSGi or .NET they are represented by bundles and assemblies, in OS platform like Linux by packages and scripts. The different actions associated to the diverse software lifecycle (install/stop, load/unload, PackageInstall/PackageUnistall) are conveniently mapped on the standard message of the UPnP Device Management specification.
 
-<!--
+
 <table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
  width=570 style='width:427.7pt;border-collapse:collapse;border:none;
  margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
@@ -241,7 +241,7 @@ A specification that deals with the abstraction of management capabilities for e
  </tr>
 </table>
 <br>
--->
+
 
 According to requirement RC7_TR2 (Independence of the container functionality) all container functionality was abstracted and separated from OSGi-specific methods. This way, it is possible to provide the same interface independent from a specific container, hardware, or operating system. This decision has led to the implementation of two software artefacts:
 * ''mw.container.xfaces:'' container-independent interfaces
@@ -614,7 +614,7 @@ The expert group has identified a set of development tasks in order to cover all
 | Fh-IGD, ProSyst, CNR
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
 |}
-
+-->
 == Chapters ==
 
 * [[Home|Introduction to the Middleware Expert Group]]
