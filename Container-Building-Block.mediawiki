@@ -504,15 +504,14 @@ The requestToInstall interface allows to install a uAAP in the AAL Space. The De
 When a peer receives the installation  message from the Deploy Manager, the Deploy Connector will take care of that message. Currently the MW2.0 provides only the Karaf Deploy Connector. Such connector allows to install software artifact into a Karaf OSGi environment. In the future it will be possible to extend the number of Deploy Connectors by implementing a specific connector for every platform (e.g. Android Deploy Connector, Felix Deploy Connector, Linux Deploy Connector...).
 
 The Karaf Deploy Connector exploits the Karaf OSGi services in order to install the artefacts contained in the application part. It uses the provisioning mechanism described in the Apache Karaf official page [http://repo.maven.apache.org/maven2/org/apache/karaf/manual/2.3.1/manual-2.3.1.html].
-<!--
-=== Implementation ===
 
+=== Implementation ===
 The Provisioning system is not part of the PERSONA architecture.
 The Provisioning system is developed by:
 * CNR for MW2.0
 * SINTEF and FZI for UCC
 * IBM and ProSyst for uStore
-
+<!--
 === Test cases ===
 The test plan checked the following use-cases
 * installation of an uAAP composed by 1 part: this use-cases checks that it is possible to install locally a uAAP
