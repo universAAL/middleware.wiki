@@ -520,9 +520,8 @@ The test plan checked the following use-cases
 == Apache Karaf Commands ==
 
 === Black box description ===
-
 A set of universAAL shell commands in order to debug and check the status of the MW2.0 instances.
-<!--
+
 === Bundles ===
 {| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''mw.karaf.shell.universAAL.osgi''
@@ -611,7 +610,7 @@ The expert group has identified a set of development tasks in order to cover all
 | Fh-IGD, ProSyst, CNR
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
 |}
--->
+
 == Chapters ==
 
 * [[Home|Introduction to the Middleware Expert Group]]
