@@ -488,7 +488,7 @@ See Requirements in the black-box description
 The AAL Service Provisioning is a general purpose mechanism for installing application part (uaap - part) in the container (e.g Apache Karaf). There are 2 key components that implement the provisioning system:
 * Deploy Manager
 * Deploy Connector
-<!--
+
 ''Deploy Manager''
 
 The Deploy Managers implements a set of APIs in order to install and un-install uAAP in the AAL Space. For example 
@@ -504,7 +504,7 @@ The requestToInstall interface allows to install a uAAP in the AAL Space. The De
 When a peer receives the installation  message from the Deploy Manager, the Deploy Connector will take care of that message. Currently the MW2.0 provides only the Karaf Deploy Connector. Such connector allows to install software artifact into a Karaf OSGi environment. In the future it will be possible to extend the number of Deploy Connectors by implementing a specific connector for every platform (e.g. Android Deploy Connector, Felix Deploy Connector, Linux Deploy Connector...).
 
 The Karaf Deploy Connector exploits the Karaf OSGi services in order to install the artefacts contained in the application part. It uses the provisioning mechanism described in the Apache Karaf official page [http://repo.maven.apache.org/maven2/org/apache/karaf/manual/2.3.1/manual-2.3.1.html].
-
+<!--
 === Implementation ===
 
 The Provisioning system is not part of the PERSONA architecture.
