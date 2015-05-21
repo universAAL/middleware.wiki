@@ -11,7 +11,7 @@
 | </span> <span style="font-size: small"> 
 [[Design Decisions|next >>]]</span>
 
-<font size="6">Introduction to the Middleware Expert Group</font>
+# Introduction to the Middleware Expert Group
 
 == ID Card ==
 
