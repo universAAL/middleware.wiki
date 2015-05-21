@@ -12,16 +12,16 @@
 [[Discovery and Peering|next >>]]</span>
 
 
-<font size="6">The Container Building Block</font>
+# The Container Building Block
 
-<!--
+
 == Black-box description ==
 As suggested by the layer model, there must be a footprint of the middleware on those nodes that can host “AAL-aware” software components so that they are able to easily find and share the local representation of the middleware. From another point of view, the possibility of finding and sharing this local representation of the middleware can be understood as a kind of ''container'' functionality. This container functionality is similar to the functionality of other known ''containers'', such as  [http://en.wikipedia.org/wiki/Web_container Web Containers], [http://en.wikipedia.org/wiki/Servlet_container Servlet Containers] and [http://en.wikipedia.org/wiki/Portlet Portlet Containers]. 
 
 One of the major benefits of such container view is the enforcement of a shared working model, beyond the API of the middleware and beyond sharing its representation on each node. Containers provide normally facilities for modules to be installed and provide some life cycle management while resolving the dependencies between them; in this way, outsourced functionality can be found and shared (so, also the middleware). However, containers can do this in a technology-specific way, normally for interoperability within one node.
 
 The introduction of container concept aims at defining an execution environment that can be easily instrumented to locally and remotely install, upgrade, configure and monitor AAL applications. Such basic functionalities are considered to take into account business and use cases where Service Providers must simplify the management and deployment of heterogeneous AAL Spaces, that is a standard interface for managing remote resources deployed on different platforms. Thus, such separation of concerns is mainly needed for scalability reasons.
-
+<!--
 == Requirements ==
 * '''RC2_R3''' ''Non-repudiation:'' It shall be possible to trace back every action on sensitive assets to the person or system component that performed it (e.g. to deal with misuse that could not be prevented with technical security mechanisms).
 * '''RC4_R2''' ''Easy development and deployment of services:'' The reference architecture shall define a framework that supports development, packaging and deployment of services.
