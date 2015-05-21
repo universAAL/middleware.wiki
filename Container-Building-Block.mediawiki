@@ -401,7 +401,7 @@ This container is precisely thought for testing. The most common case when it is
 
 The advantage of this container, compared with the itest framework, is that it can be directly used in JUnit testing for simple unit testing; without the need to load all the middleware nor the component to be tests (in the cases where the test and the normal module initialization are incompatible). 
 Since it implements the logging it can be used with components that use ModuleContext only for logging and cannot be tested otherwise.
-<!--
+
 == AAL Service Provisioning System ==
 
 === Black box description ===
@@ -571,7 +571,7 @@ The universAAL commands have been developed by CNR and are not part of the PERSO
 
 === Test cases ===
 The tests checked the effectiveness of the shell-commands.
-
+<!--
 == Development plan ==
 The expert group has identified a set of development tasks in order to cover all of the requirements. The tasks are summarized in the following table.
 
