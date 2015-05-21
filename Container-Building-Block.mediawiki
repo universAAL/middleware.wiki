@@ -565,56 +565,13 @@ The commands follow the standard Karaf convention that is 'type of command':'com
 * '''universaal:spaces''': list the AAL Space discovered from the MW2.0 instance. The character '*' marks the AAL Space to which the current instance belongs to
 * '''universaal:peers''': list the the Peers that join the same AAL Space. The character '*' marks the current MW instance
 
-
 === Implementation ===
 The universAAL commands have been developed by CNR and are not part of the PERSONA architecture
 
 === Test cases ===
 The tests checked the effectiveness of the shell-commands.
 
-== Development plan ==
-The expert group has identified a set of development tasks in order to cover all of the requirements. The tasks are summarized in the following table.
-
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Task
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Contributors
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-| M19
-| Separate OSGi
-| Making the container building explicit and separate OSGi-specific from non-OSGi-specific code to allow for different containers.
-| Fh-IGD
-| done
-|-
-| M27
-| Fault containment for deployed bundles
-| A main goal is to isolate bundles that use too much CPU time or memory in order to increase the system reliability
-| USiegen, ProSyst
-| see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
-|-
-| M36
-| OSGi reliability improvements
-| Improve handling of network, device, and application failures
-| ProSyst, USiegen
-| see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
-|-
-| M27 (intermediate), M36 (final)
-| Diagnostics
-| Specify info needed for diagnosing the origin of problems and the mechanism to share this info as context, define appropriate diagnostic rules using this contextual info, and specify actions how to react in each case
-| USiegen, Fh-IGD, ProSyst
-| see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
-|-
-| M24 and M36 (final)
-| Support for multipart-applications
-| An AAL Application might have different parts that should be deployed on different nodes; the container interface must be enhanced to allow for multipart-applications
-| Fh-IGD, ProSyst, CNR
-| done
-|}
-
 == Chapters ==
-
 * [[Home|Introduction to the Middleware Expert Group]]
 * [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
 * [[Container Building Block|Container]]
