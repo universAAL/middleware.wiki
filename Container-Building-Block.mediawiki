@@ -240,7 +240,6 @@ A specification that deals with the abstraction of management capabilities for e
  </tr>
 </table>
 <br>
-<!--
 
 According to requirement RC7_TR2 (Independence of the container functionality) all container functionality was abstracted and separated from OSGi-specific methods. This way, it is possible to provide the same interface independent from a specific container, hardware, or operating system. This decision has led to the implementation of two software artefacts:
 * ''mw.container.xfaces:'' container-independent interfaces
@@ -304,7 +303,7 @@ The design of these interfaces is very much inspired by OSGi and PAX logging. Th
 
 === Test cases ===
 Container XFaces mainly defines some basic classes and interfaces to be used by concrete container implementations. Therefore, there are only little tests available; there are some unit tests for handling property files that are used for configuration of bundles.
-
+<!--
 == Container OSGi ==
 
 === Black box description ===
