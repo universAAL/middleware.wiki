@@ -488,7 +488,7 @@ See Requirements in the black-box description
 The AAL Service Provisioning is a general purpose mechanism for installing application part (uaap - part) in the container (e.g Apache Karaf). There are 2 key components that implement the provisioning system:
 * Deploy Manager
 * Deploy Connector
-
+<!--
 ''Deploy Manager''
 
 The Deploy Managers implements a set of APIs in order to install and un-install uAAP in the AAL Space. For example 
@@ -517,7 +517,7 @@ The Provisioning system is developed by:
 The test plan checked the following use-cases
 * installation of an uAAP composed by 1 part: this use-cases checks that it is possible to install locally a uAAP
 * installation of an uAAP composed by 2 or more parts: this use-cases checks that it is possible to install locally and also remotely. In particular the uAAP is composed by 3 parts: part 1 installed locally, part 2 and 3 on two remote nodes in the same AAL Space
-<!--
+
 == Apache Karaf Commands ==
 
 === Black box description ===
