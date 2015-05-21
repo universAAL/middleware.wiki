@@ -354,7 +354,7 @@ The logging functionality is inspired by PAX OSGi logging. It provides methods t
 
 === Test cases ===
 Unit tests are available for the abstraction of OSGi bundle management using the generic methods to share an object and to fetch a shared object.
-<!--
+
 == Container JUnit ==
 
 === Black box description ===
@@ -401,7 +401,7 @@ This container is precisely thought for testing. The most common case when it is
 
 The advantage of this container, compared with the itest framework, is that it can be directly used in JUnit testing for simple unit testing; without the need to load all the middleware nor the component to be tests (in the cases where the test and the normal module initialization are incompatible). 
 Since it implements the logging it can be used with components that use ModuleContext only for logging and cannot be tested otherwise.
-
+<!--
 == AAL Service Provisioning System ==
 
 === Black box description ===
