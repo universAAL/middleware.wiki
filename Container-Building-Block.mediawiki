@@ -495,16 +495,14 @@ The Deploy Managers implements a set of APIs in order to install and un-install 
 * public InstallationResults requestToInstall(UAPPPackage app)
 * public InstallationResults requestToUninstall(String serviceId, String id)
 The requestToInstall interface allows to install a uAAP in the AAL Space. The Deploy Manager performs the following actions:
+* For every application part contained in the uAAP archive, selects the target peer to which to send the application part
+* Sends a message to the target peer containing the application part
+* Receives asynchronously a notification message from the target peer with the outcome of the installation
 
-1. For every application part contained in the uAAP archive, selects the target peer to which to send the application part
-2. Sends a message to the target peer containing the application part
-3. Receives asynchronously a notification message from the target peer with the outcome of the installation
-
-<!--
 ''Deploy Connector''
 
 When a peer receives the installation  message from the Deploy Manager, the Deploy Connector will take care of that message. Currently the MW2.0 provides only the Karaf Deploy Connector. Such connector allows to install software artifact into a Karaf OSGi environment. In the future it will be possible to extend the number of Deploy Connectors by implementing a specific connector for every platform (e.g. Android Deploy Connector, Felix Deploy Connector, Linux Deploy Connector...).
-
+<!--
 The Karaf Deploy Connector exploits the Karaf OSGi services in order to install the artefacts contained in the application part. It uses the provisioning mechanism described in the Apache Karaf official page [http://repo.maven.apache.org/maven2/org/apache/karaf/manual/2.3.1/manual-2.3.1.html].
 
 === Implementation ===
