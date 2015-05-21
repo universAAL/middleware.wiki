@@ -517,7 +517,7 @@ The Provisioning system is developed by:
 The test plan checked the following use-cases
 * installation of an uAAP composed by 1 part: this use-cases checks that it is possible to install locally a uAAP
 * installation of an uAAP composed by 2 or more parts: this use-cases checks that it is possible to install locally and also remotely. In particular the uAAP is composed by 3 parts: part 1 installed locally, part 2 and 3 on two remote nodes in the same AAL Space
-
+<!--
 == Apache Karaf Commands ==
 
 === Black box description ===
@@ -571,7 +571,7 @@ The universAAL commands have been developed by CNR and are not part of the PERSO
 
 === Test cases ===
 The tests checked the effectiveness of the shell-commands.
-<!--
+
 == Development plan ==
 The expert group has identified a set of development tasks in order to cover all of the requirements. The tasks are summarized in the following table.
 
