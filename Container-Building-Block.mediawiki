@@ -21,7 +21,7 @@ As suggested by the layer model, there must be a footprint of the middleware on 
 One of the major benefits of such container view is the enforcement of a shared working model, beyond the API of the middleware and beyond sharing its representation on each node. Containers provide normally facilities for modules to be installed and provide some life cycle management while resolving the dependencies between them; in this way, outsourced functionality can be found and shared (so, also the middleware). However, containers can do this in a technology-specific way, normally for interoperability within one node.
 
 The introduction of container concept aims at defining an execution environment that can be easily instrumented to locally and remotely install, upgrade, configure and monitor AAL applications. Such basic functionalities are considered to take into account business and use cases where Service Providers must simplify the management and deployment of heterogeneous AAL Spaces, that is a standard interface for managing remote resources deployed on different platforms. Thus, such separation of concerns is mainly needed for scalability reasons.
-<!--
+
 == Requirements ==
 * '''RC2_R3''' ''Non-repudiation:'' It shall be possible to trace back every action on sensitive assets to the person or system component that performed it (e.g. to deal with misuse that could not be prevented with technical security mechanisms).
 * '''RC4_R2''' ''Easy development and deployment of services:'' The reference architecture shall define a framework that supports development, packaging and deployment of services.
@@ -48,7 +48,7 @@ The introduction of container concept aims at defining an execution environment 
 == Design decisions ==
 A specification that deals with the abstraction of management capabilities for embedded devices is the [http://upnp.org/specs/dm/dm1/ UPnP Device Management DCP]. It is a set of Device Protocol Specifications whose implementation can be realised for different execution platform technologies. In the appendix A of the  [http://upnp.org/specs/dm/UPnP-dm-SoftwareManagement-v1-Service.pdf Software Management Service] is provided a summary of the execution platforms considered during the design of first UPnP DM version. The table of such technologies is reported below. A distinction is made among deployment unit and execution units, in programming platforms like OSGi or .NET they are represented by bundles and assemblies, in OS platform like Linux by packages and scripts. The different actions associated to the diverse software lifecycle (install/stop, load/unload, PackageInstall/PackageUnistall) are conveniently mapped on the standard message of the UPnP Device Management specification.
 
-
+<!--
 <table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 align=center
  width=570 style='width:427.7pt;border-collapse:collapse;border:none;
  margin-left:4.8pt;margin-right:4.8pt;color:#000000'>
