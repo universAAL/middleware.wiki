@@ -495,9 +495,9 @@ The Deploy Managers implements a set of APIs in order to install and un-install 
 * public InstallationResults requestToInstall(UAPPPackage app)
 * public InstallationResults requestToUninstall(String serviceId, String id)
 The requestToInstall interface allows to install a uAAP in the AAL Space. The Deploy Manager performs the following actions:
-# For every application part contained in the uAAP archive, selects the target peer to which to send the application part
-# Sends a message to the target peer containing the application part
-# Receives asynchronously a notification message from the target peer with the outcome of the installation
+1. For every application part contained in the uAAP archive, selects the target peer to which to send the application part
+2. Sends a message to the target peer containing the application part
+3. Receives asynchronously a notification message from the target peer with the outcome of the installation
 <!--
 ''Deploy Connector''
 
