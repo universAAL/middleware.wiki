@@ -11,7 +11,7 @@
 | </span> <span style="font-size: small"> 
 [[Container Building Block|next >>]]</span>
 
-<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download middleware wiki pages as a PDF book]</p> 
+ 
 
 
 
