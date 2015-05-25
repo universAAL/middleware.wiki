@@ -489,7 +489,7 @@ See Requirements in the black-box description
 The AAL Service Provisioning is a general purpose mechanism for installing application part (uaap - part) in the container (e.g Apache Karaf). There are 2 key components that implement the provisioning system:
 * Deploy Manager
 * Deploy Connector
-
+<!--
 ''Deploy Manager''
 
 The Deploy Managers implements a set of APIs in order to install and un-install uAAP in the AAL Space. For example 
@@ -569,7 +569,7 @@ The universAAL commands have been developed by CNR and are not part of the PERSO
 
 === Test cases ===
 The tests checked the effectiveness of the shell-commands.
-
+-->
 == Chapters ==
 * [[Home|Introduction to the Middleware Expert Group]]
 * [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
