@@ -520,7 +520,7 @@ We prepared and run a test plan that reports all the steps required in order to 
 * A peer leaves into an existing AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
-
+<!--
 == Development plan ==
 The development of the features, shown on the following table, will be based on a shared development plan.
 
@@ -581,7 +581,7 @@ The development of the features, shown on the following table, will be based on 
 | &nbsp;
 | class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
 |}
-
+-->
 ===References===
 
 [1] Zhu, F.; Mutka, M.W.; Ni, L.M.; , "Service discovery in pervasive computing environments," Pervasive Computing, IEEE , vol.4, no.4, pp. 81- 90, Oct.-Dec. 2005 doi: 10.1109/MPRV.2005.87
