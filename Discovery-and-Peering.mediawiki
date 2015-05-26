@@ -378,7 +378,7 @@ We prepared and run a test plan that reports all the steps required in order to 
 * A peer leaves an existing AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
-<!--
+
 == D&P: Peering ==
 
 === Blackbox Description ===
@@ -391,7 +391,7 @@ We currently characterize the peering with all the issues concerning the followi
 * renegotiation of the communication. Middleware instances have an intrinsic dynamic life cycle, they can be updated at run-time with new or patched components, in this way new features could be suddenly available during an already started communication session and middleware peers can decide to renegotiate the session in order to improve specific parameters 
 * security aspects for establishing secure communication between middleware instances, e.g. establish the encryption algorithm or a common seed for key generation.
   
-
+<!--
 === Bundles ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''jGroups Communication Connector''
