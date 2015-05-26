@@ -326,7 +326,7 @@ The operations for '''create/destroy''' an ALLSpace are listed below:
 * SpaceDescriptor getManagedSpace() //to fetch the list of AAL Space managed by the node
 * List<SpaceDescriptor> getJoinedSpaces() //to fetch the list of AAL Space to which the node is bound
 * DestroySpace ()
-<!--
+
 The operation of '''creation''' of an AAL Space follows these rules:
 
 # A node can create just one AAL Space. The node role must be COORDINATOR
@@ -339,7 +339,7 @@ The operation of '''creation''' of an AAL Space follows these rules:
 # The coordinator of an AAL Space will manage all the join operations invoked by remote peers
 # The creation will be notified to the upper layers of the MW2.0
 # Security aspect can be delegated to a trusted service 
-
+<!--
 The operation of '''destroy''' of an AAL Space follows these rules:
 
 # Only the node with the COORDINATOR role can destroy its space
