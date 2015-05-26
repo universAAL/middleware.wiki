@@ -1,0 +1,7 @@
+* [[Introduction to the Middleware Expert Group|Home]]
+* [[General Design Decisions from Consolidation Process|Design Decisions from Consolidation]]
+* [[Container|Container Building Block]]
+* [[Discovery and Peering|Discovery and Peering]]
+* [[Communication|Communication Building Block]]
+* [[Data Representation|Data Representation Building Block]]
+* [[Reliability|Reliability Building Block]]
