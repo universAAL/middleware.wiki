@@ -176,7 +176,7 @@ The peering phase is implemented by using one specific communication channel pro
 * Control channel : for control messages
 * Bus channel: for bus messages
 * '''Peering channel''': for peering message
-
+<!--
 == D&P: Discovery ==
 
 === Blackbox description ===
@@ -411,7 +411,7 @@ We currently characterize the peering with all the issues concerning the followi
 
 The peering phase allows resources to share essential configurations useful for establish the communication among two ore more universAAL middleware instances. The peering can be compared to the Session Description Protocol (SDP) session planned during SIP-based communications. SDP is a format for describing streaming media and initialization parameters, it defines multimedia communication sessions for the purposes of session announcement, session invitation, and parameter negotiation. SDP does not deliver media itself but is used for negotiation between end points of media type, format, and all associated properties.
 More accurately the peering phase is characterized by the implementation choices marked with red circle reported in the figure below.
-<!--
+
 [[https://raw.githubusercontent.com/wiki/universAAL/middleware/Peering_choices.png|200px|thumb|right|Service Discovery features for peering phase]]
 
 
