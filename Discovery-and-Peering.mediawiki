@@ -368,7 +368,7 @@ CNR developed this artifact
 ==== Development Plan ====
 
 Please refer to the Committed development plan.
-<!--
+
 === Test cases ===
 We prepared and run a test plan that reports all the steps required in order to test the discovery. Examples of the tests are:
 * Creating an AAL Space
@@ -377,7 +377,7 @@ We prepared and run a test plan that reports all the steps required in order to 
 * A peer leaves an existing AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
-
+<!--
 == D&P: Peering ==
 
 === Blackbox Description ===
