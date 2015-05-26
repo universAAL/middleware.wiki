@@ -334,8 +334,8 @@ The operation of '''creation''' of an AAL Space follows these rules:
 # Each space will be characterized by the AALSpaceDescriptor
 ## Before creating a space the coordinator looks for equivalent space. 
 ## Equivalent spaces must match the name and ID (that can be found in the AALSpaceDescriptor)
-<!--
 ## If an equivalent space is found, the node invokes the join operation (if the default behavior of the operation has been configured – different approaches)
+<!--
 # The Space creation implies the propagation of its AALSpaceCard, a ''light'' representation of the AALSpaceDescriptor:   <SpaceId, name, topic, profile>
 # The coordinator of an AAL Space will manage all the join operations invoked by remote peers
 # The creation will be notified to the upper layers of the MW2.0
