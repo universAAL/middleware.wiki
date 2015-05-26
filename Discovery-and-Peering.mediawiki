@@ -197,108 +197,108 @@ The role of the discovery is to:
 
 === Bundles ===
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Connector API''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.connectors.api {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.api.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| SVN Address
 | [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.api.core <svn>/middleware/trunk/middleware.core/mw.connectors.api.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.api.osgi <svn>/middleware/trunk/middleware.osgi/mw.connectors.api.osgi/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.core ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.api.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.api.osgi]
+| Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.core <ci-middleware>/org.universAAL.middleware$mw.connectors.api.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.osgi <ci-middleware>/org.universAAL.middleware$mw.connectors.api.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.api.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.connectors.api.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html]
+| Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.api.core/apidocs/index.html <ci-middleware>/site/middleware.core/mw.connectors.api.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html <ci-middleware>/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.core/ ''<maven-release-middleware>''/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.osgi/ ''<maven-release-middleware>''/mw.connectors.api.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.core/ ''<maven-snapshots-middleware>''/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.api.osgi]
 |}
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''SLP Discovery Connector''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.connectors.discovery.slp {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.discovery.slp.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| SVN Address
 | [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core <svn>/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi <svn>/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.core ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.discovery.slp.osgi]
+| Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.core <ci-middleware>/org.universAAL.middleware$mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.osgi <ci-middleware>/org.universAAL.middleware$mw.connectors.discovery.slp.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html]
+| Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html <ci-middleware>/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html <ci-middleware>/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.core/ ''<maven-release-middleware>''/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ ''<maven-release-middleware>''/mw.connectors.discovery.slp.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.core/ ''<maven-snapshots-middleware>''/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.discovery.slp.osgi]
 |}
 
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''AAL Space Module''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.modules.aalspace {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.modules.aalspace.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| SVN Address
 | [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.aalspace.core ''<svn>'' /middleware/trunk/middleware.core/mw.modules.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.core ''<ci-middleware>''/org.universAAL.middleware$mw.modules.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.modules.aalspace.osgi]
+| Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.core <ci-middleware>/org.universAAL.middleware$mw.modules.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.osgi <ci-middleware>/org.universAAL.middleware$mw.modules.aalspace.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html]
+| Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html <ci-middleware>/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html <ci-middleware>/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.core/ ''<maven-release-middleware>''/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.osgi/ ''<maven-release-middleware>''/mw.modules.aalspace.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.core/ ''<maven-snapshots-middleware>''/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.osgi/ ''<maven-snapshots-middleware>''/mw.modules.aalspace.osgi]
 |}
 
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''AAL Space Manager''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.managers.aalspace {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.managers.aalspace.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| SVN Address
 | [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.managers.aalspace.core ''<svn>'' /middleware/trunk/middleware.core/mw.managers.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.core ''<ci-middleware>''/org.universAAL.middleware$mw.managers.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.managers.mw.managers.aalspace.osgi]
+| Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.core <ci-middleware>/org.universAAL.middleware$mw.managers.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.osgi <ci-middleware>/org.universAAL.middleware$mw.managers.mw.managers.aalspace.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html]<br>
+| Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html <ci-middleware>/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html]<br>
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.core/ ''<maven-release-middleware>''/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.osgi/ ''<maven-release-middleware>''/mw.managers.aalspace.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.core/ ''<maven-snapshots-middleware>''/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.osgi/ ''<maven-snapshots-middleware>''/mw.managers.aalspace.osgi]
 |}
 
@@ -393,28 +393,28 @@ We currently characterize the peering with all the issues concerning the followi
   
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''jGroups Communication Connector''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.connectors.communication.jgroups {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.communication.jgroups.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| SVN Address
 | [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core ''<svn>'' /middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.core ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi]
+| Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.core <ci-middleware>/org.universAAL.middleware$mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi <ci-middleware>/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html]
+| Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html <ci-middleware>/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html <ci-middleware>/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ ''<maven-release-middleware>''/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ ''<maven-release-middleware>''/mw.connectors.communication.jgroups.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ ''<maven-snapshots-middleware>''/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.communication.jgroups.osgi]
 |}
 
@@ -477,28 +477,28 @@ The Communication Module provides general purpose API in order to send/receive m
 
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Communication Module''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.modules.communication {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.modules.communication.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| SVN Address
 | [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.communication.core ''<svn>'' /middleware/trunk/middleware.core/mw.modules.communication.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.communication.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.core ''<ci-middleware>''/org.universAAL.middleware$mw.modules.communication.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.modules.communication.osgi]
+| Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.core <ci-middleware>/org.universAAL.middleware$mw.modules.communication.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.osgi <ci-middleware>/org.universAAL.middleware$mw.modules.communication.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.communication.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.modules.communication.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html]
+| Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.communication.core/apidocs/index.html <ci-middleware>/site/middleware.core/mw.modules.communication.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html <ci-middleware>/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.core/ ''<maven-release-middleware>''/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.osgi/ ''<maven-release-middleware>''/mw.modules.communication.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.core/ ''<maven-snapshots-middleware>''/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/ ''<maven-snapshots-middleware>''/mw.modules.communication.osgi]
 |}
 
@@ -534,7 +534,7 @@ We prepared and run a test plan that reports all the steps required in order to 
 == Development plan ==
 The development of the features, shown on the following table, will be based on a shared development plan.
 
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Task
 ! align="left" bgcolor="#DDDDDD" | Description
@@ -543,53 +543,53 @@ The development of the features, shown on the following table, will be based on 
 ! align="left" bgcolor="#DDDDDD" | USIG
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| M21
 | Prop-based discovery
 | Allow the discovery itself to be restricted to nodes with certain properties. It will be useful to implement the AAL space API and to distiguish among components with different roles within AAL Spaces
 | CNR
 | &nbsp;
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+| done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| M21
 | AAL Space API
 | Extension of the Middleware API to include AAL Space management, in particular node-level interfaces will be considered
 | CNR
 | &nbsp;
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+| done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+| M21
 | Discovery granularity and Separation of Concerns
 | Switch from high-level discovery realizations (such as R-OSGi, UPnP, & Bluetooth) with too much overhead for unused features to their underlying discovery protocols (SLP, SSDP, & SDP) will be investigated
 | CNR
 | &nbsp;
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+| done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+| M24
 | Handshaking and security
 | Analyze the handshaking phase in peering and improve the mechanisms; especially move the encryption mechanisms of the PERSONA Sodapop layer to the handshaking phase
 | &nbsp;
 | &nbsp;
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+| done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+| M36
 | Novel discovery algorithms
 | A research aspect for covering more complex discovery cases when devices might belong to different AAL spaces
 | CNR
 | &nbsp;
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | &nbsp;
+| &nbsp;
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| M27
 | Reliable ACL (Track this task in the Reliability building block [http://forge.universaal.org/wiki/Reliability Building Block#Integrating_Time_Triggered_Ethernet_to_universAAL])
 | Enhance reliability in ACL, e.g. by allowing parallel connections between two peers and handle the different message transfer failures
 | USIG
 | &nbsp;
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+| done
 |}
 -->
 ===References===
