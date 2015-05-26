@@ -459,12 +459,11 @@ We have prepared and run a test plan that reports all the steps required in orde
 
 ==== Black-box description ====
 The low-level communication system of MW2.0. The system is implemented by the Communication Module (Module Layer) and by the Communication Connector (Connector Layer). The next figure shows the layers of MW2.0 involved:
-
+<!--
 [[https://raw.githubusercontent.com/wiki/universAAL/middleware/Communication.png|400px|center|Communication Channels]]
 
 The Communication Module provides general purpose API in order to send/receive messages to other peers, the Communication Connector wrap the JGroups communication library in order to deliver messages in the AAL Space.
 
-<!--
 
 === Bundles ===
 {| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
