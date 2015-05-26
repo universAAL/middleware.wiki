@@ -1,6 +1,6 @@
-[[Home|Introduction to the Middleware Expert Group]]
+[[Home|Introduction]]
 
-[[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
+[[Design Decisions from Consolidation|Design Decisions from Consolidation Process]]
 
 [[Container Building Block|Container]]
 
