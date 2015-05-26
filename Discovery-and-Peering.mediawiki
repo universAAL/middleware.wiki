@@ -207,7 +207,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.api.osgi/'''x.y'''.0/composite
 |-
 | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.api.core <svn>/middleware/trunk/middleware.core/mw.connectors.api.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.api.osgi <svn>/middleware/trunk/middleware.osgi/mw.connectors.api.osgi/]
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.api.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.connectors.api.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.api.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.connectors.api.osgi/]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.api.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.api.osgi]
@@ -216,10 +216,10 @@ The role of the discovery is to:
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.api.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.connectors.api.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.osgi/mw.connectors.api.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.core/ <maven-release-middleware>/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.osgi/ <maven-release-middleware>/mw.connectors.api.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.core/ &lt;maven-release-middleware&gt;/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.api.osgi/ &lt;maven-release-middleware&gt;/mw.connectors.api.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.core/ <maven-snapshots-middleware>/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.osgi/ <maven-snapshots-middleware>/mw.connectors.api.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.core/ &lt;maven-snapshots-middleware&gt;/mw.connectors.api.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.api.osgi/ &lt;maven-snapshots-middleware&gt;/mw.connectors.api.osgi]
 |}
 
 
@@ -233,7 +233,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.discovery.slp.osgi/'''x.y'''.0/composite
 |-
 | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core <svn>/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi <svn>/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi/]
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core/]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi/]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.discovery.slp.osgi]
@@ -242,10 +242,10 @@ The role of the discovery is to:
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.connectors.discovery.slp.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.osgi/mw.connectors.discovery.slp.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.core/ <maven-release-middleware>/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ <maven-release-middleware>/mw.connectors.discovery.slp.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.core/ &lt;maven-release-middleware&gt;/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ &lt;maven-release-middleware&gt;/mw.connectors.discovery.slp.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.core/ <maven-snapshots-middleware>/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ <maven-snapshots-middleware>/mw.connectors.discovery.slp.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.core/ &lt;maven-snapshots-middleware&gt;/mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/ &lt;maven-snapshots-middleware&gt;/mw.connectors.discovery.slp.osgi]
 |}
 
 
@@ -260,7 +260,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.modules.aalspace.osgi/'''x.y'''.0/composite
 |-
 | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.aalspace.core <svn>/middleware/trunk/middleware.core/mw.modules.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi <svn>/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi]
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.aalspace.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.modules.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.aalspace.osgi]
@@ -269,10 +269,10 @@ The role of the discovery is to:
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.modules.aalspace.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.osgi/mw.modules.aalspace.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.core/ <maven-release-middleware>/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.osgi/ <maven-release-middleware>/mw.modules.aalspace.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.core/ &lt;maven-release-middleware&gt;/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.aalspace.osgi/ &lt;maven-release-middleware&gt;/mw.modules.aalspace.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.core/ <maven-snapshots-middleware>/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.osgi/ <maven-snapshots-middleware>/mw.modules.aalspace.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.core/ &lt;maven-snapshots-middleware&gt;/mw.modules.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.aalspace.osgi/ &lt;maven-snapshots-middleware&gt;/mw.modules.aalspace.osgi]
 |}
 
 
@@ -287,7 +287,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.managers.aalspace.osgi/'''x.y'''.0/composite
 |-
 | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.managers.aalspace.core <svn>/middleware/trunk/middleware.core/mw.managers.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi <svn>/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi]
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.managers.aalspace.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.managers.aalspace.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.managers.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.managers.mw.managers.aalspace.osgi]
@@ -296,10 +296,10 @@ The role of the discovery is to:
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.managers.aalspace.core/apidocs/index.html]<br>
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.core/ <maven-release-middleware>/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.osgi/ <maven-release-middleware>/mw.managers.aalspace.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.core/ &lt;maven-release-middleware&gt;/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.aalspace.osgi/ &lt;maven-release-middleware&gt;/mw.managers.aalspace.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.core/ <maven-snapshots-middleware>/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.osgi/ <maven-snapshots-middleware>/mw.managers.aalspace.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.core/ &lt;maven-snapshots-middleware&gt;/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.osgi/ &lt;maven-snapshots-middleware&gt;/mw.managers.aalspace.osgi]
 |}
 
 === Design decisions & Specification ===
@@ -377,7 +377,7 @@ We prepared and run a test plan that reports all the steps required in order to 
 * A peer leaves an existing AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
-<!--
+
 == D&P: Peering ==
 
 === Blackbox Description ===
@@ -402,7 +402,7 @@ We currently characterize the peering with all the issues concerning the followi
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.communication.jgroups.osgi/'''x.y'''.0/composite
 |-
 | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core <svn>/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi <svn>/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi]
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi]
@@ -411,10 +411,10 @@ We currently characterize the peering with all the issues concerning the followi
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.connectors.communication.jgroups.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.osgi/mw.connectors.communication.jgroups.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ <maven-release-middleware>/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ <maven-release-middleware>/mw.connectors.communication.jgroups.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ &lt;maven-release-middleware&gt;/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ &lt;maven-release-middleware&gt;/mw.connectors.communication.jgroups.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ <maven-snapshots-middleware>/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ <maven-snapshots-middleware>/mw.connectors.communication.jgroups.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.core/ &lt;maven-snapshots-middleware&gt;/mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/ &lt;maven-snapshots-middleware&gt;/mw.connectors.communication.jgroups.osgi]
 |}
 
 === Design decisions & Specification ===
@@ -486,7 +486,7 @@ The Communication Module provides general purpose API in order to send/receive m
 | scan-composite:mvn:org.universAAL.middleware/mw.modules.communication.osgi/'''x.y'''.0/composite
 |-
 | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.communication.core <svn>/middleware/trunk/middleware.core/mw.modules.communication.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.communication.osgi <svn>/middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.modules.communication.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.modules.communication.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.modules.communication.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.osgi]
@@ -495,10 +495,10 @@ The Communication Module provides general purpose API in order to send/receive m
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.communication.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.modules.communication.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.core/ <maven-release-middleware>/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.osgi/ <maven-release-middleware>/mw.modules.communication.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.core/ &lt;maven-release-middleware&gt;/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.osgi/ &lt;maven-release-middleware&gt;/mw.modules.communication.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.core/ <maven-snapshots-middleware>/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/ <maven-snapshots-middleware>/mw.modules.communication.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.core/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.osgi]
 |}
 
 === Requirements ===
@@ -590,7 +590,7 @@ The development of the features, shown on the following table, will be based on 
 | &nbsp;
 | done
 |}
--->
+
 ===References===
 
 [1] Zhu, F.; Mutka, M.W.; Ni, L.M.; , "Service discovery in pervasive computing environments," Pervasive Computing, IEEE , vol.4, no.4, pp. 81- 90, Oct.-Dec. 2005 doi: 10.1109/MPRV.2005.87
