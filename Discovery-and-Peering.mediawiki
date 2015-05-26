@@ -339,7 +339,7 @@ The operation of '''creation''' of an AAL Space follows these rules:
 # The coordinator of an AAL Space will manage all the join operations invoked by remote peers
 # The creation will be notified to the upper layers of the MW2.0
 # Security aspect can be delegated to a trusted service 
-<!--
+
 The operation of '''destroy''' of an AAL Space follows these rules:
 
 # Only the node with the COORDINATOR role can destroy its space
@@ -349,7 +349,7 @@ The operation of '''destroy''' of an AAL Space follows these rules:
 ## Such a behavior can be configured during creation of the space by using specific properties of the SpaceDescriptor
 
 The operations for '''discover/join/leave''' an ALLSpace are listed below:
-
+<!--
 * List<SpaceCard> lookupSpace(SpaceQuery); //look for a space according to the SpaceQuery
 * List<SpaceCard> getPublicSpaces(); //look for all the public AAL Spaces
 * boolean isEquivalentSpace(SpaceCard, SpaceCard); //check the equivalence between AAL Spaces 
