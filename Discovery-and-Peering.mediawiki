@@ -349,13 +349,13 @@ The operation of '''destroy''' of an AAL Space follows these rules:
 ## Such a behavior can be configured during creation of the space by using specific properties of the SpaceDescriptor
 
 The operations for '''discover/join/leave''' an ALLSpace are listed below:
-<!--
+
 * List<SpaceCard> lookupSpace(SpaceQuery); //look for a space according to the SpaceQuery
 * List<SpaceCard> getPublicSpaces(); //look for all the public AAL Spaces
 * boolean isEquivalentSpace(SpaceCard, SpaceCard); //check the equivalence between AAL Spaces 
 * JoinRequest(SpaceCard, NodeCard); //join to an AAL Space
 * LeaveRequest (SpaceCard, sessionId) //leave an AAL Space
-
+<!--
 The operation for discovering new nodes or nodes that are going to leave the network are listed below:
 
 * newPeerAdded(); //to announce to the AAL Space a new node
