@@ -464,7 +464,7 @@ The low-level communication system of MW2.0. The system is implemented by the Co
 
 The Communication Module provides general purpose API in order to send/receive messages to other peers, the Communication Connector wrap the JGroups communication library in order to deliver messages in the AAL Space.
 
-
+<!--
 
 === Bundles ===
 {| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -494,7 +494,7 @@ The Communication Module provides general purpose API in order to send/receive m
 
 === Requirements ===
 See Requirements in the black-box description
-<!--
+
 === Features ===
 * Provide general purpose API in order to send messages.
 ** unicat channel
