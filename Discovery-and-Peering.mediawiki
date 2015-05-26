@@ -360,7 +360,7 @@ The operation for discovering new nodes or nodes that are going to leave the net
 
 * newPeerAdded(); //to announce to the AAL Space a new node
 * peerLost(); //to announce a node is going to leave the AAL Space
-<!--
+
 ==== Work Division ====
 
 CNR developed this artifact
@@ -368,7 +368,7 @@ CNR developed this artifact
 ==== Development Plan ====
 
 Please refer to the Committed development plan.
-
+<!--
 === Test cases ===
 We prepared and run a test plan that reports all the steps required in order to test the discovery. Examples of the tests are:
 * Creating an AAL Space
