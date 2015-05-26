@@ -362,7 +362,7 @@ The operation for discovering new nodes or nodes that are going to leave the net
 * peerLost(); //to announce a node is going to leave the AAL Space
 
 ==== Work Division ====
-
+<!--
 CNR developed this artifact
 
 ==== Development Plan ====
@@ -379,7 +379,7 @@ We prepared and run a test plan that reports all the steps required in order to 
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
 
 == D&P: Peering ==
-<!--
+
 === Blackbox Description ===
 To discover process poses some unique challenges for the discovery of resources in the AAL Spaces, this section will consider the challenges related to how to set-up the communication between nodes in order to optimize the message exchange.
 For this purpose it's is important to introduce the peering phase as one of the pillars for the middleware building block. 
