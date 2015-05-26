@@ -176,7 +176,7 @@ The peering phase is implemented by using one specific communication channel pro
 * Control channel : for control messages
 * Bus channel: for bus messages
 * '''Peering channel''': for peering message
-<!--
+
 == D&P: Discovery ==
 
 === Blackbox description ===
@@ -291,7 +291,7 @@ The role of the discovery is to:
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.core/ ''<maven-snapshots-middleware>''/mw.managers.aalspace.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.aalspace.osgi/ ''<maven-snapshots-middleware>''/mw.managers.aalspace.osgi]
 |}
-
+<!--
 === Design decisions & Specification ===
 
 The SLP protocol will be used in order to discover existing AAL Spaces, it will be adopted jSLP-OSGi implementation "a pure Java implementation of SLP, the Service Location Protocol, as specified in RFC 2608. The API is derived from RFC 2614  with some modifications. The  implementation runs on every Java2 VM, for instance, also on a J2ME CDC Profile. The footprint is less than 80 kBytes for the full version. The SLP Daemon (without stand-alone directory agent) makes jSLP-OSGi very feasible for small and embedded devices." [http://jslp.sourceforge.net/].
