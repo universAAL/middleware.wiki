@@ -1,6 +1,6 @@
 [[Home|Introduction]]
 
-[[Design Decisions from Consolidation|Design Decisions from Consolidation Process]]
+[[Design Decisions from Consolidation|Design Decisions]]
 
 [[Container Building Block|Container]]
 
