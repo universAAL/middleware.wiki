@@ -494,7 +494,7 @@ The Communication Module provides general purpose API in order to send/receive m
 
 === Requirements ===
 See Requirements in the black-box description
-
+<!--
 === Features ===
 * Provide general purpose API in order to send messages.
 ** unicat channel
@@ -520,7 +520,7 @@ We prepared and run a test plan that reports all the steps required in order to 
 * A peer leaves into an existing AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space
 * A Coordinator destroys an AAL Space and sends a forces the leave of all the peers joining the AAL Space. A new Coordinator takes creates a new AAL Space
-<!--
+
 == Development plan ==
 The development of the features, shown on the following table, will be based on a shared development plan.
 
