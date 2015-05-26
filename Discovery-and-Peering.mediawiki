@@ -411,7 +411,7 @@ We currently characterize the peering with all the issues concerning the followi
 
 The peering phase allows resources to share essential configurations useful for establish the communication among two ore more universAAL middleware instances. The peering can be compared to the Session Description Protocol (SDP) session planned during SIP-based communications. SDP is a format for describing streaming media and initialization parameters, it defines multimedia communication sessions for the purposes of session announcement, session invitation, and parameter negotiation. SDP does not deliver media itself but is used for negotiation between end points of media type, format, and all associated properties.
 More accurately the peering phase is characterized by the implementation choices marked with red circle reported in the figure below.
-
+<!--
 [[https://raw.githubusercontent.com/wiki/universAAL/middleware/Peering_choices.png|200px|thumb|right|Service Discovery features for peering phase]]
 
 
@@ -459,7 +459,7 @@ We have prepared and run a test plan that reports all the steps required in orde
 
 ==== Black-box description ====
 The low-level communication system of MW2.0. The system is implemented by the Communication Module (Module Layer) and by the Communication Connector (Connector Layer). The next figure shows the layers of MW2.0 involved:
-<!--
+
 [[https://raw.githubusercontent.com/wiki/universAAL/middleware/Communication.png|400px|center|Communication Channels]]
 
 The Communication Module provides general purpose API in order to send/receive messages to other peers, the Communication Connector wrap the JGroups communication library in order to deliver messages in the AAL Space.
