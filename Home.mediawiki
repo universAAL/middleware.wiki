@@ -3,17 +3,17 @@
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Middleware''
 |-
-|  OSGi Composite bundle
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.composite/x.y.0/composite
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
 | http://forge.universaal.org/gf/project/middleware/
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GIT Root Repository
-| https://github.com/universAAL/middleware
+| http://github.com/universAAL/middleware
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| https://github.com/universAAL/middleware/wiki
+| http://github.com/universAAL/middleware/wiki
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
 | http://forge.universaal.org/gf/project/middleware/tracker/
