@@ -2,12 +2,12 @@
 
 [[Design Decisions from Consolidation|Design Decisions]]
 
-[[Container Building Block|Container]]
+[[Container|Container]]
 
 [[Discovery and Peering|Discovery and Peering]]
 
-[[Communication Building Block|Communication]]
+[[Communication|Communication]]
 
-[[Data Representation Building Block|Data Representation]]
+[[Data Representation|Data Representation]]
 
-[[Reliability Building Block|Reliability]]
+[[Reliability|Reliability]]
