@@ -9,8 +9,8 @@
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
 | http://forge.universaal.org/gf/project/middleware/
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
-| http://forge.universaal.org/svn/middleware/
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GIT Root Repository
+| http://github.com/universAAL/middleware
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
 | http://forge.universaal.org/wiki/Home
