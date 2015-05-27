@@ -77,11 +77,11 @@ The black circled items are associated to the Discovery phase:
 
 This section provides a description of some existing protocols (or protocol stacks) able to answer to the Discovering and Peering challenges. Actually only a subset of the existing discovery protocols has been analyzed:
 
-*[[Discovery:-SLP|SLP - Bonjour]]
-*[[Discovery:-SDP|SDP - Bluetooth]]
-*[[Discovery:-SSDP|SSDP - UPnP]]
-*[[Discovery:-WS-Discovery|WS - Discovery]]
-*[[Discovery:-Salutation|Salutation]]
+*[[Discovery-protocol-SLP|SLP - Bonjour]]
+*[[Discovery-protocol-SDP|SDP - Bluetooth]]
+*[[Discovery-protocol-SSDP|SSDP - UPnP]]
+*[[Discovery-protocol-WS-Discovery|WS - Discovery]]
+*[[Discovery-protocol-Salutation|Salutation]]
 
 Next table briefly compares the protocol features by exploiting the implementation choices reported in the previous figure.
 
