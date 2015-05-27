@@ -177,7 +177,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.api.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.connectors.api.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.connectors.api.core/]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.api.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.connectors.api.osgi/]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.connectors.api.core &lt;git&gt;/middleware/trunk/middleware.core/mw.connectors.api.core/]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.api.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.connectors.api.osgi/]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.api.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.api.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.api.osgi]
@@ -203,7 +203,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.discovery.slp.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.connectors.discovery.slp.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core/]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.discovery.slp.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi/]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.connectors.discovery.slp.core &lt;git&gt;/middleware/trunk/middleware.core/mw.connectors.discovery.slp.core/]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.discovery.slp.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.connectors.discovery.slp.osgi/]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.discovery.slp.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.discovery.slp.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.discovery.slp.osgi]
@@ -230,7 +230,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.modules.aalspace.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.modules.aalspace.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.modules.aalspace.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.modules.aalspace.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.modules.aalspace.core &lt;git&gt;/middleware/trunk/middleware.core/mw.modules.aalspace.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.modules.aalspace.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.modules.aalspace.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.aalspace.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.aalspace.osgi]
@@ -257,7 +257,7 @@ The role of the discovery is to:
 | scan-composite:mvn:org.universAAL.middleware/mw.managers.aalspace.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.managers.aalspace.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.managers.aalspace.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.managers.aalspace.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.managers.aalspace.core &lt;git&gt;/middleware/trunk/middleware.core/mw.managers.aalspace.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.managers.aalspace.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.managers.aalspace.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.managers.aalspace.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.aalspace.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.managers.mw.managers.aalspace.osgi]
@@ -354,7 +354,7 @@ We currently characterize the peering with all the issues concerning the followi
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.communication.jgroups.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.connectors.communication.jgroups.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.communication.jgroups.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.connectors.communication.jgroups.core &lt;git&gt;/middleware/trunk/middleware.core/mw.connectors.communication.jgroups.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.communication.jgroups.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.connectors.communication.jgroups.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.communication.jgroups.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.connectors.communication.jgroups.osgi]
@@ -426,7 +426,7 @@ The Communication Module provides general purpose API in order to send/receive m
 | scan-composite:mvn:org.universAAL.middleware/mw.modules.communication.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.modules.communication.core &lt;svn&gt;/middleware/trunk/middleware.core/mw.modules.communication.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.modules.communication.osgi &lt;svn&gt;/middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.modules.communication.core &lt;git&gt;/middleware/trunk/middleware.core/mw.modules.communication.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.modules.communication.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.osgi]

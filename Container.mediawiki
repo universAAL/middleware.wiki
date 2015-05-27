@@ -246,7 +246,7 @@ A set of container-independent interfaces and basic functionalities of the conta
 | scan-composite:mvn:org.universAAL.middleware/mw.container.xfaces.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.xfaces.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.container.xfaces.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.xfaces.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.xfaces.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.container.xfaces.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.xfaces.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.xfaces.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.xfaces.osgi]
@@ -301,7 +301,7 @@ Implementation of container-specific functionalities of the interfaces provided 
 | scan-composite:mvn:org.universAAL.middleware/mw.container.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.osgi''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.container.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.osgi''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.container.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.osgi''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.osgi]
@@ -346,7 +346,7 @@ Implementation of container-specific functionalities of the interfaces provided 
 | org.universAAL.middleware / mw.container.junit
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.junit''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.container.junit]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.junit''&lt;git&gt;''/middleware/trunk/middleware.core/mw.container.junit]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.junit''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.junit]
@@ -410,7 +410,7 @@ Figure below reports the flow for the service life-cycle.
 | scan-composite:mvn:org.universAAL.middleware/mw.managers.deploy.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.managers.deploy.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.managers.deploy.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.managers.deploy.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.managers.deploy.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.managers.deploy.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.managers.deploy.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.core/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.osgi]
@@ -436,7 +436,7 @@ Figure below reports the flow for the service life-cycle.
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.deploy.karaf.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.deploy.karaf.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.deploy.karaf.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi]
@@ -503,7 +503,7 @@ A set of universAAL shell commands in order to debug and check the status of the
 | scan-composite:mvn:org.universAAL.middleware/mw.karaf.shell.universAAL.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.karaf.shell.universAAL.osgi''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.karaf.shell.universAAL.osgi''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
 |-
 | Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi]

@@ -43,7 +43,7 @@ See building block Black-box description
 | scan-composite:mvn:org.universAAL.middleware/mw.bus.model.osgi/'''x.y'''.0/composite
 |-
 |  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.bus.model.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.bus.model.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.bus.model.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.bus.model.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.bus.model.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.bus.model.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.bus.model.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.bus.model.osgi]
 |-
 |  Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.model.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.model.osgi]
@@ -120,7 +120,7 @@ The role of the Control Broker is twofold. First it manages the messages used in
 | scan-composite:mvn:org.universAAL.middleware/mw.brokers.control.osgi/'''x.y'''.0/composite
 |-
 |  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.brokers.control.core ''&lt;svn&gt;'' /middleware/trunk/middleware.core/mw.brokers.control.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.brokers.control.osgi ''&lt;svn&gt;'' /middleware/trunk/middleware.osgi/mw.brokers.control.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.brokers.control.core ''&lt;git&gt;'' /middleware/trunk/middleware.core/mw.brokers.control.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.brokers.control.osgi ''&lt;git&gt;'' /middleware/trunk/middleware.osgi/mw.brokers.control.osgi]
 |-
 |  Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.brokers.control.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.brokers.control.osgi]

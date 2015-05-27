@@ -50,7 +50,7 @@ This artefact defines a unified model for representing data and, thus, provides 
 | scan-composite:mvn:org.universAAL.middleware/mw.data.representation.osgi/'''x.y'''.0/composite
 |-
 |  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.representation.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.data.representation.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.representation.osgi''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.data.representation.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.representation.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.data.representation.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.representation.osgi''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.data.representation.osgi]
 |-
 |  Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.representation.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.representation.osgi]
@@ -294,7 +294,7 @@ This artefact is responsible for (de-)serializing the content of messages exchan
 | scan-composite:mvn:org.universAAL.middleware/mw.data.serialization.osgi/'''x.y'''.0/composite
 |-
 |  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.serialization.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.data.serialization.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.serialization.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.data.serialization.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.serialization.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.data.serialization.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.serialization.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.data.serialization.osgi]
 |-
 |  Continuous Integration
 | [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.serialization.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.serialization.osgi]
