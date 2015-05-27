@@ -98,19 +98,19 @@ The main components for the diagnosis infrastructure for universAAL are as follo
 #Failure Notifier: is the component that typically gathers fault reports and publishes the diagnosis decisions
 
 ==== Bundles ====
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: '' Failure Diagnosis Module in universAAL ''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+|  GIT Address
 | http://forge.universaal.org/svn/uaal_context/trunk/ctxt.reliability.reasoner
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | http://depot.universaal.org/hudson/job/context/javadoc/
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design Diagrams
+|  Design Diagrams
 | 
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference Documentation
+|  Reference Documentation
 |
 |-
 |}
@@ -168,23 +168,23 @@ From the time and value perspective
 ===== Hardware Faults =====
 The Hardware faults that can be presented in the following user cases of the fault containment regions are:
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | Node
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |A single node shares processor, memory, power supply. Single physical fault will affect other software components
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |•Omission failure: a node can stop sending or receiving signals (messages) to or form the physical channels. This failure mode appears as a late timing failure mode from our [1st level failure modes]. 
 
 •Babbling idiot: a node can send untimely messages to the channel. This failure mode is also a late timing failure mode
@@ -192,23 +192,23 @@ The Hardware faults that can be presented in the following user cases of the fau
 
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | Communication channel
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Physical fault of the communication channel will lead to communication breakdown of the nodes that are connected through the channel. The value failure is not considered here as the error correcting codes are able to deal with the value failure. It is also assumed that the channel itself cannot create messages by itself.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |Crash failure: a physical communication channel may not produce any output and this failure can remain undetected by the correct FCRs
 |}
 
@@ -217,36 +217,36 @@ The Hardware faults that can be presented in the following user cases of the fau
 ===== Software Faults =====
 The Software faults that can be presented in the following user cases of the fault containment regions are:
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | Operating System (OS)
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |An OS failure renders an entire node unusable because applications depend on core OS services for memory allocation, process management and I/O.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |The failure modes for OS require a deeper understanding of the structure of the OS and are kept for future development. 
 |}
 (*)OS is out of scope for this diagnosis implementation
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | Middleware
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |As middleware acts a broker between the hardware and application software, failure to this will lead to total system failure
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 |•Input from AAL Space managers
 •Input from AAL Space applications
 
@@ -254,16 +254,16 @@ The Software faults that can be presented in the following user cases of the fau
 
 •Packages and messages from components (Input from layers above)
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 |•Context event for context manager
 •Service invoke for the service manager
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | Provides two types of connection points
 •Connection points between instances of middleware
 •Connection points between the local components of the node and the system
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |•Omission failure: a middleware can send or receive messages or packages to or from the layers above and below. This includes a scenario where a piece of middleware is not delivering the required package to other piece of middleware. This failure mode is already handled by the current uPnP connectors
 •Crash failure: a piece of middleware can omit its output for all subsequent input until it is restarted again. A suitable scenario for it is as follows. A new uPnP device has joined the middleware bus. If the middleware fails to produce the context event related to the joining of the new device to context bus and it requires that the middleware has to be restarted, then this scenario falls into a crash failure.
  
@@ -271,20 +271,20 @@ The Software faults that can be presented in the following user cases of the fau
 |}
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | I/O Drivers
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Failure to I/O drivers will lead an I/O device not able to work as an I/O driver controls devices and maintain the data acquisition and visualization.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | •Provides an interface for hardware like printers, video adapters, sound cards, network cards, digital cameras etc.
 
 •For hardware: 
@@ -298,53 +298,53 @@ a.Allowing the operating system direct access to hardware resources
 b.Implementing only primitives
 c.Implementing an interface for non-driver software
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |This FCR is related to the failure modes of OS which leads to check if it is in our scope of work or not 
 |}
 (*)Solely dependent on the application and/or specific implementation.
 
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | Application components
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Failure to one application component is contained within that component
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | Application dependent
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 | *
 |}
 (*)Solely dependent on the application and/or specific implementation.
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | AAL Space Gateway
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Failure to an AAL Space gateway leads to intra and inter-AAL Space bridging mechanism failure and failure to one gateway is contained within it
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 |•Incoming request from a remote user (includes another AAL Space)to start and or publish its service and or service request
 •Message from output bus
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 |•Authenticated or denied request to the remote user (includes another AAL Space) and or service provider
 •A communication channel between the remote user (AAL Space) and the current AAL Space
 
 •Message to input bus
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 |•Manages the activities among the Space Federation (intra-AAL Space) or inside the same space (inter-AAL Space)
 •Acts as an IO handler within an AAL Space
 
@@ -355,7 +355,7 @@ c.Implementing an interface for non-driver software
 
 •Log the AAL Space activities. 
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |•Omission failure: An example scenario for this Omission failure is as follows. A remote device tries to connect to the AAL Space through the AAL Space Gateway.  The gateway is not responding to the incoming request for the remote device to join the AAL Space. Another scenario would be if the gateway is omitting the messages that it received from the AAL Space output bus and it should pass those messages to the remote user (includes another AAL Space)
 •Babbling idiot: an example scenario for this Babbling Idiot failure is as follows. The faulty AAL Space Gateway is constantly sending high priority messages to the AAL Space (specifically in the buses(Input bus))
 
@@ -364,49 +364,49 @@ c.Implementing an interface for non-driver software
 |}
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | Connectors (of ACL)
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Protocol specific
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 | *
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | Application dependent
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 | *
 |} 
 (*)Solely dependent on the application and/or specific implementation.
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | ACL (Abstract Connection Layer)
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Failure to ACL leads to breakdown of connectivity among the instances of the middleware
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 |Registration message from SodaPopPeer
 Listener request from PeerDiscoveryListener
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 |Registration message of the P2PConnector to the underlying Hosting OSGI Framework
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | •Peer-discovery
 •Creating proxies of remote implementations of SodaPopPeer
 
 •Forwarding calls made to SodaPopPeer proxies to the real implementations of it on the side of remote peers.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |•Fail stop failure
 •Value failure: an ACL maintains a queue for the incoming request for the registration message from the SodaPopPeer. If the ACL fails to produce the correct registration message for the underlying OSGI framework, a value failure occurs. 
 
@@ -415,20 +415,20 @@ Listener request from PeerDiscoveryListener
 
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | SODAPOP layer
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Failure to SODAPOP layer leads to disconnection between ACL and AAL specific layer 
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 |Incoming calls from ACL to bind a peer
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 |Communication between the peers using the buses
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | •Finds peers by PeerDiscoveryListener interface
 •Peers access middleware by SodaPopPeer interface
 
@@ -436,7 +436,7 @@ Listener request from PeerDiscoveryListener
 
 •Serialize and deserialize messages by MessageContentSerializer interface
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |•Timing failure: untimely (de-)serialization of messages; create the communication between the peers when one of them has already been absent
 •Omission failure: the sender (receiver) SODAPOP layer fails to send(receive) the message
 
@@ -444,24 +444,24 @@ Listener request from PeerDiscoveryListener
 |}
 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | FCR
 ! align="left" bgcolor="#DDDDDD" | Virtual Communication Bus (Context, Service, UI)
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Rationale
+|  Rationale
 |Failure to the logical bus leads to cease of communication messages as the buses are the Connection Points towards AAL Specific layer
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Input
+|  Input
 |(De-)registration messages
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Output
+|  Output
 |Messages defined by BusStrategy abstract class
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Service
+|  Service
 | Management of the message queue
 Propagate messages
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | Failure Modes
+|  Failure Modes
 |•Value message failure: transmitted message do not comply with the interface specification
 •Timing message failure: unspecified instance of message in time domain
 |}
@@ -496,19 +496,19 @@ The first phase is responsible for detecting anomalies within a system, a pre-kn
 Because of its importance in fault tolerance operation, an Error detection framework has been created, the framework is based on classifying the exchanged messages within the network of the distributed system according to its specifications in time and value.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Error Detection Unit''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+|  GIT Address
 | http://forge.universaal.org/svn/uaal_context/trunk/ctxt.error.detection.unit
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | 
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design Diagrams
+|  Design Diagrams
 | [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Physical_distribution_of_EDU.png Physical Distribution of EDU], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Conceptual_model_of_EDU.png Conceptual Model of EDU], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Data_structure_in_EDU.png Data Structure in EDU], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Event_list_calendar.png Event List Calendar]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference Documentation
+|  Reference Documentation
 |
 |-
 |}
@@ -533,7 +533,7 @@ In addition to the general purposes fault detection methods, EDU has been built 
 ==== Message classification concept ====
 The principle of Error detection by using message classification is introduced for the first by (Jones Kopetz) in Dependable System of Systems conceptual model (DSoS). The conceptual model of DSoS classifies the messages as shown in the next table . Before sending a message from one node to another one within the same network, code protective bits should be added to the message (e.g. CRC bits), then the output assertion on the sending node should verify the message. The message is classified as checked if it passed the output assertion. To be permitted the message has to pass the input assertion check of the destination node. The syntactic check should be done on the message by checking the codes bits to make sure that the message is still valid and has not been truncated. After that, the message should be checked against its receiving time and semantic to see whether the message is timely and correct therefore can be used further, otherwise the message will not be used.
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Attribute
 ! align="left" bgcolor="#DDDDDD" | Explanation
 ! align="left" bgcolor="#DDDDDD" | Antonym
@@ -657,19 +657,19 @@ The framework includes the following:
 * Fault Injection: The system must be tested under software fault injection to deal with safety and reliability issues. Several experiments must be implemented under different fault injection scenarios.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: '' Testing Module of systems fault-tolerant using Fault Injection Framework ''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+|  GIT Address
 | http://forge.universaal.org/svn/support/trunk/reliability/Fault%20Injection%20Framework
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | 
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design Diagrams
+|  Design Diagrams
 | [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/8.png Sending Algorithm], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/9.png Receiving Algorithm], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/11.png Framework Launch script], [http://forge.universaal.org/mediawiki/images/thumb/9/9e/12.png/400px-12.png Server Script], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/13.png Node Side Script]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference Documentation
+|  Reference Documentation
 | http://forge.universaal.org/wiki/support:RD_Fault_Injection
 |-
 |}
@@ -943,19 +943,19 @@ uAAL environment contains large variety of embedded devices that need to communi
 According to the mentioned facts above , dealing with AAL environments mean dealing with different scenarios with different technical requirements regarding real-time communication. Consequently, different communication networks, protocols, and services could be used to cover all of these requirements. Here, TTEthernet comes to reduce the gab and combine the networks with different criticality into one network. Time-triggered services inspired by Time-Triggered Protocol <ref> The time-triggered architecture. Kopetz, H., and Bauer, G. s.l. : IEEE Special Issue on Modeling and Design of Embedded., 2003.</ref> with Ethernet flavor and standard IEEE 802.3 Ethernet protocol are combined in one Ethernet network. Time-triggered services provide temporal firewall, i.e. no message will be transmitted or received at wrong time, and thus, this issue will facilitate the use of fault tolerance techniques to add more reliability to the services.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: '' Time Triggered Ethernet Extension Module  ''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+|  GIT Address
 | http://forge.universaal.org/svn/support/trunk/reliability/TTE%20Extension
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | 
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design Diagrams
+|  Design Diagrams
 | [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Tt7.png TTEMessageAction()], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Tt8.png processBusMessage()], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Tt9.png  TT-Messages transmutation native method], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Tt10.png TTEListener package], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Tt11.png nativeTTEMsgListening], [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Tt13.png nativeTTEMsgFetching]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference Documentation
+|  Reference Documentation
 |
 |-
 |}
@@ -1150,19 +1150,19 @@ There are two functions of redundancy to prevent performance failure from exceed
 *Passive redundancy: Performance decline is commonly connected to this passive redundancy; it provides simple features while maintaining the basic functionality by excessing capability to reduce the impact of component failures
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: '' Fault Tolerance (Replication) Module  ''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.reliability.redunduncy HW Redundancy(TMR)], [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.reliability.EventDuplication Event Duplication]
+|  GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.reliability.redunduncy HW Redundancy(TMR)], [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.reliability.EventDuplication Event Duplication]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | 
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design Diagrams
+|  Design Diagrams
 | [http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/EventDuplication.png HW Redundancy(TMR)],[http://forge.universaal.org/wiki/https://raw.githubusercontent.com/wiki/universAAL/middleware/Redundancy.png Event Duplication]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference Documentation
+|  Reference Documentation
 |
 |-
 |}
@@ -1213,29 +1213,29 @@ The implementation plan of the proposed infrastructure is summarized in the foll
 ! align="left" bgcolor="#DDDDDD" | Contribution
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36 
+|  M36 
 | Generic fault tolerant improvements 
 | Improve handling of communication, device and application failures. 
 | USIG
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Diagnostics 
 | Specify info needed for diagnosing the origin of problems and the mechanism to share this info as context, define appropriate diagnostic rules using this contextual info, and specify actions how to react in each case. 
 | USIG
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27 
+|  M27 
 | Integrate Time Triggered Ethernet to achieve a Reliable ACL
 | Time Triggered Ethernet will provide a global time that insures the reliable communication between different Abstract Communication Layers.
 | USIG
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Redundancy & voting of bus members
 | To increase reliability, it must be possible to deploy the critical platform and application artefacts on several nodes.
 | USIG
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 

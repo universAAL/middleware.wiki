@@ -18,7 +18,7 @@
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Middleware''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.composite/x.y.0/composite
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home

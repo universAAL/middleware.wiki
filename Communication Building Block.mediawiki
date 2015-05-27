@@ -54,29 +54,29 @@ This building block consists of two main components:
 See building block Black-box description
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Bus Model''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.middleware / mw.bus.model {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.bus.model.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.model.core ''<svn>''/middleware/trunk/middleware.core/mw.bus.model.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.model.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.bus.model.osgi]
+|  GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.bus.model.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.bus.model.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.bus.model.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.bus.model.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.core ''<ci-middleware>''/org.universAAL.middleware$mw.bus.model.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.bus.model.osgi]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.model.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.model.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.model.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.bus.model.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.model.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.bus.model.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.core/ ''<maven-release-middleware>''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.osgi/ ''<maven-release-middleware>''/mw.bus.model.osgi]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.core/ ''&lt;maven-release-middleware&gt;''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.osgi/ ''&lt;maven-release-middleware&gt;''/mw.bus.model.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.core/ ''<maven-snapshots-middleware>''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.osgi/ ''<maven-snapshots-middleware>''/mw.bus.model.osgi]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.model.osgi]
 |}
 
 === Requirements ===
@@ -140,29 +140,29 @@ The main artefact determined to in the Middleware expert group is the "Sodapop e
 ! align="left" bgcolor="#DDDDDD" | Contributors
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+|  M18
 | Upgrade to the new ACL
 | To be compliant with changes in Discovery & Peering
 | CNR-ISTI, Fh-IGD
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+|  M18
 | Bus & messaging cleanup
 | Clean up certain historical traces of the original spec of Sodapop that were not used in PERSONA and are not planned to be used in universAAL either, but are causing confusion in understanding the design.
 | CNR-ISTI, Fh-IGD, ProSyst
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Redundancy & voting of bus members
 | To increase reliability, it must be possible to deploy the critical platform and application artefacts on several nodes. This will affect the modelling of bus members but also needs handling of the different redundancy models.
 | CNR-ISTI, Fh-IGD, USiegen
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
+|  see [http://forge.universaal.org/wiki/Reliability Building Block#Committed_Development_Plan Reliability]
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Security-related enhancements
 | Apart from detachment of the current encryption logic and delegating it to Discovery & Peering, here the modelling of bus members must be enhanced to carry the granted permission.
 | CNR-ISTI, Fh-IGD
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |}
 
 === Test cases ===
@@ -173,29 +173,29 @@ Bus Model mainly defines some basic classes and interfaces to be used by concret
 The role of the Control Broker is twofold. First it manages the messages used in order to request the installation/un-installation of uAAL into the AAL Space, second it separates the Manager layer (for example the DeployManager and AALSpaceManager) from the Module layer.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Control Broker Core''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.middleware / mw.brokers.control {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.brokers.control.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.brokers.control.core ''<svn>'' /middleware/trunk/middleware.core/mw.brokers.control.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.brokers.control.osgi ''<svn>'' /middleware/trunk/middleware.osgi/mw.brokers.control.osgi]
+|  GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.brokers.control.core ''&lt;svn&gt;'' /middleware/trunk/middleware.core/mw.brokers.control.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.brokers.control.osgi ''&lt;svn&gt;'' /middleware/trunk/middleware.osgi/mw.brokers.control.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.core ''<ci-middleware>''/org.universAAL.middleware$mw.brokers.control.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.brokers.control.osgi]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.brokers.control.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.brokers.control.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.brokers.control.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.brokers.control.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.brokers.control.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.brokers.control.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.core/ ''<maven-release-middleware>''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.osgi/ ''<maven-release-middleware>''/mw.brokers.control.osgi]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.core/ ''&lt;maven-release-middleware&gt;''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.osgi/ ''&lt;maven-release-middleware&gt;''/mw.brokers.control.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.core/ ''<maven-snapshots-middleware>''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.osgi/ ''<maven-snapshots-middleware>''/mw.brokers.control.osgi]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.brokers.control.osgi]
 |}
 
 === Requirements ===

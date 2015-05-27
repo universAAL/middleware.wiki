@@ -60,31 +60,31 @@ When choosing OWL for modeling the data, the obvious choice for representation i
 This artefact defines a unified model for representing data and, thus, provides the foundation for interoperability between components of and across different loadable nodes. This artefact does not describe ''what'' data should be handled, rather it gives a general way ''how'' to represent data so that it is possible to save, transmit and transform any semantic information that is shared within the system. The existence of a unified model enables the realization of brokerage mechanisms regardless of the content represented.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Data Representation''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.middleware / mw.data.representation {.core/.osgi} 
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.data.representation.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.data.representation.core ''<svn>''/middleware/trunk/middleware.core/mw.data.representation.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.data.representation.osgi''<svn>''/middleware/trunk/middleware.osgi/mw.data.representation.osgi]
+|  GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.representation.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.data.representation.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.representation.osgi''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.data.representation.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.core ''<ci-middleware>''/org.universAAL.middleware$mw.data.representation.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.data.representation.osgi]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.representation.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.representation.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.data.representation.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.data.representation.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.data.representation.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.data.representation.osgi/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.data.representation.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.data.representation.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.data.representation.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.data.representation.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.representation.core/ ''<maven-release-middleware>''/mw.data.representation.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.representation.osgi/ ''<maven-release-middleware>''/mw.data.representation.osgi]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.representation.core/ ''&lt;maven-release-middleware&gt;''/mw.data.representation.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.representation.osgi/ ''&lt;maven-release-middleware&gt;''/mw.data.representation.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.representation.core/ ''<maven-snapshots-middleware>''/mw.data.representation.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.representation.osgi/ ''<maven-snapshots-middleware>''/mw.data.representation.osgi]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.representation.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.representation.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.representation.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.representation.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Example
+|  Example
 | [[Data Representation Example - ContextEvent from Lighting Sample | ContextEvent from Lighting Sample]]
 |}
 
@@ -263,23 +263,23 @@ These methods lay the cornerstone for ontological reasoning and will be used by 
 
 This artefact is configured through a properties file called '''org.universAAL.mw.data.representation.properties''' placed in '''service''' folder in the configuration folder. 
 
-{| class="uaal_config" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Property
 ! align="left" bgcolor="#DDDDDD" | Unit
 ! align="left" bgcolor="#DDDDDD" | Default
 ! align="left" bgcolor="#DDDDDD" | Value
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | org. universAAL. middleware. peer.member_of
+|  org. universAAL. middleware. peer.member_of
 |String
 |urn: org. universAAL. aal_space: test_environment
 |A URI identifying the AAL Space to which this instance of middleware belongs.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | org. universAAL. middleware. peer. is_coordinator
+|  org. universAAL. middleware. peer. is_coordinator
 |Boolean
 |true
 |If set to ''true'', then buses that need a coordinator instance are recommended to make the instance on this node to the coordinator. Only one instance per AAL Space is allowed to have this prop set.
 |-
-| class="uaal_config_highlight" bgcolor="#EEEEEE" | org. universAAL. middleware. debugMode
+|  org. universAAL. middleware. debugMode
 |Boolean
 |false
 |If set to ''true'', then buses are recommended to produce more log messages as in production mode (when this flag is not set, we assume production mode).
@@ -314,55 +314,55 @@ These goals have led to the following concrete modifications and improvements:
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23
+|  M23
 | Separation of bundles 
 | The middleware contains some variables and concepts that are specific for a certain bus (e.g. the bus' name). This information is externalized to the respective bus. 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23 
+|  M23 
 | Re-structure Restrictions
 | For standard conformance, there should be only one class for each restriction. A helper class should ease the handling of multiple single restrictions and perform a sanity check (MergedRestriction). Use xsd standard for defining min/max value.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23
+|  M23
 | Reduce the use of Java Reflection 
 | Omit all static methods and also avoid using Java reflection (e.g., to facilitate writing a c++ version of the middleware). Use the factory design pattern for creating instances.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23 
+|  M23 
 | Ontological information of a class 
 | Separate the ontological information of a class from the actual functionality to allow the setting of new feature (e.g. set equivalent clases) and to allow for ontology management. 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23 
+|  M23 
 | Definition of ontologies 
 | Capture all information about an ontology instead of just single ontological classes. Provide descriptive information about the whole ontology. 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23 
+|  M23 
 | Ontology Management 
 | Provide methods to manage the installed set of ontologies (register, query, ..) 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23 
+|  M23 
 | Security 
 | Only the component that created an ontology should have the permission to make modifications to it. 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23
+|  M23
 | Extraction of ontologies 
 | Query and serialize and ontology. 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23
+|  M23
 | Load ontologies 
 | Add an ontology from its representation as turtle serialisation. 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | open
+|  open
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M25
+|  M25
 | Multiple inheritance
 | Allow for multiple inheritance of RDF/OWL classes; allow for adding subclass relationships at runtime.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
@@ -379,31 +379,31 @@ Tests are implemented as unit tests and integration tests, e.g.:
 This artefact is responsible for (de-)serializing the content of messages exchanged between instances of the buses. This artefact is normally not called directly from components outside the middleware.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Data Serialization''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.middleware / mw.data.serialization {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.data.serialization.osgi/'''x.y'''.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.data.serialization.core ''<svn>''/middleware/trunk/middleware.core/mw.data.serialization.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.data.serialization.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.data.serialization.osgi]
+|  GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.serialization.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.data.serialization.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.serialization.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.data.serialization.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.core ''<ci-middleware>''/org.universAAL.middleware$mw.data.serialization.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.data.serialization.osgi]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.serialization.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.serialization.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.data.serialization.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.data.serialization.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.data.serialization.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.data.serialization.osgi/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.data.serialization.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.data.serialization.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.data.serialization.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.data.serialization.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.serialization.core/ ''<maven-release-middleware>''/mw.data.serialization.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.serialization.osgi/ ''<maven-release-middleware>''/mw.data.serialization.osgi]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.serialization.core/ ''&lt;maven-release-middleware&gt;''/mw.data.serialization.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.serialization.osgi/ ''&lt;maven-release-middleware&gt;''/mw.data.serialization.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.serialization.core/ ''<maven-snapshots-middleware>''/mw.data.serialization.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.serialization.osgi/ ''<maven-snapshots-middleware>''/mw.data.serialization.osgi]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.serialization.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.serialization.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.serialization.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.serialization.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Example
+|  Example
 | [[Data Representation Example - ContextEvent from Lighting Sample | ContextEvent from Lighting Sample]]
 |}
 
@@ -442,20 +442,20 @@ Originally, no improvements were planned; only support activities for the improv
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M23
+|  M23
 | Ontologies
 | Serialization of ontologies to turtle format.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M25
+|  M25
 | Specialization of RDF classes
 | Allow specialization also for RDF classes, not only OWL classes.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Multiple root resources
 | Deserialize multiple root resources and return the one with a given URI.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 

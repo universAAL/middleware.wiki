@@ -262,20 +262,20 @@ A set of container-independent interfaces and basic functionalities of the conta
 | OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.container.xfaces.osgi/'''x.y'''.0/composite
 |-
-| SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.container.xfaces.core ''<svn>''/middleware/trunk/middleware.core/mw.container.xfaces.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi]
+| GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.xfaces.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.container.xfaces.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.xfaces.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.core ''<ci-middleware>''/org.universAAL.middleware$mw.container.xfaces.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.osgi ''<ci-middleware>''/org.universAAL.middleware$mw.container.xfaces.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.xfaces.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.xfaces.osgi]
 |-
 | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.xfaces.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.container.xfaces.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html]
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.xfaces.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.container.xfaces.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.core/ ''<maven-release-middleware>''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.osgi/ ''<maven-release-middleware>''/mw.container.xfaces.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.core/ ''&lt;maven-release-middleware&gt;''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.osgi/ ''&lt;maven-release-middleware&gt;''/mw.container.xfaces.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.core/ ''<maven-snapshots-middleware>''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.osgi/ ''<maven-snapshots-middleware>''/mw.container.xfaces.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.xfaces.osgi]
 |}
 
 Please note that, although this module is independent of a specific container, there exists an OSGi version of it. The OSGi addition to the core, however, is empty and is only there to provide naming consistency with the other modules.
@@ -320,20 +320,20 @@ Implementation of container-specific functionalities of the interfaces provided 
 | OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.container.osgi/'''x.y'''.0/composite
 |-
-| SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.container.osgi''<svn>''/middleware/trunk/middleware.osgi/mw.container.osgi]
+| GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.osgi''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.container.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.osgi''<ci-middleware>''/org.universAAL.middleware$mw.container.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.osgi''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.osgi]
 |-
 | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.container.osgi/apidocs/index.html]
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.container.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.osgi/ ''<maven-release-middleware>''/mw.container.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.osgi/ ''&lt;maven-release-middleware&gt;''/mw.container.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.osgi/ ''<maven-snapshots-middleware>''/mw.container.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.osgi]
 |}
 
 Please note, that this module is an OSGi-specific implementation of the container, so there does not exist a ''core'' part of it (instead it implements the interfaces defined in container.xfaces).
@@ -368,20 +368,20 @@ Implementation of container-specific functionalities of the interfaces provided 
 | Maven artefact
 | org.universAAL.middleware / mw.container.junit
 |-
-| SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.container.junit''<svn>''/middleware/trunk/middleware.core/mw.container.junit]
+| GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.junit''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.container.junit]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.junit''<ci-middleware>''/org.universAAL.middleware$mw.container.junit]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.junit''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.junit]
 |-
 | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.junit/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.container.junit/apidocs/index.html]
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.junit/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.container.junit/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.junit/ ''<maven-release-middleware>''/mw.container.junit]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.junit/ ''&lt;maven-release-middleware&gt;''/mw.container.junit]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.junit/ ''<maven-snapshots-middleware>''/mw.container.junit]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.junit/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.junit]
 |}
 
 Note this is a library intended for testing, so dependencies to this component must be scoped as test, so it should only be used in testing environments or custom POJO applications.
@@ -435,20 +435,20 @@ Figure below reports the flow for the service life-cycle.
 | OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.managers.deploy.osgi/'''x.y'''.0/composite
 |-
-| SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.managers.deploy.core ''<svn>''/middleware/trunk/middleware.core/mw.managers.deploy.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi]
+| GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.managers.deploy.core ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.managers.deploy.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.managers.deploy.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.core/''<ci-middleware>''/org.universAAL.middleware$mw.managers.deploy.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.osgi/ ''<ci-middleware>''/org.universAAL.middleware$mw.managers.deploy.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.core/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.osgi]
 |-
 | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.deploy.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.managers.deploy.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html]
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.deploy.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.managers.deploy.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.core/ ''<maven-release-middleware>''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.osgi/ ''<maven-release-middleware>''/mw.managers.deploy.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.core/ ''&lt;maven-release-middleware&gt;''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.osgi/ ''&lt;maven-release-middleware&gt;''/mw.managers.deploy.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.core/ ''<maven-snapshots-middleware>''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.osgi/ ''<maven-snapshots-middleware>''/mw.managers.deploy.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.managers.deploy.osgi]
 |}
 
 
@@ -461,20 +461,20 @@ Figure below reports the flow for the service life-cycle.
 | OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.connectors.deploy.karaf.osgi/'''x.y'''.0/composite
 |-
-| SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi ''<svn>''/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi]
+| GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.deploy.karaf.osgi ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi/''<ci-middleware>''/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi]
 |-
 | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html]
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''<maven-release-middleware>''/mw.connectors.deploy.karaf.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''&lt;maven-release-middleware&gt;''/mw.connectors.deploy.karaf.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''<maven-snapshots-middleware>''/mw.connectors.deploy.karaf.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.connectors.deploy.karaf.osgi]
 |}
 
 === Requirements ===
@@ -533,20 +533,20 @@ A set of universAAL shell commands in order to debug and check the status of the
 | OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.karaf.shell.universAAL.osgi/'''x.y'''.0/composite
 |-
-| SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi''<svn>''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
+| GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.karaf.shell.universAAL.osgi''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi/''<ci-middleware>''/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi]
 |-
 | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html]
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html]
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''<maven-release-middleware>''/mw.karaf.shell.universAAL.osgi]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''&lt;maven-release-middleware&gt;''/mw.karaf.shell.universAAL.osgi]
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''<maven-snapshots-middleware>''/mw.karaf.shell.universAAL.osgi]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.karaf.shell.universAAL.osgi]
 |}
 
 === Requirements ===
