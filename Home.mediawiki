@@ -1,6 +1,6 @@
 == ID Card ==
 
-{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Middleware''
 |-
 |  OSGi Composite bundle
@@ -9,11 +9,11 @@
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
 | http://forge.universaal.org/gf/project/middleware/
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
-| http://forge.universaal.org/svn/middleware/
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GIT Root Repository
+| https://github.com/universAAL/middleware
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| http://forge.universaal.org/wiki/Home
+| https://github.com/universAAL/middleware/wiki
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
 | http://forge.universaal.org/gf/project/middleware/tracker/
