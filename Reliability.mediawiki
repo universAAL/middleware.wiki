@@ -1,23 +1,3 @@
-<span style="font-size: small">
-[[Design Decisions from Consolidation|<< prev]] 
-</span> <span style="font-size: medium"> | 
-[[Home|1]] 
-[[Design Decisions from Consolidation|2]] 
-[[Container Building Block|3]] 
-[[Discovery and Peering|4]] 
-[[Communication Building Block|5]] 
-[[Data Representation Building Block|6]]
-['''7'''] 
-| </span> <span style="font-size: small"> 
-'''next >>'''</span>
-
- 
-
-
-
-<font size="6">Reliability Building Block</font>
-
-
 == Blackbox Description ==
 
 To improve the reliability of systems using redundant subsystems is to support fault tolerance mechanisms that adapt to reliability changes of subsystems during the system’s life time. For instance, if the ability to recover from errors is exhausted for a particular replicated subsystem because too many permanent errors have accumulated (e.g., one replica of a Triple Modular Redundancy system has failed permanently), appropriate actions have to be taken to enhance the reliability (e.g., the migration of the replicated system functionality to a different IP core in a multi-core system). This is a requirement for enabling sustained operation of components, which is demanded for applications that require a non-stop operation throughout their entire lifetime. 
@@ -470,9 +450,6 @@ Propagate messages
 ==== Initial implementation from selected input projects ====
 There were no initial implementation from the input projects.
 
-==== Work division ====
-* USIEGEN
-
 ==== Implementation Plan ====
 In this section, an integrated detection and diagnosis framework is presented that can identify anomalies and find the most probable root cause of not only severe problems but even smaller degradations as well. Detecting an anomaly is based on monitoring uAAL component profile (see the following section on Error Detection Unit). Diagnosis is based on reports of previous fault cases by identifying and learning their characteristic impact on different performance indicators.
 
@@ -586,9 +563,6 @@ In order to realize the EDU, several assumptions and requirements should be take
 === Implementation ===
 ==== Initial implementation from selected input projects ====
 There were no initial implementation from the input projects.
-
-==== Work division ====
-* USIEGEN
 
 ==== Implementation Plan ====
 Before getting into the practical elements of the EDU and how these elements have been implemented, several design aspects might be clarified at first. One of the most important feature in EDU, is its ability to detect the errors in time domain, the error detection mechanism in time domain should be accurate enough to handle the timing errors in high resolution. Thus a high resolution time stamping and timer mechanisms need to be used. To cope with this issue, specific timing functions have been utilized from the OS (Linux OS in our case). Although this procedure might made the EDU a non-portable code, equivalent timing functions of other OS can be found and replace that of Linux.
@@ -737,14 +711,10 @@ This fault injection framework provides the starting point for the current devel
 The results that we get from the fault injection provide observation that builds up the symptom for diagnosis. The intermediate events between fault and symptoms are not always visible based on the symptoms behavior. So this symptom-event-fault chain will provide the path to diagnosis and the current diagnosis framework will handle these symptoms in such a way that the fault can be correctly classified and so the diagnostic measure for that specific fault can be realized in universAAL. This will also facilitate the use of situation reasoner to create, publish and consume the context event related to different faults. Future work includes the identification of the different fault scenarios, implementing different error detectors and implementing the diagnostics framework for universAAL.
 
 === Implementation ===
-
 In order to build the model that was presented before, a certain procedure must be followed. In this chapter the framework’s implementation procedure is presented including all the information about the required hardware and software construction. To be able to test and use the framework, UniversAAL-based cluster is built.
 
 ==== Initial implementation from selected input projects ====
 There were no initial implementation from the input projects.
-
-==== Work division ====
-* USIEGEN
 
 ==== Implementation Plan ====
 '''Setup an Emulation Environment on a Distributed Cluster:'''
@@ -1023,9 +993,6 @@ TTEthernet core together with the hardware drivers, an application-specific conf
 ==== Initial implementation from selected input projects ====
 There were no initial implementation from the input projects, where the need of such extension were driven from the leak of reliability and fault tolerance support in those projects. 
 
-==== Work division ====
-* USIEGEN
-
 ==== Implementation Model ====
 As depicted in the following figure, the model, used in this work, is constructed of 5 communication nodes, TTEthernet switch, Ethernet switch and server PC. The server has been used for generating the configuration files for the network and transferring these files to the corresponding communication nodes through Ethernet network by using Ethernet switch. Each communication node has been configured to have RT-Linux as a real time operating system. On the top of operating system two basic elements have been installed:
 # UniversAAL platform.
@@ -1189,9 +1156,6 @@ For the further enhancement of the Fault tolerance of components of the universA
 ==== Initial implementation from selected input projects ====
 There were no initial implementation from the input projects.
 
-==== Work division ====
-* USIEGEN
-
 ==== Implementation Plan ====
 
 *'''Redundancy with Event Duplication''': In the case of event duplication, there are two new interfaces that should be added to the nodes. The first one is the one responsible for duplicating each event leaving the node, An new event duplication Publisher that is inherited from the initial platform publisher is taking over the event and creating the replicas and send them to the context bus. The most important in this redundancy of events duplication is the duplication Subscriber implementation, the duplication voter uses the Result predefined class to determine the status of the received events by checking within a predefined time out the contents of the event for transient and operational faults, also checks for temporal behavior of the received events are deployed. 
@@ -1202,53 +1166,5 @@ There were no initial implementation from the input projects.
 
 [[https://raw.githubusercontent.com/wiki/universAAL/middleware/Redundancy.png|500px|center]]
 
-== Development plan ==
-
-The implementation plan of the proposed infrastructure is summarized in the following table with the reference to the related Building Block of each task.
-
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Task
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Contribution
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M36 
-| Generic fault tolerant improvements 
-| Improve handling of communication, device and application failures. 
-| USIG
-|  done
-|-
-|  M36
-| Diagnostics 
-| Specify info needed for diagnosing the origin of problems and the mechanism to share this info as context, define appropriate diagnostic rules using this contextual info, and specify actions how to react in each case. 
-| USIG
-|  done
-|-
-|  M27 
-| Integrate Time Triggered Ethernet to achieve a Reliable ACL
-| Time Triggered Ethernet will provide a global time that insures the reliable communication between different Abstract Communication Layers.
-| USIG
-|  done
-|-
-|  M33
-| Redundancy & voting of bus members
-| To increase reliability, it must be possible to deploy the critical platform and application artefacts on several nodes.
-| USIG
-|  done
-|-
-|}
-
 == References ==
 <references/>
-
-
-== Chapters ==
-
-* [[Home|Introduction to the Middleware Expert Group]]
-* [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
-* [[Container Building Block|Container]]
-* [[Discovery and Peering|Discovery and Peering]]
-* [[Communication Building Block|Communication]]
-* [[Data Representation Building Block|Data Representation]]
-* [[Reliability Building Block|Reliability]]

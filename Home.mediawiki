@@ -1,18 +1,3 @@
-<span style="font-size: small">
-<< prev 
-</span> <span style="font-size: medium"> | 
-['''1'''] 
-[[Design Decisions from Consolidation|2]] 
-[[Container Building Block|3]] 
-[[Discovery and Peering|4]] 
-[[Communication Building Block|5]] 
-[[Data Representation Building Block|6]]
-[[Reliability Building Block|7]]
-| </span> <span style="font-size: small"> 
-[[Design Decisions|next >>]]</span>
-
-# Introduction to the Middleware Expert Group
-
 == ID Card ==
 
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -84,14 +69,3 @@ Each of the following Building Block of this Expert Group contains a detailed li
 * '''RC7:''' ''Execution Environment and Component and Application Container for Heterogenic Devices and Operating Systems''. Looking at the concern "Compliance with standards and interoperability" it is clear that existing technologies should be reused, also including hardware. 
 * '''RC8:''' ''Shared Communication Infrastructure.'' Different device architectures and operating systems must be integrated in a common and shared infrastructure; also the communication protocols and technologies that one can use to bridge the communication gap between distributed hardware might be heterogenic. 
 * '''RC9:''' ''Reliability and Safety.'' The platform must provide reliable emergency services so that they are able to provide reliable support. Thus, the platform should be able to evaluate, ensure and constrain certain properties of services, so that a certain level of reliability can be ensured by the platform itself.
-
-== Chapters ==
-
-* [[Home|Introduction to the Middleware Expert Group]]
-* [[Design Decisions from Consolidation|General Design Decisions from Consolidation Process]]
-* [[Container Building Block|Container]]
-* [[Discovery and Peering|Discovery and Peering]]
-* [[Communication Building Block|Communication]]
-* [[Data Representation Building Block|Data Representation]]
-* [[Reliability Building Block|Reliability]]
-<!--* [[MW2.0 Building Block|Middleware 2.0]]-->
