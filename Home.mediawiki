@@ -13,7 +13,7 @@
 | http://github.com/universAAL/middleware
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| http://forge.universaal.org/wiki/Home
+| http://github.com/universAAL/middleware/wiki
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
 | http://forge.universaal.org/gf/project/middleware/tracker/
