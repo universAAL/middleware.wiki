@@ -283,7 +283,7 @@ Please note that, although this module is independent of a specific container, t
 ** provide functionality to listen to logged messages
 
 === Design decisions & specification ===
-The design of these interfaces is very much inspired by OSGi and PAX logging. Thus, we avoid repeating them here; a mapping between these functionalities and their OSGi counterpart can be found in the design decisions of the [http://forge.universaal.org/wiki/Container_Building_Block#Design_decisions_.26_specification_2 osgi container].
+The design of these interfaces is very much inspired by OSGi and PAX logging. Thus, we avoid repeating them here; a mapping between these functionalities and their OSGi counterpart can be found in the design decisions of the [[Container#Design_decisions__specification-2|osgi container]].
 
 == Container OSGi ==
 
