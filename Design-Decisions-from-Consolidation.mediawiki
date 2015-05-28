@@ -3,11 +3,10 @@
 The development of the middleware building blocks is based on one existing implementation of middleware functionality in the input projects. Decisions regarding the input project to be used are grounded on the description and desired functionality of the middleware, according to the middleware expert group description. Additionally, the selected project should have a modular structure, as this makes the exchange of middleware components easier in case some special middleware functionality has been implemented with more advantages in another input project. To be able to extend the range of devices that can be integrated into uAAL, different protocols for Discovery & Peering needed to be used. A Bridging mechanism over specific protocols will give the ability to some of the nodes to support multiple communication protocols with several separated ensembles of nodes into one integrated ensemble.
 
 == Analysis of input projects ==
-
 In this section, a going through the input projects from the Middleware point of view is presented. The Middleware in each one of the input projects have been developed in the following way:
-  
+
 '''Amigo''', The Base Middleware contains the functionality that is needed to facilitate a networked environment. It provides the semantics to communicate and discover available services and devices in the network, including the ones that are based on existing communication and discovery standards, such as UPNP, WS, or SLP. This implies that independence is accomplished for existing hardware- and software, and new services can be discovered and composed. In addition, security mechanisms for authentication, authorisation, and encryption are provided. Amigo project develops middleware that dynamically integrates heterogeneous systems to achieve interoperability between services and devices. The role of the interoperable service discovery & interaction (SD&I) middleware is to identify the discovery and interaction middleware protocols that execute on the network and to translate the incoming/outgoing messages of one protocol into messages of another, target protocol. The system parses the incoming/outgoing message and, after having interpreted the semantics of the message, it generates a list of semantic events and uses this list to reconstruct a message for the target protocol, matching the semantics of the original message. The interoperable SD&I middleware acts in a transparent way with regard to discovery and interaction middleware protocols and with regard to services running on top of them. The supported service discovery protocols are UPnP, SLP and WS-Discovery, while the supported service interaction protocols are SOAP and RMI.
-    
+
 The '''MPOWER''' middleware consists of five categories of services: Sensor services, Contextual services, Information (Medical and Social) services, Security services, and Interoperability services. QoS layer includes security. The objective of the MPOWER security middleware is to ensure sufficient protection for any of the MPOWER enabled services when they are used. This implies that security middleware is orthogonal to the other services in a way that it is an implicit part of each service, ensuring a satisfactory security level of any combination of services in the MPOWER platform. The MPOWER Middleware holds reusable and compiled (runnable) services and components that can be easily utilized by application developers. 
 
 '''OASIS''' includes all following middleware elements and components:
@@ -73,7 +72,7 @@ The MW2.0 implements the concept of AAL Space. An AAL Space is a Smart Environme
 
 The AAL-aware nodes (or Peers) that have the same AAL Space Card are able to configure the MW2.0 in order to join to the same AAL Space.
 The next figure shows a simple AAL Space composed by 6 Peers.
- 
+
 [[https://raw.githubusercontent.com/wiki/universAAL/middleware/AALSpace.png|400px|center|AAL Space]]
 
 The peers of an AAL Space play a role. The middleware defines the following key-roles:
@@ -98,7 +97,7 @@ An AAL-aware node (or Peer) is a network-enabled host equipped with the MW2.0. T
 The MW2.0 is composed by different layers implemented as a set of OSGi bundle. The MW2.0 has been designed with Apache Karaf [http://karaf.apache.org/] (an enhanced version of Apache Felix) in mind, this because Karaf provides some advanced features that can exploited in order to improve the use-cases planned in the universAAL project. However it is possible to run MW2.0 also the regular OSGi environment such as Apache Felix.
 The architecture of MW2.0 is reported in the next figure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW 2.0 Components Overview.jpg|800px|center|Figure 1. MW2.0 Overview]]
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW_2.0_Components_Overview.jpg|800px|center|Figure 1. MW2.0 Overview]]
 
 The architecture is split in different layers.
 
