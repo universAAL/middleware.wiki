@@ -346,10 +346,10 @@ Implementation of container-specific functionalities of the interfaces provided 
 | org.universAAL.middleware / mw.container.junit
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.junit''&lt;git&gt;''/middleware/trunk/middleware.core/mw.container.junit]
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.junit ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.container.junit]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.junit''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.junit]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.junit ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.junit]
 |-
 | Javadoc
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.junit/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.container.junit/apidocs/index.html]
@@ -413,7 +413,7 @@ Figure below reports the flow for the service life-cycle.
 | [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.managers.deploy.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.managers.deploy.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.managers.deploy.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.core/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.core/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.osgi]
 |-
 | Javadoc
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.deploy.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.managers.deploy.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html]
@@ -439,7 +439,7 @@ Figure below reports the flow for the service life-cycle.
 | [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.deploy.karaf.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi]
 |-
 | Javadoc
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html]
@@ -480,13 +480,6 @@ When a peer receives the installation  message from the Deploy Manager, the Depl
 
 The Karaf Deploy Connector exploits the Karaf OSGi services in order to install the artefacts contained in the application part. It uses the provisioning mechanism described in the Apache Karaf official page [http://repo.maven.apache.org/maven2/org/apache/karaf/manual/2.3.1/manual-2.3.1.html].
 
-=== Implementation ===
-The Provisioning system is not part of the PERSONA architecture.
-The Provisioning system is developed by:
-* CNR for MW2.0
-* SINTEF and FZI for UCC
-* IBM and ProSyst for uStore
-
 == Apache Karaf Commands ==
 
 === Black box description ===
@@ -503,10 +496,10 @@ A set of universAAL shell commands in order to debug and check the status of the
 | scan-composite:mvn:org.universAAL.middleware/mw.karaf.shell.universAAL.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.karaf.shell.universAAL.osgi''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.karaf.shell.universAAL.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi/''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi]
 |-
 | Javadoc
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html]
@@ -532,6 +525,3 @@ The universAAL commands have been designed for the Apache Karaf OSGi container. 
 The commands follow the standard Karaf convention that is 'type of command':'command', in particular
 * '''universaal:spaces''': list the AAL Space discovered from the MW2.0 instance. The character '*' marks the AAL Space to which the current instance belongs to
 * '''universaal:peers''': list the the Peers that join the same AAL Space. The character '*' marks the current MW instance
-
-=== Implementation ===
-The universAAL commands have been developed by CNR and are not part of the PERSONA architecture
