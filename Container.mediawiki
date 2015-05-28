@@ -301,10 +301,10 @@ Implementation of container-specific functionalities of the interfaces provided 
 | scan-composite:mvn:org.universAAL.middleware/mw.container.osgi/'''x.y'''.0/composite
 |-
 | GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.osgi''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.container.osgi]
+| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.container.osgi]
 |-
 | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.osgi''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.osgi]
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.osgi]
 |-
 | Javadoc
 | [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.container.osgi/apidocs/index.html]
