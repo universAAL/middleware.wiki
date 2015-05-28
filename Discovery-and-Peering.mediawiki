@@ -458,9 +458,6 @@ The Communication Channels are implemented by using jGroups - A Toolkit for Reli
 * Multiple channels with different protocol stacks can coexist in the same MW2.0 instance
 * jGroups implements APIs in order to detect Peers that have configured the same channel
 
-=== Implementation ===
-The universAAL commands have been develped by CNR
-
 ===References===
 
 [1] Zhu, F.; Mutka, M.W.; Ni, L.M.; , "Service discovery in pervasive computing environments," Pervasive Computing, IEEE , vol.4, no.4, pp. 81- 90, Oct.-Dec. 2005 doi: 10.1109/MPRV.2005.87
