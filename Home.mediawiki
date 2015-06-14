@@ -58,12 +58,3 @@ The following abstract building blocks from the System Decomposition Model in th
 # brokerage mechanisms enabling technology-independent [[Communication|Communication]] 
 # Basic [[Data Representation|Data Representation Model]] underlying the communication
 # [[Reliability|Reliability]] uses the diagnosis to enhance the systems fault tolerance.
-
-== Requirements ==
-Each of the following Building Block of this Expert Group contains a detailed list of all requirements collected within that Building Block. The main requirement categories related to the Middleware Expert Group are the following: 
-* '''RC4:''' ''Service orientation'' is set of design principles that, if followed, ensure reusability and composability of services. 
-* '''RC5:''' ''Interoperability with Legacy and Remote Components and Systems''. In an open platform different applications and services need to interoperate. What kind of interoperability is needed and how it must be supported is a very important aspect for an extendible and open system where different stakeholders must contribute. 
-* '''RC6:''' ''Configuration, Personalisation and Maintainability''. Obviously, configuration and personalisation is key when one wants to support "Wide variety of fast changing needs". This concern can only be achieved by providing a configurable and personalised solution, where application and service can be implemented independently of configuration information. 
-* '''RC7:''' ''Execution Environment and Component and Application Container for Heterogenic Devices and Operating Systems''. Looking at the concern "Compliance with standards and interoperability" it is clear that existing technologies should be reused, also including hardware. 
-* '''RC8:''' ''Shared Communication Infrastructure.'' Different device architectures and operating systems must be integrated in a common and shared infrastructure; also the communication protocols and technologies that one can use to bridge the communication gap between distributed hardware might be heterogenic. 
-* '''RC9:''' ''Reliability and Safety.'' The platform must provide reliable emergency services so that they are able to provide reliable support. Thus, the platform should be able to evaluate, ensure and constrain certain properties of services, so that a certain level of reliability can be ensured by the platform itself.
