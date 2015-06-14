@@ -5,26 +5,6 @@ The functionality can be divided into the following two tasks:
 * representation of data: to provide interoperability between different components of the same loadable node independent from the actual content.
 * (de-)serialization: to provide interoperability between different loadable nodes by transformation to and from a unique representation that can be transmitted to other nodes in the system and, thus, hides heterogeneity.
 
-== Requirements ==
-<!--
-The BDRM building block is supposed to meet the following requirements (according to D1.2-A) of the 
-* '''R2.2.01.14 Uniform communication protocol:''' Depending an the way how to save information, between the DRM and the protocol for communication can be a strong relationship or even not. At least it will be good practice to be aware of the internal data representation and the communication protocol to avoid transformations of the model as much as possible.
-* '''R2.2.06.1 Technology Independence:''' Model-driven design of system functionality in a platform-independent way shall be supported by the architecture. In a subsequent step this model is translated to a technology-specific implementation.
-* '''R2.2.06.2 Implementation Independence:''' Only minimal effort shall be required to replace single subsystems with subsystems realized in another (newer) technology.
-* '''R2.2.07.1 Heterogeneity:''' Integration of subsystems, realized with different technologies, has to be supported by the architecture.
-* '''R2.2.07.4 Generic ontology/model backbone:''' A generic ontology/model backbone is needed for the interconnection of heterogeneous domain ontologies/models
-* '''R2.2.08.1 Clear interface for external systems:''' A clearly defined interface is required for interfacing with external systems in terms of data formats, communication and ciphering protocols
-* '''R2.2.09.12 Ontology Management Tools:''' The system should provided tools for maintenance of ontology 
-* '''R3.1.1 Standards compliance:''' uAAL architecture and components design and development are based on well established standards 
-* '''R4.2.3.1 Shared context data:''' A shared understanding of context data, a unique language for the exchange of such data, and a brokering mechanism are needed in order to reduce interdependencies at the development time
--->
-* '''RC4_R3'''/'''RC5_R3''' ''Enabling semantic interoperability:'' The reference architecture shall define a framework that enables semantic interoperability.
-* '''RC4_TR1''' ''Semantic matchmaking:'' The service infrastructure shall support semantic service matchmaking.
-* '''RC4_TR7''' ''Ontology Mapping:'' The platform shall support declarative mapping between "service requester agents " and "service provider agents" that use different vocabularies (ontologies).
-* '''RC5_TR4''' ''Semantic interoperability between applications and services:'' The system shall support semantic interoperability between applications and services.
-* '''RC8_R1''' ''Inter-component communication:'' The Reference Architecture shall define an inter-component communication protocol and shared infrastructure that provides support for inter-component communication in a dynamic environment consisting of distributed and decoupled components.
-* '''RC8_TR4''' ''Uniform communication protocol and API:'' Inter-component communication infrastructure shall provide a uniform communication protocol and API to components that hide possible underlying different communication protocols.
-
 == Design decisions ==
 Supporting '''interoperability''' of components in an open distributed system is a major challenge. The term ''interoperability'' is defined by the IEEE Glossary as "''The ability of two or more systems or components to exchange information and to use the information that has been exchanged''" <ref>The Institute of Electrical and Electronics Engineers: "IEEE Standard Computer Dictionary: A Compilation of IEEE Standard Computer Glossaries", New York, 1990</ref>. Using the data means to ''understand'' its contents and to know what the data is about (domain models), thus, ensuring the ability to ''use'' the exchanged information is arguably impossible for open systems as it is impossible to cover all possible kinds of data that can be exchanged. Interoperability on this level is usually achieved by providing an extensible ''profiling'' mechanism so that two communication parties can only share information if they share the same ''application profile'' (e.g. for ZigBee protocol, example application profiles are 'Home automation' or 'Advanced Metering Infrastructure'). For this reason, the main focus for universAAL lies on the exchange of data and the main focus of the BDRM building block lies on the representation and (de-)serialization to enable this exchange.
 
@@ -67,12 +47,6 @@ This artefact defines a unified model for representing data and, thus, provides 
 |  Example
 | [[Data Representation Example - ContextEvent from Lighting Sample | ContextEvent from Lighting Sample]]
 |}
-
-=== Requirements ===
-* '''RC4_R3'''/'''RC5_R3''' ''Enabling semantic interoperability''
-* '''RC4_TR1''' ''Semantic matchmaking''
-* '''RC4_TR5''' ''Ontology Mapping''
-* '''RC5_TR4''' ''Semantic interoperability between applications and services''
 
 === Features ===
 * Model and implementation for RDF and OWL concepts, e.g. OWL class expressions
@@ -311,11 +285,6 @@ This artefact is responsible for (de-)serializing the content of messages exchan
 |  Example
 | [[Data Representation Example - ContextEvent from Lighting Sample | ContextEvent from Lighting Sample]]
 |}
-
-=== Requirements ===
-* '''RC4_R3'''/'''RC5_R3''' ''Enabling semantic interoperability''
-* '''RC8_R1''' ''Inter-component communication''
-* '''RC8_TR4''' ''Uniform communication protocol and API''
 
 === Features ===
 * serialization of RDF data
