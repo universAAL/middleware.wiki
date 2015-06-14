@@ -5,29 +5,6 @@ One of the major benefits of such container view is the enforcement of a shared 
 
 The introduction of container concept aims at defining an execution environment that can be easily instrumented to locally and remotely install, upgrade, configure and monitor AAL applications. Such basic functionalities are considered to take into account business and use cases where Service Providers must simplify the management and deployment of heterogeneous AAL Spaces, that is a standard interface for managing remote resources deployed on different platforms. Thus, such separation of concerns is mainly needed for scalability reasons.
 
-== Requirements ==
-* '''RC2_R3''' ''Non-repudiation:'' It shall be possible to trace back every action on sensitive assets to the person or system component that performed it (e.g. to deal with misuse that could not be prevented with technical security mechanisms).
-* '''RC4_R2''' ''Easy development and deployment of services:'' The reference architecture shall define a framework that supports development, packaging and deployment of services.
-* '''RC6_R1''' ''Easy Integration of new Applications:'' The Reference Architecture shall define a way for new AAL applications to be easy integrated into the system.
-* '''RC6_R3''' ''Maintenance of the AAL System:'' If the AAL System is running for a long time, maintenance is needed. A service provider or user of the system should be able to maintain the system easily.
-* '''RC7_R2''' ''Easy deployment into container:'' The Reference Architecture shall define protocol and infrastructure for easy deployment of services into the container.
-* '''RC7_R3''' ''Fault Tolerance:'' Ability of container to discover errors and failing components (including crashing of the container itself) and perform corrective actions, e.g. restart failing or erroneous components
-* '''RC7_R5''' ''Quality of Service:'' Ability of container to allocate resources differently to different applications, according to their importance.
-
-* '''RC2_TR4''' ''Auditing:'' All actions on sensitive assets, including failed access attempts, shall be logged
-* '''RC2_TR5''' ''Non-repudiation of Origin:'' It shall be possible to trace back actions on sensitive assets to the human or system component that was responsible for this action
-* '''RC4_TR4''' ''Service Configuration:'' Service deployers, service providers, administrators shall have the possibility to access, configure and administer relevant parts or properties of deployed services
-* '''RC6_TR1''' ''Installation of AAL Services into the AAL Space:'' The system shall provide services and tools to support the installation of new software, hardware and service into the AAL Space and to install precompiled software-modules
-* '''RC6_TR4''' ''Configuration language:'' A configuration language shall be used to clearly specify how and what parts of an application can be configured
-* '''RC6_TR6''' ''Application and system management:'' The system shall provide update and delete function for applications and system components
-* '''RC7_TR1''' ''Components fault tolerance:'' Failure of one component that is installed in the container shall not propagate to other components
-* '''RC7_TR2''' ''Independence of the container functionality:'' The container functionality shall be independent of the underlying hardware or operating systems
-* '''RC7_TR3''' ''Resource management:'' The container shall allow for scalable allocation of resources, shall guarantee the allocation of resources during execution, and shall ensure that components do not exceed component-specific resource boundaries, if required by an application (also real-time requirements)
-* '''RC7_TR6''' ''Container testing mode:'' The container shall provide a testing mode where individual components can be provided with input messages in order to control it, and output messages can be observed, even in case the subsystem is already integrated
-* '''RC8_TR9''' ''Message logging for post-processing analysis:'' Inter-component communication infrastructure shall log all messages for later analysis.
-* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection:'' The user should have the possibility to add plug-and-play subsystems that are automatically detected and integrated in a dynamic way.
-* '''RC9_TR25''' ''Replication:'' Replicas and voting mechanisms (e.g., triple-modular redundancy) shall be provided for error detection and error masking.
-
 == Design decisions ==
 A specification that deals with the abstraction of management capabilities for embedded devices is the [http://upnp.org/specs/dm/dm1/ UPnP Device Management DCP]. It is a set of Device Protocol Specifications whose implementation can be realised for different execution platform technologies. In the appendix A of the  [http://upnp.org/specs/dm/UPnP-dm-SoftwareManagement-v1-Service.pdf Software Management Service] is provided a summary of the execution platforms considered during the design of first UPnP DM version. The table of such technologies is reported below. A distinction is made among deployment unit and execution units, in programming platforms like OSGi or .NET they are represented by bundles and assemblies, in OS platform like Linux by packages and scripts. The different actions associated to the diverse software lifecycle (install/stop, load/unload, PackageInstall/PackageUnistall) are conveniently mapped on the standard message of the UPnP Device Management specification.
 
@@ -263,9 +240,6 @@ A set of container-independent interfaces and basic functionalities of the conta
 
 Please note that, although this module is independent of a specific container, there exists an OSGi version of it. The OSGi addition to the core, however, is empty and is only there to provide naming consistency with the other modules.
 
-=== Requirements ===
-''See building block requirements.''
-
 === Features ===
 * Management of modules
 ** definition of a module context to describe the context of a module
@@ -318,9 +292,6 @@ Implementation of container-specific functionalities of the interfaces provided 
 
 Please note, that this module is an OSGi-specific implementation of the container, so there does not exist a ''core'' part of it (instead it implements the interfaces defined in container.xfaces).
 
-=== Requirements ===
-''See building block requirements.''
-
 === Features ===
 ''Implementation of the XFaces features for OSGi'', see the features of the XFaces component.
 
@@ -362,10 +333,6 @@ Implementation of container-specific functionalities of the interfaces provided 
 |}
 
 Note this is a library intended for testing, so dependencies to this component must be scoped as test, so it should only be used in testing environments or custom POJO applications.
-
-=== Requirements ===
-''See building block requirements.''
-Note by default the container does not offer other modules, these should be custom built when needed.
 
 === Features ===
 ''Implementation of the XFaces features for JUnit-POJO'', see the features of the XFaces component.
@@ -451,9 +418,6 @@ Figure below reports the flow for the service life-cycle.
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.connectors.deploy.karaf.osgi]
 |}
 
-=== Requirements ===
-See Requirements in the black-box description
-
 === Features ===
 * Request the installation of the application part (uaap part) to the target peers
 * General purpose API for installing and un-installing application parts in the MW container
@@ -510,9 +474,6 @@ A set of universAAL shell commands in order to debug and check the status of the
 | Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.karaf.shell.universAAL.osgi]
 |}
-
-=== Requirements ===
-See Requirements in the black-box description
 
 === Features ===
 * Browse the available AAL Spaces
