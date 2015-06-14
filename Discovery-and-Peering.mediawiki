@@ -7,19 +7,9 @@ For the purposes of our scenario it becomes straightforward to distinguish betwe
 *Discovery phase: the nodes need to first discover the AAL Spaces that are present and to select to which AAL Space to join. After that, the nodes will be notified about newly registered nodes or nodes that leave the AAL space. The discovery phase will manage both the discovery of the AAL spaces and the discovery of the nodes.
 *Peering phase: the peers establish a hand-shake session with the node responsible of the AAL Space management (also called AAL Space Coordinator) in order to exchange relevant information about the system configuration like type of channels to use, security configurations and so on. D&P features are part of MW2.0 not available in the MW1.0 (PERSONA architecture)
 
-
-== Requirements ==
-
-* '''RC6_TR2''' ''Configuration of the AAL Services'': The system shall provide services and tools to support the configuration of new soft-ware, hardware and service. The configuration mechanisms should be easy to manage also for relatives with little or no technical knowledge, this would enhance acceptance of the platform.
-* '''RC6_TR3''' ''Personalization of the AAL Service'': The system shall provide services and tools to support the personalisation of new software, hardware and service.
-* '''RC7_TR1''' ''Components fault tolerance'': Failure of one component that is installed in the container shall not propagate to other components.
-* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection'': The user should have the possibility to add plug-and-play subsystems that are automatically detected and integrated in a dynamic way.
-* '''RC9_TR6''' ''Unreliable Components'': The architecture must be capable to tolerate the failure of individual devices and inter-connects.
-
 == Design Decisions ==
 
 === System and Service Discovery ===
-
 This section provides an overview of the discovery mechanisms.
 
 ==== Discovery Systems ====
@@ -440,9 +430,6 @@ The Communication Module provides general purpose API in order to send/receive m
 | Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.core/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.osgi]
 |}
-
-=== Requirements ===
-See Requirements in the black-box description
 
 === Features ===
 * Provide general purpose API in order to send messages.
