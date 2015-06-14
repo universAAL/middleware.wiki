@@ -7,21 +7,6 @@ The API of this building block introduces a high-level protocol for interoperabi
 
 The communication building block defines ''how'' data is transported from the sender to the receivers. For the data exchange between the communicating parties different communication modes (e.g., event based communication vs. request/reply) may be supported. Additionally, possible roles that are involved in the communication (e.g., publisher, subscriber, requestor, responder) need to be specified.
 
-== Requirements ==
-* '''RC2_R1''' ''Confidentiality:'' It is the way in which the information disclosed or managed by the system is treated. Each part of the system shall be aware of maintaining confidentiality of identifiable data, including controls on storage, handling, and sharing of data.
-* '''RC8_R1''' ''Inter-component communication:'' The Reference Architecture shall define an inter-component communication protocol and shared infrastructure that provides support for inter-component communication in a dynamic environment consisting of distributed and decoupled components.
-
-* '''RC2_TR3''' ''Confidentiality and Integrity:'' System components shall protect data storage or communication to ensure confidentiality and integrity of this data
-* '''RC8_TR2''' ''Support for remote procedure call for inter-component communications:'' Inter-component communication infrastructure shall enable remote procedure calls between decoupled and distributed components in a dynamic environment.
-* '''RC8_TR3''' ''Support for event-based communication for inter-component communication:'' Inter-component communication infrastructure shall provide for event-based communication.
-* '''RC8_TR4''' ''Uniform communication protocol and API:'' Inter-component communication infrastructure shall provide a uniform communication protocol and API to components that hide possible underlying different communication protocols.
-* '''RC8_TR5''' ''To hide the distribution of the components:'' Inter-component communication infrastructure shall hide possible distribution of components in inter-component communication.
-* '''RC8_TR6''' ''Decoupled communication infrastructure:'' Inter-component communication infrastructure shall decouple communicating components by some intermediary.
-* '''RC8_TR7''' ''Prioritisation of messages:'' Inter-component communication infrastructure shall provide a prioritisation of messages to ensure transfer of emergency related messages.
-* '''RC8_TR8''' ''Keep chronological ordering of messages:'' Inter-component communication infrastructure shall conserve the temporal order of messages.
-* '''RC8_TR9''' ''Message logging for post-processing analysis:'' Inter-component communication infrastructure shall log all messages for later analysis.
-* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection:'' The user should have the possibility to add plug-and-play subsystems that are automatically detected and integrated in a dynamic way.
-
 == Design decisions ==
 This building block consists of two main components:
 * the ''bus model'', which provides the base for concrete brokers, and
@@ -57,21 +42,6 @@ See building block Black-box description
 |  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.model.osgi]
 |}
-
-=== Requirements ===
-* '''RC2_R1''' ''Confidentiality''
-* '''RC8_R1''' ''Inter-component communication''
-
-* '''RC2_TR3''' ''Confidentiality and Integrity''
-* '''RC8_TR2''' ''Support for remote procedure call for inter-component communications''
-* '''RC8_TR3''' ''Support for event-based communication for inter-component communication''
-* '''RC8_TR4''' ''Uniform communication protocol and API''
-* '''RC8_TR5''' ''To hide the distribution of the components''
-* '''RC8_TR6''' ''Decoupled communication infrastructure''
-* '''RC8_TR7''' ''Prioritisation of messages''
-* '''RC8_TR8''' ''Keep chronological ordering of messages''
-* '''RC8_TR9''' ''Message logging for post-processing analysis''
-* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection''
 
 === Features ===
 * Base for buses providing basic support and definition of
@@ -134,9 +104,6 @@ The role of the Control Broker is twofold. First it manages the messages used in
 |  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.brokers.control.osgi]
 |}
-
-=== Requirements ===
-See general Black-box Requirements
 
 === Features ===
 * Decouple the Manager from the Module layer
