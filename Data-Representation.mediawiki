@@ -296,7 +296,7 @@ This artefact implements the interface ''MessageContentSerializer'' exported by 
 Thus, the serializer takes as input a subclass of ''Resource'' and creates a String object. Accordingly, the deserializer creates a Resource object from a String.
 
 ==== Provided services ====
-An implementation of the interface ''org.universAAL.middleware.sodapop.msg.MessageContentSerializer'' is provided as OSGi Service.
+An implementation of the interface ''org.universAAL.middleware.serialization.MessageContentSerializer'' is provided as OSGi Service.
 
 === Implementation ===
 
