@@ -75,6 +75,7 @@ The class Resource basically defines two methods to describe the relationships b
  public boolean setProperty(String propURI, Object value);
 In principle, the properties of a resource can be compared to instance variables of a Java class. The following example shows how information can be represented with standard Object-Oriented-Programming techniques (PersonOOP) and with the realization of RDF in universAAL (PersonRDF).
 
+<pre>
  class PersonOOP {
     private String name;
     
@@ -98,6 +99,7 @@ In principle, the properties of a resource can be compared to instance variables
        return (String) getProperty(PROP_NAME);
     }
  }
+</pre>
 
 It can be seen that the interface to the outside world is not different, the two getter and setter methods are the same in both cases and abstract from the inner logic of how the information is stored (as an instance variable or as a property). As RDF originates from the web (and is specified by the W3C) the main difference is the definition and usage of URIs for resources and properties, e.g. using "http://ontology.universaal.org/MyOntology.owl#PersonRDF" instead of "org.universAAL.sample.PersonOOP".
 
