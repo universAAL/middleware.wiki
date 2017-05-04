@@ -172,7 +172,7 @@ The Software faults that can be presented in the following user cases of the fau
 |As middleware acts a broker between the hardware and application software, failure to this will lead to total system failure
 |-
 |  Input
-|•Input from AAL Space managers
+|•Input from uSpace Managers
 •Input from AAL Space applications
 
 •Packets from Ethernet (Input from layers below)
