@@ -3,7 +3,7 @@ As suggested by the layer model, there must be a footprint of the middleware on 
 
 One of the major benefits of such container view is the enforcement of a shared working model, beyond the API of the middleware and beyond sharing its representation on each node. Containers provide normally facilities for modules to be installed and provide some life cycle management while resolving the dependencies between them; in this way, outsourced functionality can be found and shared (so, also the middleware). However, containers can do this in a technology-specific way, normally for interoperability within one node.
 
-The introduction of container concept aims at defining an execution environment that can be easily instrumented to locally and remotely install, upgrade, configure and monitor AAL applications. Such basic functionalities are considered to take into account business and use cases where Service Providers must simplify the management and deployment of heterogeneous AAL Spaces, that is a standard interface for managing remote resources deployed on different platforms. Thus, such separation of concerns is mainly needed for scalability reasons.
+The introduction of container concept aims at defining an execution environment that can be easily instrumented to locally and remotely install, upgrade, configure and monitor AAL applications. Such basic functionalities are considered to take into account business and use cases where Service Providers must simplify the management and deployment of heterogeneous uSpaces, that is a standard interface for managing remote resources deployed on different platforms. Thus, such separation of concerns is mainly needed for scalability reasons.
 
 == Design decisions ==
 A specification that deals with the abstraction of management capabilities for embedded devices is the [http://upnp.org/specs/dm/dm1/ UPnP Device Management DCP]. It is a set of Device Protocol Specifications whose implementation can be realised for different execution platform technologies. In the appendix A of the  [http://upnp.org/specs/dm/UPnP-dm-SoftwareManagement-v1-Service.pdf Software Management Service] is provided a summary of the execution platforms considered during the design of first UPnP DM version. The table of such technologies is reported below. A distinction is made among deployment unit and execution units, in programming platforms like OSGi or .NET they are represented by bundles and assemblies, in OS platform like Linux by packages and scripts. The different actions associated to the diverse software lifecycle (install/stop, load/unload, PackageInstall/PackageUnistall) are conveniently mapped on the standard message of the UPnP Device Management specification.
@@ -205,7 +205,7 @@ A specification that deals with the abstraction of management capabilities for e
 According to requirement RC7_TR2 (Independence of the container functionality) all container functionality was abstracted and separated from OSGi-specific methods. This way, it is possible to provide the same interface independent from a specific container, hardware, or operating system. This decision has led to the implementation of two software artefacts:
 * ''mw.container.xfaces:'' container-independent interfaces
 * ''mw.container.osgi:'' OSGi-specific implementation; depends on mw.container.xfaces
-In addition to the container-specific API, this building block defines a ''provisioning system'' to manage the set of modules installed on nodes of the AAL Space (e.g. installing a new artefact on a specific node) as well as extensions to existing container like OSGi.
+In addition to the container-specific API, this building block defines a ''provisioning system'' to manage the set of modules installed on nodes of the uSpace (e.g. installing a new artefact on a specific node) as well as extensions to existing container like OSGi.
 
 == Container XFaces ==
 
@@ -347,14 +347,14 @@ Since it implements the logging it can be used with components that use ModuleCo
 == AAL Service Provisioning System ==
 
 === Black box description ===
-A general-purpose system for installing and un-installing AAL Services in the AAL Space. This box is composed by a set of bundles at different layers (Manager to Connector Layer) in order to install software artifacts in the AAL Space. 
+A general-purpose system for installing and un-installing AAL Services in the uSpace. This box is composed by a set of bundles at different layers (Manager to Connector Layer) in order to install software artifacts in the uSpace. 
 
 The next figure highlights the bundles that are required by MW2.0 in order to implement the provisioning system.
 
 [[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW-Provisioning.png|350px|center|provisioing]]
 
 The provisioning system flows across the following steps:
-# Developers upload AAL applications in the uStore. An AAL Application (uAAP) is packaged as a Zip file that contains several resources such as configuration file and a number of software parts. Every part can be installed in one ore more Peers of the AAL Space, according to the requirements defined in the configuration file.
+# Developers upload AAL applications in the uStore. An AAL Application (uAAP) is packaged as a Zip file that contains several resources such as configuration file and a number of software parts. Every part can be installed in one ore more Peers of the uSpace, according to the requirements defined in the configuration file.
 A uAAP is the building block of the AAL Services.
 # The Service Provider packages an AAL service (namely the USERV package) by combining the uAAP provided by the developers. An AAL service can be composed by software, hardware or human resources (see [http://universaal.org/images/stories/deliverables/D1.3-E.pdf] D1.3-E Chapter 2, for more information abut the AAL Service concept).
 The AAL Service is packaged as a ZIP file containing a number of uAAP and configuration files.
@@ -430,10 +430,10 @@ The AAL Service Provisioning is a general purpose mechanism for installing appli
 
 ''Deploy Manager''
 
-The Deploy Managers implements a set of APIs in order to install and un-install uAAP in the AAL Space. For example 
+The Deploy Managers implements a set of APIs in order to install and un-install uAAP in the uSpace. For example 
 * public InstallationResults requestToInstall(UAPPPackage app)
 * public InstallationResults requestToUninstall(String serviceId, String id)
-The requestToInstall interface allows to install a uAAP in the AAL Space. The Deploy Manager performs the following actions:
+The requestToInstall interface allows to install a uAAP in the uSpace. The Deploy Manager performs the following actions:
 * For every application part contained in the uAAP archive, selects the target peer to which to send the application part
 * Sends a message to the target peer containing the application part
 * Receives asynchronously a notification message from the target peer with the outcome of the installation
@@ -476,13 +476,13 @@ A set of universAAL shell commands in order to debug and check the status of the
 |}
 
 === Features ===
-* Browse the available AAL Spaces
-* Print the AAL Space to which the current instance is connected
-* List the peers that join to the same AAL Space
+* Browse the available uSpaces
+* Print the uSpace to which the current instance is connected
+* List the peers that join to the same uSpace
 * Install the MW2.0 by means of the Apache karaf provisioning mechanism
 
 === Design decisions & Specification ===
 The universAAL commands have been designed for the Apache Karaf OSGi container. The commands can be invoked from the GoGo console available in all the Karaf distributions.
 The commands follow the standard Karaf convention that is 'type of command':'command', in particular
-* '''universaal:spaces''': list the AAL Space discovered from the MW2.0 instance. The character '*' marks the AAL Space to which the current instance belongs to
-* '''universaal:peers''': list the the Peers that join the same AAL Space. The character '*' marks the current MW instance
+* '''universaal:spaces''': list the uSpace discovered from the MW2.0 instance. The character '*' marks the uSpace to which the current instance belongs to
+* '''universaal:peers''': list the the Peers that join the same uSpace. The character '*' marks the current MW instance

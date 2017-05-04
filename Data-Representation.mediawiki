@@ -228,12 +228,12 @@ This artefact is configured through a properties file called '''org.universAAL.m
 |  org. universAAL. middleware. peer.member_of
 |String
 |urn: org. universAAL. aal_space: test_environment
-|A URI identifying the AAL Space to which this instance of middleware belongs.
+|A URI identifying the uSpace to which this instance of middleware belongs.
 |-
 |  org. universAAL. middleware. peer. is_coordinator
 |Boolean
 |true
-|If set to ''true'', then buses that need a coordinator instance are recommended to make the instance on this node to the coordinator. Only one instance per AAL Space is allowed to have this prop set.
+|If set to ''true'', then buses that need a coordinator instance are recommended to make the instance on this node to the coordinator. Only one instance per uSpace is allowed to have this prop set.
 |-
 |  org. universAAL. middleware. debugMode
 |Boolean

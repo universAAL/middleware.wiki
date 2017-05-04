@@ -60,33 +60,33 @@ The following table provides a list of the concepts taken from PERSONA Middlewar
 
 After considering the description of middleware and the design decisions, the middleware expert group concluded that the PERSONA project will best fit as the starting point for the development of the middleware for the universAAL reference implementation. This means, that the software components corresponding to the middleware in PERSONA are taken and improved by solutions coming from other input projects. The result is a new middleware (namely MW2.0) that exploits the PERSONA features.
 There are 2 main improvements with respect to the PERSONA architecture:
-* The AAL-aware nodes join to a distributed environment named ''AAL Space''
+* The AAL-aware nodes join to a distributed environment named ''uSpace''
 * MW2.0 is a modular architecture  designed in order to add or remove functionalities.
 
-=== AAL Spaces ===
+=== uSpaces ===
 
-The MW2.0 implements the concept of AAL Space. An AAL Space is a Smart Environment composed by a set of AAL-aware nodes that share a data structure named AAL Space Card. The Space Card is a collection of meta-infos about:
-* AAL Space unique ID
-* AAL Space human descritpion
-* AAL Space communication channels
+The MW2.0 implements the concept of uSpace. An uSpace is a Smart Environment composed by a set of AAL-aware nodes that share a data structure named uSpace Card. The Space Card is a collection of meta-infos about:
+* uSpace unique ID
+* uSpace human descritpion
+* uSpace communication channels
 
-The AAL-aware nodes (or Peers) that have the same AAL Space Card are able to configure the MW2.0 in order to join to the same AAL Space.
-The next figure shows a simple AAL Space composed by 6 Peers.
+The AAL-aware nodes (or Peers) that have the same uSpace Card are able to configure the MW2.0 in order to join to the same uSpace.
+The next figure shows a simple uSpace composed by 6 Peers.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/AALSpace.png|400px|center|AAL Space]]
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/uSpace.png|400px|center|uSpace]]
 
-The peers of an AAL Space play a role. The middleware defines the following key-roles:
-*''Coordinator'': peer responsible for creating and managing the AAL Space. The Coordinator browses the network in order to detect already existing  AAL Spaces, if no other AAL Space with the same AAL Space Card are found, than the Coordinator creates and announces a new AAL Space. The Coordinator is also responsible for authorizing or denying the peers that aim at joining an AAL Space.
-* ''Deploy Manager'': peer responsible for orchestrating the installation or un-installation of AAL Service inside the AAL Space (See Container Building Block). An AAL Service can be composed by multiple parts that can be installed in different peers of the AAL Space, Deploy Coordinator sends a deploy message to every peer that must install an application part.
-* ''Peer'': a regular AAL-aware node that joins to an AAL Space.
+The peers of an uSpace play a role. The middleware defines the following key-roles:
+*''Coordinator'': peer responsible for creating and managing the uSpace. The Coordinator browses the network in order to detect already existing  uSpaces, if no other uSpace with the same uSpace Card are found, than the Coordinator creates and announces a new uSpace. The Coordinator is also responsible for authorizing or denying the peers that aim at joining an uSpace.
+* ''Deploy Manager'': peer responsible for orchestrating the installation or un-installation of AAL Service inside the uSpace (See Container Building Block). An AAL Service can be composed by multiple parts that can be installed in different peers of the uSpace, Deploy Coordinator sends a deploy message to every peer that must install an application part.
+* ''Peer'': a regular AAL-aware node that joins to an uSpace.
 
-It is important to remark that an AAL Space created by the Coordinator is built over an existing network. For example a node equipped with the MW2.0 can create an AAL Space over the Etherned or Wi-Fi LAN. The relationship between AAL Space and underlying communication network is reported in the next figure.
+It is important to remark that an uSpace created by the Coordinator is built over an existing network. For example a node equipped with the MW2.0 can create an uSpace over the Etherned or Wi-Fi LAN. The relationship between uSpace and underlying communication network is reported in the next figure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Space_and_topology.png|600px|center| AAL Space and Network topology]]
+[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Space_and_topology.png|600px|center| uSpace and Network topology]]
 
-The previous figure shows 2 AAL Spaces that are built on top of Ethernet-based LAN. Some peers join to the Airport Check-in AAL Space, other ones join to the  Entertainement AAL Space.
+The previous figure shows 2 uSpaces that are built on top of Ethernet-based LAN. Some peers join to the Airport Check-in uSpace, other ones join to the  Entertainement uSpace.
 
-The Peers that are part of the same AAL Space can interact and provide the AAL Services installed by the end-users or by a deployer.
+The Peers that are part of the same uSpace can interact and provide the AAL Services installed by the end-users or by a deployer.
 
 === MW2.0 Architecture ===
 
@@ -123,16 +123,16 @@ The Bus Layer is inherit from the PERSONA architecture. MW2.0 adds the Control B
 '''Manager Layer'''
 
 The Manager Layer is composed by specific managers that control the MW.20 behavior. Currently MW2.0 implements 2 managers:
-* AAL Space Manager: this component manages the interaction with the AAL Space. The AAL Space Manager of the COORDINATOR will create and advertise the AAL Space, while the AAL Space Manager of a Peer will discover and join to an existing AAL Space. The AAL Space Manager provides some useful information about the AAL Space to the upper later (application layer) such as:
-** The AAL Space Card
+* uSpace Manager: this component manages the interaction with the uSpace. The uSpace Manager of the COORDINATOR will create and advertise the uSpace, while the uSpace Manager of a Peer will discover and join to an existing uSpace. The uSpace Manager provides some useful information about the uSpace to the upper later (application layer) such as:
+** The uSpace Card
 ** The Peers that have been discovered
 ** The ID of the COORDINATOR or the ID of the Deploy COORDINATOR
-** Useful events about the AAL Space (new Peer found, Peer lost, etc)
-* Deploy Manager: this component implement the business logic for installing, un-installing or delegating the installation of an AAL Service into the AAL Space.
+** Useful events about the uSpace (new Peer found, Peer lost, etc)
+* Deploy Manager: this component implement the business logic for installing, un-installing or delegating the installation of an AAL Service into the uSpace.
 
 '''Application Layer'''
 
-The Application Layer exploits the Manager and Module Layers in order to get information about the AAL Spaces and to communicate with other peers of the same AAL Space.
+The Application Layer exploits the Manager and Module Layers in order to get information about the uSpaces and to communicate with other peers of the same uSpace.
 
 === Mapping MW2.0 to concrete architecture ===
 Using a top-down modelling approach, the middleware in the concrete architecture was separated into four building blocks. These sections provides a mapping from those building blocks to the MW2.0 stack:
