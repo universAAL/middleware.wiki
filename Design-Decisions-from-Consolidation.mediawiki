@@ -141,7 +141,7 @@ Using a top-down modelling approach, the middleware in the concrete architecture
 * Data representation
 ** data is represented in MW2.0 in form of Java classes using JAXB and serialized with XML and JSON (JavaScript Object Notation)
 * Discovery & Peering
-** discovery: AALSpaceManager, AALSpaceModule, DiscoveryConnector
+** discovery: uSpaceManager, AALSpaceModule, DiscoveryConnector
 ** peering: CommunicationModule, CommunicationConnector
 * Container
 ** DeployManager, DeployModule, DeployConnector

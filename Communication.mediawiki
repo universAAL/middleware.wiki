@@ -77,7 +77,7 @@ The following PERSONA software artefacts have been selected to be reused in the 
 
 == Control Broker ==
 === Black-box description ===
-The role of the Control Broker is twofold. First it manages the messages used in order to request the installation/un-installation of uAAL into the uSpace, second it separates the Manager layer (for example the DeployManager and AALSpaceManager) from the Module layer.
+The role of the Control Broker is twofold. First it manages the messages used in order to request the installation/un-installation of uAAL into the uSpace, second it separates the Manager layer (for example the DeployManager and uSpaceManager) from the Module layer.
 
 === Bundles ===
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
