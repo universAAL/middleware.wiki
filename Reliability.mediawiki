@@ -173,7 +173,7 @@ The Software faults that can be presented in the following user cases of the fau
 |-
 |  Input
 |•Input from uSpace Managers
-•Input from AAL Space applications
+•Input from uSpace applications
 
 •Packets from Ethernet (Input from layers below)
 
