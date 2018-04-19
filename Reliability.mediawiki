@@ -44,18 +44,8 @@ The main components for the diagnosis infrastructure for universAAL are as follo
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: '' Failure Diagnosis Module in universAAL ''
 |-
-|  GIT Address
+| GIT Address
 | http://github.com/universAAL/context/tree/master/ctxt.reliability.reasoner
-|-
-|  Javadoc
-| http://depot.universaal.org/hudson/job/context/javadoc/
-|-
-|  Design Diagrams
-| 
-|-
-|  Reference Documentation
-|
-|-
 |}
 
 === Features ===
