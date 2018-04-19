@@ -241,19 +241,6 @@ This artefact is configured through a properties file called '''org.universAAL.m
 |If set to ''true'', then buses are recommended to produce more log messages as in production mode (when this flag is not set, we assume production mode).
 |}
 
-=== Implementation ===
-
-==== Initial implementation from selected input projects ====
-The following PERSONA software artefact (or parts thereof) has been selected to be reused in the universAAL  
-* ''middleware.upper'': provides the users of the middleware with an RDF-based data model, a dialog package, and four virtual buses (context, input, output, & service) along with the related interfaces and OSGi services and auxiliary classes based on the concepts provided by the sodapop layer of the middleware 
-
-The PERSONA realization already contained a complete framework to represent data in RDF/OWL and an algorithm to test whether one class expression is a subset of another class expression. This matching algorithm is used for semantic matchmaking.
-<!--
-The base class for all RDF resources is the class ''Resource''; the following picture should demonstrate the importance of this class. It shows all classes of the middleware (especially the middleware buses) that are derived from ''Resource'' (state from 22.2.2011). Of course there are many more, especially when taking into account also the concrete ontologies.
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/BDRM_Resource.png|center|1000px]]
--->
-
-
 == Data serialization ==
 
 === Black box description ===
@@ -299,12 +286,6 @@ Thus, the serializer takes as input a subclass of ''Resource'' and creates a Str
 
 ==== Provided services ====
 An implementation of the interface ''org.universAAL.middleware.serialization.MessageContentSerializer'' is provided as OSGi Service.
-
-=== Implementation ===
-
-==== Initial implementation from selected input projects ====
-The following PERSONA software artefact has been selected to be reused in the universAAL 
-* ''rdf.serializer.turtle'': implements the MessageContentSerializer interface exported by sodapop.osgi for (de-)serializing the content of messages exchanged between instances of the buses in ''middleware.upper''.
 
 == References ==
 <references/>
