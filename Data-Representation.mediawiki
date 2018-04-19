@@ -23,26 +23,17 @@ This artefact defines a unified model for representing data and, thus, provides 
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Data Representation''
 |-
-|  Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.data.representation {.core/.osgi} 
 |-
-|  OSGi Composite bundle
+| Pax Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.data.representation.osgi/'''x.y'''.0/composite
 |-
-|  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.representation.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.data.representation.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.representation.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.data.representation.osgi]
+| Karaf Feature
+| -
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.representation.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.representation.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.representation.osgi]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.data.representation.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.data.representation.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.data.representation.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.data.representation.osgi/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.representation.core/ ''&lt;maven-release-middleware&gt;''/mw.data.representation.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.representation.osgi/ ''&lt;maven-release-middleware&gt;''/mw.data.representation.osgi]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.representation.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.representation.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.representation.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.representation.osgi]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.core/mw.data.representation.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.data.representation.osgi/index.html
 |-
 |  Example
 | [[Data Representation Example - ContextEvent from Lighting Sample | ContextEvent from Lighting Sample]]
@@ -253,23 +244,14 @@ This artefact is responsible for (de-)serializing the content of messages exchan
 |  Maven artefact
 | org.universAAL.middleware / mw.data.serialization {.core/.osgi}
 |-
-|  OSGi Composite bundle
+| Pax Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.data.serialization.osgi/'''x.y'''.0/composite
 |-
-|  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.data.serialization.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.data.serialization.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.data.serialization.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.data.serialization.osgi]
+| Karaf Feature
+| -
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.serialization.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.data.serialization.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.data.serialization.osgi]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.data.serialization.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.data.serialization.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.data.serialization.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.data.serialization.osgi/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.serialization.core/ ''&lt;maven-release-middleware&gt;''/mw.data.serialization.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.data.serialization.osgi/ ''&lt;maven-release-middleware&gt;''/mw.data.serialization.osgi]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.serialization.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.serialization.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.data.serialization.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.data.serialization.osgi]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.core/mw.data.serialization.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.data.serialization.osgi/index.html
 |-
 |  Example
 | [[Data Representation Example - ContextEvent from Lighting Sample | ContextEvent from Lighting Sample]]
@@ -285,7 +267,7 @@ This artefact implements the interface ''MessageContentSerializer'' exported by 
 Thus, the serializer takes as input a subclass of ''Resource'' and creates a String object. Accordingly, the deserializer creates a Resource object from a String.
 
 ==== Provided services ====
-An implementation of the interface ''org.universAAL.middleware.serialization.MessageContentSerializer'' is provided as OSGi Service.
+An implementation of the interface<br>''org.universAAL.middleware.serialization.MessageContentSerializer''<br>is provided as OSGi Service.
 
 == References ==
 <references/>
