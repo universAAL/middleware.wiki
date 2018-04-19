@@ -307,7 +307,7 @@ Implementation of container-specific functionalities of the interfaces provided 
 | -
 |-
 | Maven Site
-| https://universaal.github.io/middleware/middleware.osgi/mw.container.junit/index.html
+| https://universaal.github.io/middleware/middleware.core/mw.container.junit/index.html
 |-
 | Maven Release Repository
 | http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.container.junit/
@@ -364,7 +364,7 @@ The Figure below shows the flow for the service life-cycle.
 | -
 |-
 | Maven Site
-| https://universaal.github.io/middleware/middleware.osgi/mw.managers.deploy.core/index.html <br>https://universaal.github.io/middleware/middleware.osgi/mw.managers.deploy.osgi/index.html
+| https://universaal.github.io/middleware/middleware.core/mw.managers.deploy.core/index.html <br>https://universaal.github.io/middleware/middleware.osgi/mw.managers.deploy.osgi/index.html
 |-
 | Maven Release Repository
 | http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.deploy.core/ <br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.deploy.osgi/
@@ -435,7 +435,7 @@ A set of universAAL shell commands in order to debug and check the status of the
 | org.universAAL.middleware / mw.karaf.shell.universAAL.osgi
 |-
 | Pax Composite bundle
-| scan-composite:mvn:org.universAAL.middleware/mw.karaf.shell.universAAL.osgi/'''x.y'''.0/composite
+| -
 |-
 | Karaf Feature
 | -
