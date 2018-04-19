@@ -24,23 +24,14 @@ See building block Black-box description
 |  Maven artefact
 | org.universAAL.middleware / mw.bus.model {.core/.osgi}
 |-
-|  OSGi Composite bundle
+| Pax Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.bus.model.osgi/'''x.y'''.0/composite
 |-
-|  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.bus.model.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.bus.model.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.bus.model.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.bus.model.osgi]
+| Karaf Feature
+| -
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.model.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.model.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.model.osgi]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.model.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.bus.model.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.bus.model.osgi/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.core/ ''&lt;maven-release-middleware&gt;''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.model.osgi/ ''&lt;maven-release-middleware&gt;''/mw.bus.model.osgi]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.model.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.model.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.model.osgi]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.core/mw.bus.model.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.bus.model.osgi/index.html
 |}
 
 === Features ===
@@ -78,23 +69,14 @@ The role of the Control Broker is twofold. First it manages the messages used in
 |  Maven artefact
 | org.universAAL.middleware / mw.brokers.control {.core/.osgi}
 |-
-|  OSGi Composite bundle
+| Pax Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.brokers.control.osgi/'''x.y'''.0/composite
 |-
-|  GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.brokers.control.core ''&lt;git&gt;'' /middleware/trunk/middleware.core/mw.brokers.control.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.brokers.control.osgi ''&lt;git&gt;'' /middleware/trunk/middleware.osgi/mw.brokers.control.osgi]
+| Karaf Feature
+| -
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.brokers.control.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.brokers.control.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.brokers.control.osgi]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.brokers.control.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.brokers.control.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.brokers.control.osgi/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.core/ ''&lt;maven-release-middleware&gt;''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.brokers.control.osgi/ ''&lt;maven-release-middleware&gt;''/mw.brokers.control.osgi]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.brokers.control.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.brokers.control.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.brokers.control.osgi]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.core/mw.brokers.control.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.brokers.control.osgi/index.html
 |}
 
 === Features ===
