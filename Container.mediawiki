@@ -202,43 +202,32 @@ A specification that deals with the abstraction of management capabilities for e
 <br>
 
 
-According to requirement RC7_TR2 (Independence of the container functionality) all container functionality was abstracted and separated from OSGi-specific methods. This way, it is possible to provide the same interface independent from a specific container, hardware, or operating system. This decision has led to the implementation of two software artefacts:
-* ''mw.container.xfaces:'' container-independent interfaces
-* ''mw.container.osgi:'' OSGi-specific implementation; depends on mw.container.xfaces
+According to the requirement "Independence of the container functionality" all container functionality was abstracted and separated from OSGi-specific methods. This way, it is possible to provide the same interface independent from a specific container, hardware, or operating system. This decision has led to the implementation of two software artefacts:
+* ''mw.container.core:'' container-independent interfaces
+* ''mw.container.osgi:'' OSGi-specific implementation; depends on mw.container.core
 In addition to the container-specific API, this building block defines a ''provisioning system'' to manage the set of modules installed on nodes of the uSpace (e.g. installing a new artefact on a specific node) as well as extensions to existing container like OSGi.
 
-== Container XFaces ==
+== Container Core ==
 
 === Black box description ===
 A set of container-independent interfaces and basic functionalities of the container.
 
 === Bundles ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container XFaces''
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container Core''
 |-
 | Maven artefact
-| org.universAAL.middleware / mw.container.xfaces {.core/.osgi}
+| org.universAAL.middleware / mw.container.core
 |-
-| OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.middleware/mw.container.xfaces.osgi/'''x.y'''.0/composite
-|-
-| GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.xfaces.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.container.xfaces.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.xfaces.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.container.xfaces.osgi]
-|-
-| Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.core ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.xfaces.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.xfaces.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.xfaces.osgi]
-|-
-| Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.xfaces.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.container.xfaces.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.container.xfaces.osgi/apidocs/index.html]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.core/mw.container.core/index.html
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.core/ ''&lt;maven-release-middleware&gt;''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.xfaces.osgi/ ''&lt;maven-release-middleware&gt;''/mw.container.xfaces.osgi]
+| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.container.core/
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.xfaces.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.xfaces.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.xfaces.osgi]
+| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.container.core/
 |}
-
-Please note that, although this module is independent of a specific container, there exists an OSGi version of it. The OSGi addition to the core, however, is empty and is only there to provide naming consistency with the other modules.
 
 === Features ===
 * Management of modules
@@ -262,7 +251,7 @@ The design of these interfaces is very much inspired by OSGi and PAX logging. Th
 == Container OSGi ==
 
 === Black box description ===
-Implementation of container-specific functionalities of the interfaces provided by the Container XFaces for OSGi.
+Implementation of container-specific functionalities of the interfaces provided by the Container Core for OSGi.
 
 === Bundles ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -271,32 +260,27 @@ Implementation of container-specific functionalities of the interfaces provided 
 | Maven artefact
 | org.universAAL.middleware / mw.container.osgi
 |-
-| OSGi Composite bundle
+| Pax Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.container.osgi/'''x.y'''.0/composite
 |-
-| GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.container.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.container.osgi]
+| Karaf Feature
+| -
 |-
-| Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.osgi ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.osgi]
-|-
-| Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.container.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.container.osgi/apidocs/index.html]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.osgi/mw.container.osgi/index.html
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.osgi/ ''&lt;maven-release-middleware&gt;''/mw.container.osgi]
+| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.container.osgi/
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.osgi]
+| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.container.osgi/
 |}
 
-Please note, that this module is an OSGi-specific implementation of the container, so there does not exist a ''core'' part of it (instead it implements the interfaces defined in container.xfaces).
-
 === Features ===
-''Implementation of the XFaces features for OSGi'', see the features of the XFaces component.
+''Implementation of the Core features for OSGi'', see the features of the Core component.
 
 === Design decisions & specification ===
-Since the design of the XFaces artefact is very much inspired by OSGi, there a close mapping between these two:
+Since the design of the Core artefact is very much inspired by OSGi, there a close mapping between these two:
 
 * ''Management of modules:'' a module corresponds to a bundle and the module context corresponds to a bundle context. The basic functionality to install/uninstall and to start/stop is directly provided by OSGi.
 * ''Management of shared objects:'' shared object correspond to service reference.
@@ -307,7 +291,7 @@ The logging functionality is inspired by PAX OSGi logging. It provides methods t
 == Container JUnit ==
 
 === Black box description ===
-Implementation of container-specific functionalities of the interfaces provided by the Container XFaces for Junit-POJO testing.
+Implementation of container-specific functionalities of the interfaces provided by the Container Core for Junit-POJO testing.
 
 === Libraries ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -316,26 +300,26 @@ Implementation of container-specific functionalities of the interfaces provided 
 | Maven artefact
 | org.universAAL.middleware / mw.container.junit
 |-
-| GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.container.junit ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.container.junit]
+| Pax Composite bundle
+| -
 |-
-| Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.container.junit ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.container.junit]
+| Karaf Feature
+| -
 |-
-| Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.container.junit/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.container.junit/apidocs/index.html]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.osgi/mw.container.junit/index.html
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.container.junit/ ''&lt;maven-release-middleware&gt;''/mw.container.junit]
+| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.container.junit/
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.container.junit/ ''&lt;maven-snapshots-middleware&gt;''/mw.container.junit]
+| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.container.junit/
 |}
 
-Note this is a library intended for testing, so dependencies to this component must be scoped as test, so it should only be used in testing environments or custom POJO applications.
+Note this is a library intended for testing, so dependencies to this component must be scoped as test; it should only be used in testing environments or custom POJO applications.
 
 === Features ===
-''Implementation of the XFaces features for JUnit-POJO'', see the features of the XFaces component.
+''Implementation of the Core features for JUnit-POJO'', see the features of the Core component.
 
 === Design decisions & specification ===
 The container and Module context implementations are the simplest POJO implementation of the interfaces.
@@ -344,27 +328,27 @@ For logging it uses apache log4j, self configured to log on console.
 The advantage of this container, compared with the itest framework, is that it can be directly used in JUnit testing for simple unit testing; without the need to load all the middleware nor the component to be tests (in the cases where the test and the normal module initialization are incompatible). 
 Since it implements the logging it can be used with components that use ModuleContext only for logging and cannot be tested otherwise.
 
-== AAL Service Provisioning System ==
+== Application Provisioning System ==
 
 === Black box description ===
-A general-purpose system for installing and un-installing AAL Services in the uSpace. This box is composed by a set of bundles at different layers (Manager to Connector Layer) in order to install software artifacts in the uSpace. 
+A general-purpose system for installing and un-installing applications in the uSpace. This box is composed by a set of bundles at different layers (Manager to Connector Layer) in order to install software artifacts in the uSpace. 
 
-The next figure highlights the bundles that are required by MW2.0 in order to implement the provisioning system.
+The next figure highlights the bundles that are required by middleware in order to implement the provisioning system.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW-Provisioning.png|350px|center|provisioing]]
+[[MW-Provisioning.png]]
 
 The provisioning system flows across the following steps:
-# Developers upload AAL applications in the uStore. An AAL Application (uAAP) is packaged as a Zip file that contains several resources such as configuration file and a number of software parts. Every part can be installed in one ore more Peers of the uSpace, according to the requirements defined in the configuration file.
-A uAAP is the building block of the AAL Services.
-# The Service Provider packages an AAL service (namely the USERV package) by combining the uAAP provided by the developers. An AAL service can be composed by software, hardware or human resources (see [http://universaal.org/images/stories/deliverables/D1.3-E.pdf] D1.3-E Chapter 2, for more information abut the AAL Service concept).
-The AAL Service is packaged as a ZIP file containing a number of uAAP and configuration files.
-# The end-users browses the uStore by means of the UCC application. The user can select an interesting AAL Service and he/she can download it.
-The UCEE interacts with  the MW2.0 in order to install all the uAAP  packaged inside the AAL Service.
-# The MW2.0 discovers the target Peers on which to install the different application parts, by means of the Deploy Manage.
+# Developers upload applications in the uStore. An Application (uAAP) is packaged as a Zip file that contains several resources such as configuration file and a number of software parts. Every part can be installed in one ore more Peers of the uSpace, according to the requirements defined in the configuration file.
+A uAAP is the building block of the application.
+# The Service Provider packages a service (namely the USERV package) by combining the uAAP provided by the developers. A Service can be composed by software, hardware or human resources (see [http://universaal.org/images/stories/deliverables/D1.3-E.pdf] D1.3-E Chapter 2, for more information abut the Service concept).
+The Service is packaged as a ZIP file containing a number of uAAP and configuration files.
+# The end-users browses the uStore by means of the UCC application. The user can select an interesting Service and he/she can download it.
+The UCC interacts with the middleware in order to install all the uAAP packaged inside the Service.
+# The middleware discovers the target Peers on which to install the different application parts, by means of the Deploy Manager.
 
-Figure below reports the flow for the service life-cycle.
+The Figure below shows the flow for the service life-cycle.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Image001.png|500px|center|provisioing]]
+[[Image001.png]]
 
 === Bundles ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -373,23 +357,20 @@ Figure below reports the flow for the service life-cycle.
 | Maven artefact
 | org.universAAL.middleware / mw.managers.deploy {.core/.osgi}
 |-
-| OSGi Composite bundle
+| Pax Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.managers.deploy.osgi/'''x.y'''.0/composite
 |-
-| GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.managers.deploy.core ''&lt;git&gt;''/middleware/trunk/middleware.core/mw.managers.deploy.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.managers.deploy.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.managers.deploy.osgi]
+| Karaf Feature
+| -
 |-
-| Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.core/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.managers.deploy.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.managers.deploy.osgi]
-|-
-| Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.managers.deploy.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.managers.deploy.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.managers.deploy.osgi/apidocs/index.html]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.osgi/mw.managers.deploy.core/index.html <br>https://universaal.github.io/middleware/middleware.osgi/mw.managers.deploy.osgi/index.html
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.core/ ''&lt;maven-release-middleware&gt;''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.managers.deploy.osgi/ ''&lt;maven-release-middleware&gt;''/mw.managers.deploy.osgi]
+| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.deploy.core/ <br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.deploy.osgi/
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.managers.deploy.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.managers.deploy.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.managers.deploy.osgi]
+| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.managers.deploy.core/ <br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.managers.deploy.osgi/
 |}
 
 
@@ -399,32 +380,29 @@ Figure below reports the flow for the service life-cycle.
 | Maven artefact
 | org.universAAL.middleware / mw.connectors.deploy.karaf.osgi
 |-
-| OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.middleware/mw.connectors.deploy.karaf.osgi/'''x.y'''.0/composite
+| Pax Composite bundle
+| -
 |-
-| GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.connectors.deploy.karaf.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.connectors.deploy.karaf.osgi]
+| Karaf Feature
+| -
 |-
-| Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.connectors.deploy.karaf.osgi]
-|-
-| Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.connectors.deploy.karaf.osgi/apidocs/index.html]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.osgi/mw.connectors.deploy.karaf.osgi/index.html
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''&lt;maven-release-middleware&gt;''/mw.connectors.deploy.karaf.osgi]
+| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.connectors.deploy.karaf.osgi]
+| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/
 |}
 
 === Features ===
 * Request the installation of the application part (uaap part) to the target peers
-* General purpose API for installing and un-installing application parts in the MW container
+* General purpose API for installing and un-installing application parts in the middleware container
 * Install an application part in the Karaf Container
 
 === Design decisions & Specification ===
-The AAL Service Provisioning is a general purpose mechanism for installing application part (uaap - part) in the container (e.g Apache Karaf). There are 2 key components that implement the provisioning system:
+The Service Provisioning is a general purpose mechanism for installing application part (uaap - part) in the container (e.g Apache Karaf). There are 2 key components that implement the provisioning system:
 * Deploy Manager
 * Deploy Connector
 
@@ -440,14 +418,14 @@ The requestToInstall interface allows to install a uAAP in the uSpace. The Deplo
 
 ''Deploy Connector''
 
-When a peer receives the installation  message from the Deploy Manager, the Deploy Connector will take care of that message. Currently the MW2.0 provides only the Karaf Deploy Connector. Such connector allows to install software artifact into a Karaf OSGi environment. In the future it will be possible to extend the number of Deploy Connectors by implementing a specific connector for every platform (e.g. Android Deploy Connector, Felix Deploy Connector, Linux Deploy Connector...).
+When a peer receives the installation  message from the Deploy Manager, the Deploy Connector will take care of that message. Currently the middleware provides only the Karaf Deploy Connector. Such connector allows to install software artifact into a Karaf OSGi environment. In the future it will be possible to extend the number of Deploy Connectors by implementing a specific connector for every platform (e.g. Android Deploy Connector, Felix Deploy Connector, Linux Deploy Connector...).
 
 The Karaf Deploy Connector exploits the Karaf OSGi services in order to install the artefacts contained in the application part. It uses the provisioning mechanism described in the Apache Karaf official page [http://repo.maven.apache.org/maven2/org/apache/karaf/manual/2.3.1/manual-2.3.1.html].
 
 == Apache Karaf Commands ==
 
 === Black box description ===
-A set of universAAL shell commands in order to debug and check the status of the MW2.0 instances.
+A set of universAAL shell commands in order to debug and check the status of the middleware instances.
 
 === Bundles ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -456,33 +434,30 @@ A set of universAAL shell commands in order to debug and check the status of the
 | Maven artefact
 | org.universAAL.middleware / mw.karaf.shell.universAAL.osgi
 |-
-| OSGi Composite bundle
+| Pax Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.karaf.shell.universAAL.osgi/'''x.y'''.0/composite
 |-
-| GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.karaf.shell.universAAL.osgi ''&lt;git&gt;''/middleware/trunk/middleware.osgi/mw.karaf.shell.universAAL.osgi]
+| Karaf Feature
+| -
 |-
-| Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.karaf.shell.universAAL.osgi]
-|-
-| Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.karaf.shell.universAAL.osgi/apidocs/index.html]
+| Maven Site
+| https://universaal.github.io/middleware/middleware.osgi/mw.karaf.shell.universAAL.osgi/index.html
 |-
 | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''&lt;maven-release-middleware&gt;''/mw.karaf.shell.universAAL.osgi]
+| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/
 |-
 | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.karaf.shell.universAAL.osgi]
+| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/
 |}
 
 === Features ===
 * Browse the available uSpaces
 * Print the uSpace to which the current instance is connected
 * List the peers that join to the same uSpace
-* Install the MW2.0 by means of the Apache karaf provisioning mechanism
+* Install the middleware by means of the Apache karaf provisioning mechanism
 
 === Design decisions & Specification ===
 The universAAL commands have been designed for the Apache Karaf OSGi container. The commands can be invoked from the GoGo console available in all the Karaf distributions.
 The commands follow the standard Karaf convention that is 'type of command':'command', in particular
-* '''universaal:spaces''': list the uSpace discovered from the MW2.0 instance. The character '*' marks the uSpace to which the current instance belongs to
-* '''universaal:peers''': list the the Peers that join the same uSpace. The character '*' marks the current MW instance
+* '''universaal:spaces''': list the uSpace discovered from the middleware instance. The character '*' marks the uSpace to which the current instance belongs to
+* '''universaal:peers''': list the the Peers that join the same uSpace. The character '*' marks the current middleware instance
