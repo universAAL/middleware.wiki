@@ -341,6 +341,30 @@ The Communication Module provides general purpose API in order to send/receive m
 
 === Bundles ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Communication Module''
+|-
+| Maven artefact
+| org.universAAL.middleware / mw.modules.communication {.core/.osgi}
+|-
+| OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.modules.communication.osgi/'''x.y'''.0/composite
+|-
+| GIT Address
+| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.modules.communication.core &lt;git&gt;/middleware/trunk/middleware.core/mw.modules.communication.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.modules.communication.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
+|-
+| Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.osgi]
+|-
+| Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.communication.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.modules.communication.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html]
+|-
+| Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.core/ &lt;maven-release-middleware&gt;/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.osgi/ &lt;maven-release-middleware&gt;/mw.modules.communication.osgi]
+|-
+| Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.core/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.osgi]
+|}
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''jGroups Communication Connector''
 |-
 | Maven artefact
