@@ -67,17 +67,9 @@ See building block Black-box description
 ** A video application changes the data stream rate according to the notification of a certain level of congestion gathered by the transport layer. The resulting outcome could be a tunable data stream driven by the network congestion status.
 **Differently from other cases, for performance reasons in data distribution services, the middleware may need to select different types of addressing: unicast, broadcast or even creating multicast groups.
 
-=== Implementation ===
-
-==== Initial implementation from selected input projects ====
-The following PERSONA software artefacts have been selected to be reused in the universAAL 
-
-* '''sodapop.osgi''': represents an instance of the middleware as a peer in an ensemble of nodes. 
-* '''middleware.upper''': provides the users of the middleware with an RDF-based data model, a dialog package, and four virtual buses (context, input, output & service) along with the related interfaces and osgi services and auxiliary classes based on the concepts provided by the sodapop layer of the middleware.
-
 == Control Broker ==
 === Black-box description ===
-The role of the Control Broker is twofold. First it manages the messages used in order to request the installation/un-installation of uAAL into the uSpace, second it separates the Manager layer (for example the DeployManager and uSpaceManager) from the Module layer.
+The role of the Control Broker is twofold. First it manages the messages used in order to request the installation/un-installation of universAAL into the uSpace, second it separates the Manager layer (for example the DeployManager and uSpaceManager) from the Module layer.
 
 === Bundles ===
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
