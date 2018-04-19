@@ -221,12 +221,6 @@ A set of container-independent interfaces and basic functionalities of the conta
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.container.core/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.container.core/
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.container.core/
 |}
 
 === Features ===
@@ -268,12 +262,6 @@ Implementation of container-specific functionalities of the interfaces provided 
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.osgi/mw.container.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.container.osgi/
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.container.osgi/
 |}
 
 === Features ===
@@ -308,12 +296,6 @@ Implementation of container-specific functionalities of the interfaces provided 
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.container.junit/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.container.junit/
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.container.junit/
 |}
 
 Note this is a library intended for testing, so dependencies to this component must be scoped as test; it should only be used in testing environments or custom POJO applications.
@@ -365,12 +347,6 @@ The Figure below shows the flow for the service life-cycle.
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.managers.deploy.core/index.html <br>https://universaal.github.io/middleware/middleware.osgi/mw.managers.deploy.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.deploy.core/ <br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.deploy.osgi/
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.managers.deploy.core/ <br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.managers.deploy.osgi/
 |}
 
 
@@ -388,12 +364,6 @@ The Figure below shows the flow for the service life-cycle.
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.osgi/mw.connectors.deploy.karaf.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.deploy.karaf.osgi/
 |}
 
 === Features ===
@@ -442,12 +412,6 @@ A set of universAAL shell commands in order to debug and check the status of the
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.osgi/mw.karaf.shell.universAAL.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.karaf.shell.universAAL.osgi/
 |}
 
 === Features ===
