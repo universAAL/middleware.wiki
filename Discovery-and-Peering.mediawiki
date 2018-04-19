@@ -5,7 +5,7 @@ Without multiple protocols seamless connectivity is effectively given only for g
 
 For the purposes of our scenario it becomes straightforward to distinguish between the '''discovery''' phase from the '''peering''' phase (D&P):  
 *Discovery phase: the nodes need to first discover the uSpaces that are present and to select to which uSpace to join. After that, the nodes will be notified about newly registered nodes or nodes that leave the uSpace. The discovery phase will manage both the discovery of the uSpaces and the discovery of the nodes.
-*Peering phase: the peers establish a hand-shake session with the node responsible of the uSpace management (also called uSpace Coordinator) in order to exchange relevant information about the system configuration like type of channels to use, security configurations and so on. D&P features are part of the middleware not available in the MW1.0 (PERSONA architecture)
+*Peering phase: the peers establish a hand-shake session with the node responsible of the uSpace management (also called uSpace Coordinator) in order to exchange relevant information about the system configuration like type of channels to use, security configurations and so on.
 
 == Design Decisions ==
 
@@ -147,7 +147,7 @@ The peering phase is implemented by using one specific communication channel pro
 * Bus channel: for bus messages
 * '''Peering channel''': for peering message
 
-== D&P: Discovery ==
+== Discovery ==
 
 === Blackbox description ===
 
@@ -321,7 +321,7 @@ The operation for discovering new nodes or nodes that are going to leave the net
 * newPeerAdded(); //to announce to the uSpace a new node
 * peerLost(); //to announce a node is going to leave the uSpace
 
-== D&P: Peering ==
+== Peering ==
 
 === Blackbox Description ===
 To discover process poses some unique challenges for the discovery of resources in the uSpaces, this section will consider the challenges related to how to set-up the communication between nodes in order to optimize the message exchange.
@@ -392,9 +392,6 @@ For security, Coordinator and Peers must share a unique key. The keyfile must be
 The /etc/system.properties file must contain two properties: 
  universaal.security.enabled=true
  bouncycastle.key=${karaf.home}/etc
-
-==== Initial implementation from selected input projects ====
-The peering phase is a new functionality introduced with the univerAAL project. No similar mechanisms have been inherited from the input projects.
 
 == The Communication Channels ==
 
