@@ -58,46 +58,46 @@ The following table provides a list of the concepts taken from PERSONA Middlewar
 
 == Adoption of technologies ==
 
-After considering the description of middleware and the design decisions, the middleware expert group concluded that the PERSONA project will best fit as the starting point for the development of the middleware for the universAAL reference implementation. This means, that the software components corresponding to the middleware in PERSONA are taken and improved by solutions coming from other input projects. The result is a new middleware (namely MW2.0) that exploits the PERSONA features.
+After considering the description of middleware and the design decisions, the middleware expert group concluded that the PERSONA project will best fit as the starting point for the development of the middleware for the universAAL reference implementation. This means, that the software components corresponding to the middleware in PERSONA are taken and improved by solutions coming from other input projects. The result is a new middleware that exploits the PERSONA features.
 There are 2 main improvements with respect to the PERSONA architecture:
 * The AAL-aware nodes join to a distributed environment named ''uSpace''
-* MW2.0 is a modular architecture  designed in order to add or remove functionalities.
+* tHE middleware is a modular architecture  designed in order to add or remove functionalities.
 
 === uSpaces ===
 
-The MW2.0 implements the concept of uSpace. An uSpace is a Smart Environment composed by a set of AAL-aware nodes that share a data structure named uSpace Card. The Space Card is a collection of meta-infos about:
+The middleware implements the concept of uSpace. An uSpace is a Smart Environment composed by a set of AAL-aware nodes that share a data structure named uSpace Card. The Space Card is a collection of meta-infos about:
 * uSpace unique ID
 * uSpace human descritpion
 * uSpace communication channels
 
-The AAL-aware nodes (or Peers) that have the same uSpace Card are able to configure the MW2.0 in order to join to the same uSpace.
+The AAL-aware nodes (or Peers) that have the same uSpace Card are able to configure the middleware in order to join to the same uSpace.
 The next figure shows a simple uSpace composed by 6 Peers.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/uSpace.png|400px|center|uSpace]]
+[[uSpace.png]]
 
 The peers of an uSpace play a role. The middleware defines the following key-roles:
 *''Coordinator'': peer responsible for creating and managing the uSpace. The Coordinator browses the network in order to detect already existing  uSpaces, if no other uSpace with the same uSpace Card are found, than the Coordinator creates and announces a new uSpace. The Coordinator is also responsible for authorizing or denying the peers that aim at joining an uSpace.
 * ''Deploy Manager'': peer responsible for orchestrating the installation or un-installation of AAL Service inside the uSpace (See Container Building Block). An AAL Service can be composed by multiple parts that can be installed in different peers of the uSpace, Deploy Coordinator sends a deploy message to every peer that must install an application part.
 * ''Peer'': a regular AAL-aware node that joins to an uSpace.
 
-It is important to remark that an uSpace created by the Coordinator is built over an existing network. For example a node equipped with the MW2.0 can create an uSpace over the Etherned or Wi-Fi LAN. The relationship between uSpace and underlying communication network is reported in the next figure.
+It is important to remark that an uSpace created by the Coordinator is built over an existing network. For example a node equipped with the middleware can create an uSpace over the Etherned or Wi-Fi LAN. The relationship between uSpace and underlying communication network is reported in the next figure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/Space_and_topology.png|600px|center| uSpace and Network topology]]
+[[Space_and_topology.png|600px|center| uSpace and Network topology]]
 
 The previous figure shows 2 uSpaces that are built on top of Ethernet-based LAN. Some peers join to the Airport Check-in uSpace, other ones join to the  Entertainement uSpace.
 
 The Peers that are part of the same uSpace can interact and provide the AAL Services installed by the end-users or by a deployer.
 
-=== MW2.0 Architecture ===
+=== Architecture ===
 
-An AAL-aware node (or Peer) is a network-enabled host equipped with the MW2.0. The next figure shows the MW2.0 stack.
+An AAL-aware node (or Peer) is a network-enabled host equipped with the middleware. The next figure shows the middleware stack.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW.png|400px|center|AAL-aware node]]
+[[MW.png|400px|center|AAL-aware node]]
 
-The MW2.0 is composed by different layers implemented as a set of OSGi bundle. The MW2.0 has been designed with Apache Karaf [http://karaf.apache.org/] (an enhanced version of Apache Felix) in mind, this because Karaf provides some advanced features that can exploited in order to improve the use-cases planned in the universAAL project. However it is possible to run MW2.0 also the regular OSGi environment such as Apache Felix.
-The architecture of MW2.0 is reported in the next figure.
+The middleware is composed by different layers implemented as a set of OSGi bundle. The middleware has been designed with Apache Karaf [http://karaf.apache.org/] (an enhanced version of Apache Felix) in mind, this because Karaf provides some advanced features that can exploited in order to improve the use-cases planned in the universAAL project. However it is possible to run the middleware also with a regular OSGi environment such as Apache Felix.
+The architecture of middleware is shown in the next figure.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/MW_2.0_Components_Overview.jpg|800px|center|Figure 1. MW2.0 Overview]]
+[[MW_2.0_Components_Overview.jpg]]
 
 The architecture is split in different layers.
 
@@ -114,15 +114,15 @@ The Connector Layer is a set of artefacts that make use of 3-th party libraries.
 
 '''Module Layer'''
 
-The Module Layer is designed in order to detach the connectors from the rest of the architecture by providing a connector-independent set of APIs. MW2.0 implements a specific module for the discovery, deploy and communication capabilities.
+The Module Layer is designed in order to detach the connectors from the rest of the architecture by providing a connector-independent set of APIs. The middleware implements a specific module for the discovery, deploy and communication capabilities.
 
 '''Bus Layer'''
 
-The Bus Layer is inherit from the PERSONA architecture. MW2.0 adds the Control Broker (a special bus) for interacting the upper layer (Manager Layer). The rest of the busses have been integrated into this new version of the MW.
+The Bus Layer is inherit from the PERSONA architecture. The middleware adds the Control Broker (a special bus) for interacting the upper layer (Manager Layer). The rest of the busses have been integrated into this new version of the MW.
 
 '''Manager Layer'''
 
-The Manager Layer is composed by specific managers that control the MW.20 behavior. Currently MW2.0 implements 2 managers:
+The Manager Layer is composed by specific managers that control the MW.20 behavior. Currently the middleware implements 2 managers:
 * uSpace Manager: this component manages the interaction with the uSpace. The uSpace Manager of the COORDINATOR will create and advertise the uSpace, while the uSpace Manager of a Peer will discover and join to an existing uSpace. The uSpace Manager provides some useful information about the uSpace to the upper later (application layer) such as:
 ** The uSpace Card
 ** The Peers that have been discovered
@@ -134,12 +134,12 @@ The Manager Layer is composed by specific managers that control the MW.20 behavi
 
 The Application Layer exploits the Manager and Module Layers in order to get information about the uSpaces and to communicate with other peers of the same uSpace.
 
-=== Mapping MW2.0 to concrete architecture ===
-Using a top-down modelling approach, the middleware in the concrete architecture was separated into four building blocks. These sections provides a mapping from those building blocks to the MW2.0 stack:
+=== Mapping the middleware to concrete architecture ===
+Using a top-down modelling approach, the middleware in the concrete architecture was separated into four building blocks. These sections provides a mapping from those building blocks to the middleware stack:
 * Communication
 ** Control Broker
 * Data representation
-** data is represented in MW2.0 in form of Java classes using JAXB and serialized with XML and JSON (JavaScript Object Notation)
+** data is represented as RDF/OWL<!--in MW2.0 in form of Java classes using JAXB and serialized with XML and JSON (JavaScript Object Notation)-->
 * Discovery & Peering
 ** discovery: uSpaceManager, uSpaceModule, DiscoveryConnector
 ** peering: CommunicationModule, CommunicationConnector
