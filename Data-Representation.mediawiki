@@ -239,19 +239,19 @@ This artefact is responsible for (de-)serializing the content of messages exchan
 
 === Bundles ===
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Data Serialization''
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Data Serialization (Turtle)''
 |-
 |  Maven artefact
-| org.universAAL.middleware / mw.data.serialization {.core/.osgi}
+| org.universAAL.middleware / mw.data.serialization.turtle {.core/.osgi}
 |-
 | Pax Composite bundle
-| scan-composite:mvn:org.universAAL.middleware/mw.data.serialization.osgi/'''x.y'''.0/composite
+| scan-composite:mvn:org.universAAL.middleware/mw.data.serialization.turtle.osgi/'''x.y'''.0/composite
 |-
 | Karaf Feature
 | -
 |-
 | Maven Site
-| https://universaal.github.io/middleware/middleware.core/mw.data.serialization.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.data.serialization.osgi/index.html
+| https://universaal.github.io/middleware/middleware.core/mw.data.serialization.turtle.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.data.serialization.turtle.osgi/index.html
 |-
 |  Example
 | [[Data Representation Example - ContextEvent from Lighting Sample | ContextEvent from Lighting Sample]]
