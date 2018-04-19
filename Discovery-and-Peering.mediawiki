@@ -171,12 +171,6 @@ The role of the discovery is to:
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.connectors.api.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.connectors.api.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.api.core/<br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.api.osgi
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.api.core/<br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.api.osgi/
 |}
 
 
@@ -194,12 +188,6 @@ The role of the discovery is to:
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.connectors.discovery.slp.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.connectors.discovery.slp.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.discovery.slp.core/<br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.discovery.slp.osgi
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.core/<br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.discovery.slp.osgi/
 |}
 
 
@@ -218,12 +206,6 @@ The role of the discovery is to:
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.modules.space.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.modules.space.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.modules.space.core/<br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.modules.space.osgi
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.modules.space.core/<br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.modules.space.osgi/
 |}
 
 
@@ -242,12 +224,6 @@ The role of the discovery is to:
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.managers.space.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.managers.space.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.space.core/<br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.managers.space.osgi
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.managers.space.core/<br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.managers.space.osgi/
 |}
 
 === Design decisions & Specification ===
@@ -342,12 +318,6 @@ The Communication Module provides general purpose API in order to send/receive m
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.modules.communication.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.modules.communication.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.modules.communication.core/<br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.modules.communication.osgi
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.modules.communication.core/<br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/
 |}
 
 
@@ -366,12 +336,6 @@ The Communication Module provides general purpose API in order to send/receive m
 |-
 | Maven Site
 | https://universaal.github.io/middleware/middleware.core/mw.connectors.communication.jgroups.core/index.html<br>https://universaal.github.io/middleware/middleware.osgi/mw.connectors.communication.jgroups.osgi/index.html
-|-
-| Maven Release Repository
-| http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.core/<br>http://depot.universaal.org/nexus/content/repositories/releases/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi
-|-
-| Maven Snapshot Repository
-| http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.core/<br>http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/middleware/mw.connectors.communication.jgroups.osgi/
 |}
 
 === Design decisions & Specification ===
