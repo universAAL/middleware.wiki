@@ -321,7 +321,7 @@ The operation for discovering new nodes or nodes that are going to leave the net
 * newPeerAdded(); //to announce to the uSpace a new node
 * peerLost(); //to announce a node is going to leave the uSpace
 
-== Peering ==
+== Peering and Communication ==
 
 === Blackbox Description ===
 To discover process poses some unique challenges for the discovery of resources in the uSpaces, this section will consider the challenges related to how to set-up the communication between nodes in order to optimize the message exchange.
@@ -332,6 +332,12 @@ We currently characterize the peering with all the issues concerning the followi
 * how resources become aware of state changes. E.g. available, unavailable, idle, upgrading, leaving   
 * renegotiation of the communication. Middleware instances have an intrinsic dynamic life cycle, they can be updated at run-time with new or patched components, in this way new features could be suddenly available during an already started communication session and middleware peers can decide to renegotiate the session in order to improve specific parameters 
 * security aspects for establishing secure communication between middleware instances, e.g. establish the encryption algorithm or a common seed for key generation.
+
+The low-level communication system of the middleware is implemented by the Communication Module (Module Layer) and by the Communication Connector (Connector Layer). The next figure shows the layers of middleware involved:
+
+[[Communication.png]]
+
+The Communication Module provides general purpose API in order to send/receive messages to other peers, the Communication Connector wrap the JGroups communication library in order to deliver messages in the uSpace.
 
 === Bundles ===
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -366,14 +372,19 @@ More accurately the peering phase is characterized by the implementation choices
 
 [[Peering_choices.png|Service Discovery features for peering phase]]
 
-
 #'''Service Discovery''': Manual service selection gives to the users the control of which services select after searches have been performed, while with automatic service selection the discovery protocol implements some heuristics to automatically select the best service answering to the client search.
 #'''Service Invocation''': The service invocation comprises three different level: service location by specifying the network address, communication mechanisms by specifying the methods used to invoke operations on services, application operation by specifying the available service operations
 #'''Service usage''': Clients can explicit release the service resource after the usage or adopt a lease-based mechanism: as soon as the lease expires the client can renew or cancel it    
 #'''Service Status Inquiry''': Clients can be aware of service events by periodically polling the service, or be asynchronously notified from services as soon as relevant events fire.
 
-For the purpose of the universAAL project, the peering phase will provide a simple mechanism in order to describe the type of channels required  in order to exchange messages with other nodes of the uSpace.
+For the purpose of the universAAL project, the peering phase will provide a simple mechanism in order to describe the type of channels required in order to exchange messages with other nodes of the uSpace.
 
+=== Features ===
+* Provide general purpose API in order to send messages.
+** unicat channel
+** multicast channel
+** broadcast channel
+* Wrap jGroups library in order to deliver messages in the network
 
 === Implementation ===
 
@@ -386,61 +397,19 @@ We have defined a data-structure that describes the peering channel (namely the 
 * channel value: a text-free filed for describing the channel in a free format. Examples can be the a jSON [http://www.json.org/] or XML string representing the channel.
 * channel URL: the url from which to download a file describing the channel.
 
+The Communication Channels are implemented by using jGroups - A Toolkit for Reliable Multicast Communication [http://www.jgroups.org/]. Some features from jGroups:
+* jGroups allows to create a different channels
+* Every channel is configured with a protocol stack that defines the protocols to use in order to send/receive messages
+* Multiple channels with different protocol stacks can coexist in the same middleware instance
+* jGroups implements APIs in order to detect Peers that have configured the same channel
+
+
 ==== Configuration ====
 To provide for a higher level of security of the communications between the middleware instances, the middleware can run with encrypted messages. In this way, messages exchanged by the various instances are no longer human readable. 
 For security, Coordinator and Peers must share a unique key. The keyfile must be placed in the /etc folder of the container:
 The /etc/system.properties file must contain two properties: 
  universaal.security.enabled=true
  bouncycastle.key=${karaf.home}/etc
-
-== The Communication Channels ==
-
-==== Black-box description ====
-The low-level communication system of middleware. The system is implemented by the Communication Module (Module Layer) and by the Communication Connector (Connector Layer). The next figure shows the layers of middleware involved:
-
-[[Communication.png]]
-
-The Communication Module provides general purpose API in order to send/receive messages to other peers, the Communication Connector wrap the JGroups communication library in order to deliver messages in the uSpace.
-
-=== Bundles ===
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Communication Module''
-|-
-| Maven artefact
-| org.universAAL.middleware / mw.modules.communication {.core/.osgi}
-|-
-| OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.middleware/mw.modules.communication.osgi/'''x.y'''.0/composite
-|-
-| GIT Address
-| [https://github.com/universAAL/middleware/tree/master/middleware.core/mw.modules.communication.core &lt;git&gt;/middleware/trunk/middleware.core/mw.modules.communication.core]<br>[https://github.com/universAAL/middleware/tree/master/middleware.osgi/mw.modules.communication.osgi &lt;git&gt;/middleware/trunk/middleware.osgi/mw.modules.communication.osgi]
-|-
-| Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.core &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.core]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.modules.communication.osgi &lt;ci-middleware&gt;/org.universAAL.middleware$mw.modules.communication.osgi]
-|-
-| Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.modules.communication.core/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.core/mw.modules.communication.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html &lt;ci-middleware&gt;/site/middleware.osgi/mw.modules.communication.osgi/apidocs/index.html]
-|-
-| Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.core/ &lt;maven-release-middleware&gt;/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.modules.communication.osgi/ &lt;maven-release-middleware&gt;/mw.modules.communication.osgi]
-|-
-| Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.core/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.modules.communication.osgi/ &lt;maven-snapshots-middleware&gt;/mw.modules.communication.osgi]
-|}
-
-=== Features ===
-* Provide general purpose API in order to send messages.
-** unicat channel
-** multicast channel
-** broadcast channel
-* Wrap jGroups library in order to deliver messages in the network
-
-=== Design decisions & Specification ===
-The Communication Channels are implemented by using jGroups - A Toolkit for Reliable Multicast Communication [http://www.jgroups.org/]. Some features from jGroups:
-* jGroups allows to create a different channels
-* Every channel is configured with a protocol stack that defines the protocols to use in order to send/receive messages
-* Multiple channels with different protocol stacks can coexist in the same middleware instance
-* jGroups implements APIs in order to detect Peers that have configured the same channel
 
 ===References===
 
