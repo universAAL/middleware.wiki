@@ -340,7 +340,7 @@ The next figure highlights the bundles that are required by middleware in order 
 The provisioning system flows across the following steps:
 # Developers upload applications in the uStore. An Application (uAAP) is packaged as a Zip file that contains several resources such as configuration file and a number of software parts. Every part can be installed in one ore more Peers of the uSpace, according to the requirements defined in the configuration file.
 A uAAP is the building block of the application.
-# The Service Provider packages a service (namely the USERV package) by combining the uAAP provided by the developers. A Service can be composed by software, hardware or human resources (see [http://universaal.org/images/stories/deliverables/D1.3-E.pdf] D1.3-E Chapter 2, for more information abut the Service concept).
+# The Service Provider packages a service (namely the USERV package) by combining the uAAP provided by the developers. A Service can be composed by software, hardware or human resources (see [http://depot.universaal.org/Documents/D1.3-E%20-%20Reference%20Architecture%20-%20Release%201.0%20-%20Part%20II.pdf] D1.3-E Chapter 2, for more information abut the Service concept).
 The Service is packaged as a ZIP file containing a number of uAAP and configuration files.
 # The end-users browses the uStore by means of the UCC application. The user can select an interesting Service and he/she can download it.
 The UCC interacts with the middleware in order to install all the uAAP packaged inside the Service.
