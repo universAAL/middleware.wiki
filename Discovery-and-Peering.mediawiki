@@ -285,7 +285,7 @@ The operation for discovering new nodes or nodes that are going to leave the net
 * newPeerAdded(); //to announce to the uSpace a new node
 * peerLost(); //to announce a node is going to leave the uSpace
 
-== Peering and Communication ==
+== Peering ==
 
 === Blackbox Description ===
 To discover process poses some unique challenges for the discovery of resources in the uSpaces, this section will consider the challenges related to how to set-up the communication between nodes in order to optimize the message exchange.
