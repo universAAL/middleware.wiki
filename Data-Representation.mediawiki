@@ -66,7 +66,7 @@ The class Resource basically defines two methods to describe the relationships b
  public boolean setProperty(String propURI, Object value);
 In principle, the properties of a resource can be compared to instance variables of a Java class. The following example shows how information can be represented with standard Object-Oriented-Programming techniques (PersonOOP) and with the realization of RDF in universAAL (PersonRDF).
 
-<pre>
+```java
  class PersonOOP {
     private String name;
     
@@ -90,7 +90,7 @@ In principle, the properties of a resource can be compared to instance variables
        return (String) getProperty(PROP_NAME);
     }
  }
-</pre>
+```
 
 It can be seen that the interface to the outside world is not different, the two getter and setter methods are the same in both cases and abstract from the inner logic of how the information is stored (as an instance variable or as a property). As RDF originates from the web (and is specified by the W3C) the main difference is the definition and usage of URIs for resources and properties, e.g. using "http://ontology.universaal.org/MyOntology.owl#PersonRDF" instead of "org.universAAL.sample.PersonOOP".
 
@@ -112,6 +112,7 @@ The class '''ManagedIndividual''' constitutes the foundation for ontologies. The
 
 Each subclass of '''ManagedIndividual''' must overwrite the the method ''getClassURI()'' which returns the URI of this ontological class. Typically, this URI is also defined as static final String in the Java class for easy referencing:
 
+```java
  class MyClass extends ManagedIndividual {
     public static final String MY_URI = "http://ontology.universaal.org/MyOntology.owl#MyClass";
  
@@ -119,6 +120,7 @@ Each subclass of '''ManagedIndividual''' must overwrite the the method ''getClas
        return MY_URI;
     }
  }
+```
 
 Instance variables of Java classes need to be modified to use the concept of properties of RDF and thus allowing for hiding deserialization, advanced reasoning and tools provided by the RDF community. An example is given above for PersonOOP vs. Person RDF.
 
@@ -127,6 +129,7 @@ When calling the setProperty method of the base class (the class ManagedIndividu
 ==== Factory ====
 For the creation of instances of ontological classes (e.g. for deserialization) a factory is needed.
 
+```java
  public class MyFactory extends ResourceFactoryImpl {
  
     public Resource createInstance(String classURI, String instanceURI, int factoryIndex) {
@@ -137,6 +140,7 @@ For the creation of instances of ontological classes (e.g. for deserialization) 
        }
     }
  }
+```
 
 One factory can be used to create only instances of ''one'' ontology class (in which case the parameters ''classURI'' and ''factoryIndex'' can be ignored) or a factory can be used to create instances of ''multiple'' ontology classes (in which case the parameters define which class has to be instantiated). Normally, the ''classURI'' could be used to distinguish between the classes, but for performance considerations, a factory index can be passed to the factory allowing for efficient switch statement (the factory index is only used by the ontology and the factory, both are typically created and visible only inside of ''one'' bundle). However, which parameters are used and if the factory is used only for a single or multiple ontology classes is up to the developer.
 
@@ -150,7 +154,7 @@ From a programming point of view an ontology is a group of ontology classes and 
 
 Thus, to define the ontology a subclass of '''Ontology''' has to be created and the method ''create'' has to be overwritten. The ontology class provides some methods to create RDFClassInfo and OWLClassInfo that will hold the model information of an RDF class and an OWL class, respectively. As can be seen in the following picture, all RDF and OWL concepts (RDF class, OWL class, RDF property, OWL DatatypeProperty, and OWL ObjectProperty) have an additional setup class (shown in light blue). Basically, the setup classes contain all setter methods and the info classes contain all getter methods. This differentiation was made for security considerations: only the creator of an ontology will get access to the setter methods (the setup class) and, thus, only the creator of an ontology can make changes to it.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/DataRep_OntologySetup.png|center]]
+[[DataRep_OntologySetup.png|center]]
 
 To set up an ontology class, the '''Ontology''' provides the following protected methods:
 * RDFClassInfoSetup createNewRDFClassInfo(String classURI, ResourceFactory fac, int factoryIndex)
@@ -164,6 +168,7 @@ So, for each class of the ontology (each subclass of '''ManagedIndividual'''), o
 ==== OntologyManagement ====
 When the ontology is finished, it has to be registered at the '''OntologyManagement''' (realized as Singleton) to be available in the system. This can be done in OSGi BundleActivator:
 
+```java
  public class Activator implements BundleActivator {
  
     MyOntology myOntology = new MyOntology();
@@ -176,6 +181,7 @@ When the ontology is finished, it has to be registered at the '''OntologyManagem
        OntologyManagement.getInstance().unregister(myOntology);
     }
  }
+```
 
 The '''OntologyManagement''' provides the following methods for the management of ontologies:
 * ''boolean register(Ontology ont)'': after registration, the ontology is avilable in the system.
@@ -189,7 +195,7 @@ Additionally, the '''OntologyManagement''' provides a unified and combined view 
 
 A '''TypeExpression''' lays the cornerstone for ontological reasoning by providing an abstraction of OWL ''class expressions'' and OWL ''datatypes''. These two OWL concepts were unified in a common representaion for simplification, so that e.g. the OWL ''ObjectUnionOf'' and ''DataUnionOf'' are both represented by the one class Union. TypeExpressions can be used, for example, by subscribers of events of a bus to define the set of events it wants to receive. Another example would be a service caller that can call a certain (set of) service(s) by defining appropriate restrictions. Formally, a TypeExpression stands for a set of individuals/data values.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/middleware/DataRep_TypeExpression.png|center|700px]]
+[[DataRep_TypeExpression.png|center|700px]]
 
 As OWL does not reinvent the wheel it uses concepts from well-know standards, i.e. from XML Schema. For example, the build-in datatypes like Int and Float are used and universAAL accordingly uses the appropriate Java equivalent (the Java classes Integer and Float, respectively). The '''TypeRestriction''', as shown on the left side of the figure, provides the base to further restrict these datatypes according to the XML Schema constraining facets. The '''BoundedValueRestriction''', for example, allows to specify a minimum and/or a maximum value to realize the constraining facets maxInclusive, maxExclusive, minInclusive, and minExclusive. This way, one can specify, e.g. an integer value between 0 and 18. The implemented subclasses ('''IntRestriction''', '''FloatRestriction''', ..) provide comfortable access to this restriction for a specific datatype.
 
