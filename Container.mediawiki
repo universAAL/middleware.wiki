@@ -213,8 +213,8 @@ In addition to the container-specific API, this building block defines a ''provi
 A set of container-independent interfaces and basic functionalities of the container.
 
 === Bundles ===
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container Core''
+{|
+! align="left" colspan="2" | Artefact: ''Container Core''
 |-
 | Maven artefact
 | org.universAAL.middleware / mw.container.core
@@ -248,8 +248,8 @@ The design of these interfaces is very much inspired by OSGi and PAX logging. Th
 Implementation of container-specific functionalities of the interfaces provided by the Container Core for OSGi.
 
 === Bundles ===
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container OSGi''
+{|
+! align="left" colspan="2" | Artefact: ''Container OSGi''
 |-
 | Maven artefact
 | org.universAAL.middleware / mw.container.osgi
@@ -282,8 +282,8 @@ The logging functionality is inspired by PAX OSGi logging. It provides methods t
 Implementation of container-specific functionalities of the interfaces provided by the Container Core for Junit-POJO testing.
 
 === Libraries ===
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Container JUnit''
+{|
+! align="left" colspan="2" | Artefact: ''Container JUnit''
 |-
 | Maven artefact
 | org.universAAL.middleware / mw.container.junit
@@ -333,8 +333,8 @@ The Figure below shows the flow for the service life-cycle.
 [[Image001.png]]
 
 === Bundles ===
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''mw.managers.deploy''
+{|
+! align="left" colspan="2" | Artefact: ''mw.managers.deploy''
 |-
 | Maven artefact
 | org.universAAL.middleware / mw.managers.deploy {.core/.osgi}
@@ -350,8 +350,8 @@ The Figure below shows the flow for the service life-cycle.
 |}
 
 
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''mw.connectors.deploy.karaf.osgi''
+{|
+! align="left" colspan="2" | Artefact: ''mw.connectors.deploy.karaf.osgi''
 |-
 | Maven artefact
 | org.universAAL.middleware / mw.connectors.deploy.karaf.osgi
@@ -398,8 +398,8 @@ The Karaf Deploy Connector exploits the Karaf OSGi services in order to install 
 A set of universAAL shell commands in order to debug and check the status of the middleware instances.
 
 === Bundles ===
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''mw.karaf.shell.universAAL.osgi''
+{|
+! align="left" colspan="2" | Artefact: ''mw.karaf.shell.universAAL.osgi''
 |-
 | Maven artefact
 | org.universAAL.middleware / mw.karaf.shell.universAAL.osgi
