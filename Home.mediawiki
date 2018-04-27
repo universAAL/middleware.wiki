@@ -3,7 +3,7 @@
 ! align="left" colspan="2" | Links of Interest 
 |-
 | Pax Composite Bundle
-| scan-composite:mvn:org.universAAL.middleware/mw.composite/x.y.0/composite
+| scan-composite:mvn:org.universAAL.middleware/mw.composite/'''x.y'''.0/composite
 |-
 | Karaf Feature
 | uAAL-MW
